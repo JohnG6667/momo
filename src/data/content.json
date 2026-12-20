@@ -30,7 +30,8 @@
       "visibility": "demo",
       "approval": "pending",
       "featured": true,
-      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO."
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
+      "origin": "ai"
     },
     {
       "id": "demo-paint-01",
@@ -48,7 +49,8 @@
       "visibility": "demo",
       "approval": "pending",
       "featured": true,
-      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO."
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
+      "origin": "ai"
     },
     {
       "id": "demo-paint-02",
@@ -66,7 +68,8 @@
       "visibility": "demo",
       "approval": "pending",
       "featured": true,
-      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO."
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
+      "origin": "ai"
     },
     {
       "id": "demo-illust-02",
@@ -84,7 +87,84 @@
       "visibility": "demo",
       "approval": "pending",
       "featured": false,
-      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO."
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
+      "origin": "ai"
+    },
+    {
+      "id": "demo-mural-01",
+      "assetId": "mural-01",
+      "slug": "jardin-del-viento",
+      "title": "Jardín del viento",
+      "category": "mural",
+      "alt": "Ave imaginaria de alas largas entre flores coral, hojas verdes y cápsulas ocre sobre fondo marfil.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
+      "origin": "ai"
+    },
+    {
+      "id": "demo-object-01",
+      "assetId": "object-01",
+      "slug": "vasija-de-tierra",
+      "title": "Vasija de tierra",
+      "category": "ceramica",
+      "alt": "Vasija terracota con cuerpo redondeado y cuello estrecho.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "description": "Render de un modelo paramétrico original de demostración. La misma geometría aparece en la sala de materia. No reproduce una obra real de MOMO ni está a la venta.",
+      "origin": "model"
+    },
+    {
+      "id": "demo-object-02",
+      "assetId": "object-02",
+      "slug": "semilla-errante",
+      "title": "Semilla errante",
+      "category": "ceramica",
+      "alt": "Pequeña criatura de arcilla con dos brotes verdes y pies redondeados.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "description": "Render de un modelo paramétrico original de demostración. La misma geometría aparece en la sala de materia. No reproduce una obra real de MOMO ni está a la venta.",
+      "origin": "model"
+    },
+    {
+      "id": "demo-object-03",
+      "assetId": "object-03",
+      "slug": "cuenco-de-calma",
+      "title": "Cuenco de calma",
+      "category": "ceramica",
+      "alt": "Cuenco claro de borde abierto con acabado satinado.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "description": "Render de un modelo paramétrico original de demostración. La misma geometría aparece en la sala de materia. No reproduce una obra real de MOMO ni está a la venta.",
+      "origin": "model"
     }
   ],
   "events": [],

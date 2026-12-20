@@ -17,6 +17,7 @@ import { tourStore } from '../engine/scroll';
 import { catalog, categoryLabel } from '../data/catalog';
 import { Botanical } from '../components/Botanical';
 import { Artwork } from '../components/Artwork';
+import { ExtendedTour } from './ExtendedTour';
 import { navigationPositions } from '../engine/navigation';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -187,17 +188,20 @@ export function Tour({ simple }: { simple: boolean }) {
           <p className="eyebrow">Primera sala</p>
           <h2 tabIndex={-1}>Trazo y pigmento</h2>
           <div className="works-grid">
-            {catalog.works.map((item) => (
-              <Link className="work-card" to={`/obra/${item.slug}`} key={item.id}>
-                <Artwork work={item} />
-                <span className="eyebrow">{categoryLabel(item.category)} · Demo</span>
-                <h3>
-                  {item.title} <span>↗</span>
-                </h3>
-              </Link>
-            ))}
+            {catalog.works
+              .filter((item) => ['ilustracion', 'pintura'].includes(item.category))
+              .map((item) => (
+                <Link className="work-card" to={`/obra/${item.slug}`} key={item.id}>
+                  <Artwork work={item} />
+                  <span className="eyebrow">{categoryLabel(item.category)} · Demo</span>
+                  <h3>
+                    {item.title} <span>↗</span>
+                  </h3>
+                </Link>
+              ))}
           </div>
         </section>
+        <ExtendedTour active={active} featured={featured} simple />
         <TourEnd />
       </main>
     );
@@ -342,6 +346,7 @@ export function Tour({ simple }: { simple: boolean }) {
           </nav>
         </div>
       </section>
+      <ExtendedTour active={active} featured={featured} />
       <div className="tour-tail" />
       <div className="tour-hud">
         <span className="hud-current">
@@ -351,7 +356,8 @@ export function Tour({ simple }: { simple: boolean }) {
           Desliza para recorrer <span>↓</span>
         </span>
         <span className="hud-count">
-          {String(scenes.findIndex((s) => s.id === active) + 1).padStart(2, '0')} <i>/</i> 03
+          {String(scenes.findIndex((s) => s.id === active) + 1).padStart(2, '0')} <i>/</i>{' '}
+          {String(scenes.length).padStart(2, '0')}
         </span>
         <div className="tour-progress" />
       </div>
@@ -378,7 +384,7 @@ function TourEnd() {
         </Link>
       </div>
       <p className="end-note">
-        Primera entrega del recorrido. Las salas de murales, objetos y fotografía están en
+        El recorrido ya reúne trazo, mural y materia. La sala de fotografía y el taller están en
         preparación.
       </p>
       <Link className="footer-wordmark" to="/#entrada">

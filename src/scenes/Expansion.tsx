@@ -1,0 +1,224 @@
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useTexture } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { tourStore } from '../engine/scroll';
+import { smooth } from '../engine/timeline';
+
+type V3 = [number, number, number];
+function Solid({ at, size, color = '#d6c0a1' }: { at: V3; size: V3; color?: string }) {
+  return (
+    <mesh position={at} receiveShadow castShadow>
+      <boxGeometry args={size} />
+      <meshStandardMaterial color={color} roughness={0.85} />
+    </mesh>
+  );
+}
+
+export function Mural() {
+  const texture = useTexture('/assets/artwork/mural-01/texture.webp');
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const mask = useRef<THREE.Mesh>(null);
+  const { invalidate } = useThree();
+  const geometry = useMemo(() => {
+    const shape = new THREE.Shape();
+    shape.moveTo(0, -1.45);
+    for (let i = 0; i <= 48; i++) {
+      const y = -1.45 + (i * 2.9) / 48;
+      shape.lineTo(Math.sin(i * 1.7) * 0.045 + Math.sin(i * 0.37) * 0.08, y);
+    }
+    shape.lineTo(6.5, 1.45);
+    shape.lineTo(6.5, -1.45);
+    shape.closePath();
+    return new THREE.ShapeGeometry(shape);
+  }, []);
+  useEffect(() => {
+    const apply = () => {
+      const state = tourStore.get();
+      const revealed =
+        state.id === 'murales'
+          ? smooth(0.25, 0.66, state.p)
+          : ['ascenso', 'materia'].includes(state.id)
+            ? 1
+            : 0;
+      if (mask.current) {
+        mask.current.position.x = -3.1 + revealed * 6.4;
+        mask.current.visible = revealed < 1;
+      }
+      invalidate();
+    };
+    apply();
+    return tourStore.subscribe(apply);
+  }, [invalidate]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return (
+    <group position={[6.31, 2.4, -4.8]} rotation={[0, -Math.PI / 2, 0]}>
+      <mesh>
+        <planeGeometry args={[5.8, 2.9]} />
+        <meshBasicMaterial map={texture} toneMapped={false} />
+      </mesh>
+      <mesh ref={mask} geometry={geometry} position={[-3.1, 0, 0.008]}>
+        <meshStandardMaterial color="#e7dcc8" roughness={0.86} />
+      </mesh>
+    </group>
+  );
+}
+
+export function Ceramic({ kind }: { kind: number }) {
+  const profile = useMemo(
+    () =>
+      (kind === 2
+        ? [
+            [0, 0],
+            [0.19, 0.02],
+            [0.3, 0.09],
+            [0.42, 0.22],
+            [0.48, 0.34],
+            [0.44, 0.36],
+            [0.39, 0.24],
+            [0.25, 0.12],
+            [0, 0.09],
+          ]
+        : [
+            [0, 0],
+            [0.24, 0],
+            [0.3, 0.12],
+            [0.37, 0.45],
+            [0.29, 0.75],
+            [0.16, 0.94],
+            [0.17, 1.06],
+            [0.12, 1.06],
+            [0.11, 0.94],
+            [0.23, 0.71],
+            [0.3, 0.44],
+            [0.2, 0.1],
+            [0, 0.08],
+          ]
+      ).map(([r, y]) => new THREE.Vector2(r, y)),
+    [kind],
+  );
+  if (kind === 1)
+    return (
+      <group>
+        <mesh position={[0, 0.42, 0]} scale={[0.36, 0.43, 0.3]} castShadow>
+          <sphereGeometry args={[1, 32, 24]} />
+          <meshStandardMaterial color="#c48565" roughness={0.83} />
+        </mesh>
+        {[-1, 1].map((s) => (
+          <group key={s}>
+            <mesh
+              position={[s * 0.2, 0.87, 0]}
+              rotation={[0, 0, -s * 0.4]}
+              scale={[0.1, 0.28, 0.055]}
+              castShadow
+            >
+              <sphereGeometry args={[1, 20, 12]} />
+              <meshStandardMaterial color="#71806a" roughness={0.8} />
+            </mesh>
+            <mesh position={[s * 0.12, 0.47, 0.275]}>
+              <sphereGeometry args={[0.024, 12, 8]} />
+              <meshStandardMaterial color="#352b24" />
+            </mesh>
+            <mesh position={[s * 0.2, 0.075, 0.07]} scale={[0.14, 0.08, 0.17]} castShadow>
+              <sphereGeometry args={[1, 16, 12]} />
+              <meshStandardMaterial color="#a96e50" roughness={0.85} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+    );
+  return (
+    <mesh castShadow receiveShadow>
+      <latheGeometry
+        args={[
+          new THREE.SplineCurve(profile)
+            .getPoints(96)
+            .map((p) => new THREE.Vector2(Math.max(0, p.x), p.y)),
+          64,
+        ]}
+      />
+      <meshStandardMaterial
+        color={kind === 2 ? '#e6d4ac' : '#a45e45'}
+        roughness={kind === 2 ? 0.38 : 0.8}
+        side={THREE.DoubleSide}
+      />
+    </mesh>
+  );
+}
+
+function StairFlight() {
+  const steps = useRef<THREE.InstancedMesh>(null);
+  const supports = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const transform = new THREE.Object3D();
+    for (let i = 0; i < 20; i++) {
+      transform.position.set(7 + (i + 0.5) * 0.32, (i + 1) * 0.09, -1);
+      transform.scale.set(0.32, (i + 1) * 0.18, 2);
+      transform.updateMatrix();
+      steps.current!.setMatrixAt(i, transform.matrix);
+      [-2.05, 0.05].forEach((z, side) => {
+        transform.position.set(7 + (i + 0.5) * 0.32, (i + 1) * 0.18 + 0.5, z);
+        transform.scale.set(0.025, 1, 0.025);
+        transform.updateMatrix();
+        supports.current!.setMatrixAt(i * 2 + side, transform.matrix);
+      });
+    }
+    for (const mesh of [steps.current!, supports.current!]) {
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
+    }
+  }, []);
+  return (
+    <>
+      <instancedMesh ref={steps} args={[undefined, undefined, 20]} castShadow receiveShadow>
+        <boxGeometry />
+        <meshStandardMaterial color="#d6c0a1" roughness={0.85} />
+      </instancedMesh>
+      <instancedMesh ref={supports} args={[undefined, undefined, 40]} castShadow receiveShadow>
+        <boxGeometry />
+        <meshStandardMaterial color="#6b5a3c" roughness={0.85} />
+      </instancedMesh>
+    </>
+  );
+}
+
+export function UpperGallery() {
+  return (
+    <group>
+      {/* 20 risers of 18 cm, 32 cm tread: 3.6 m rise with an eye-level path. */}
+      <StairFlight />
+      {[-2.05, 0.05].map((z) => (
+        <mesh key={z} position={[10.2, 2.85, z]} rotation={[0, 0, Math.atan2(3.6, 6.4)]} castShadow>
+          <boxGeometry args={[7.35, 0.055, 0.055]} />
+          <meshStandardMaterial color="#897044" metalness={0.6} roughness={0.45} />
+        </mesh>
+      ))}
+      <Solid at={[18.7, 3.45, -3]} size={[10.6, 0.3, 7]} color="#b79972" />
+      <Solid at={[18.7, 6.1, -6.6]} size={[10.6, 5, 0.2]} />
+      <Solid at={[24, 6.1, -3]} size={[0.2, 5, 7]} />
+      <Solid at={[18.7, 6.1, 0.6]} size={[10.6, 5, 0.2]} color="#e7dcc8" />
+      <pointLight position={[18.5, 7.5, -3]} intensity={18} distance={14} color="#fff4df" />
+      <pointLight position={[10.5, 5.4, -1]} intensity={24} distance={10} color="#ffe6c4" />
+      {[17, 20, 23].map((x, i) => (
+        <group key={x} position={[x, 3.6, -4.7]}>
+          <Solid at={[0, 0.6, 0]} size={[1.1, 1.2, 1.1]} color={i === 1 ? '#b28a68' : '#dac8a8'} />
+          <group position={[0, 1.2, 0]}>
+            <Ceramic kind={i} />
+          </group>
+          {i !== 1 && (
+            <mesh position={[0, 1.8, 0]}>
+              <boxGeometry args={[1.25, 1.2, 1.25]} />
+              <meshStandardMaterial
+                color="#d5e0d7"
+                transparent
+                opacity={0.07}
+                depthWrite={false}
+                roughness={0.2}
+              />
+            </mesh>
+          )}
+        </group>
+      ))}
+    </group>
+  );
+}

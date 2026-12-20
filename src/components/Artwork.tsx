@@ -19,7 +19,7 @@ export function Artwork({
       srcSet={
         large
           ? undefined
-          : `/assets/artwork/${work.assetId}/preview.webp 640w, /assets/artwork/${work.assetId}/detail.webp 1120w`
+          : `/assets/artwork/${work.assetId}/preview.webp 640w, /assets/artwork/${work.assetId}/detail.webp ${source.width}w`
       }
       sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 32vw"
       alt={work.alt}

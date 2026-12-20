@@ -25,3 +25,13 @@
 ## Pendientes de las siguientes fases
 
 Mural con máscara, escalera y segunda planta, objetos/cerámica, cámara y diafragma, series fotográficas, taller, cierre arquitectónico; fotografía contextual demo; normal maps/materialidad e iluminación más rica; match cut de tinta; clasificación de recursos por sala; prerender de rutas; rendimiento en hardware móvil físico y navegadores adicionales.
+
+## 2026-12-20 · Ampliación A–F
+
+- Se ejecutaron mural, escalera y segunda planta del listado anterior. No se marcan completas las fases de mundo A–J ni pulido final.
+- Mural sobre el muro este x=6.31; abertura al frente del ala para evitar atravesar la pared. La escalera sube desde x=7 hasta x=13.4 y conecta con suelo y=3.6. Tests comprueban margen de cámara sobre cada peldaño y continuidad de poses en escritorio/móvil.
+- La máscara es geometría delante de la imagen: conserva la textura sRGB, sin recolorear. La prueba de inversión compara capturas exactas del canvas.
+- Las tres piezas se modelan en `Expansion.tsx`; sus fotos de catálogo son renders generados por `ObjectStudio`, identificados como modelos. No se presume correspondencia con piezas reales.
+- Sombras de renders con normal bias para eliminar acne, perfiles de vasija/cuenco suavizados mediante spline. Instancing de peldaños y soportes evita 58 draw calls respecto a la implementación inicial.
+- La ruta de captura solo existe en desarrollo. Importación condicional y lazy evita incluir el estudio en producción o cargar WebGL al abrir páginas editoriales.
+- Recursos con `origin=ai|model|approved` validado; falta revisión humana para publicación. No se publicaron referencias ni se desplegó el sitio.

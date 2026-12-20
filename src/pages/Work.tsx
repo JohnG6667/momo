@@ -42,7 +42,9 @@ export function WorkPage() {
           <dl>
             <div>
               <dt>Recurso</dt>
-              <dd>Imagen generada con IA</dd>
+              <dd>
+                {work.origin === 'model' ? 'Render de modelo original' : 'Imagen generada con IA'}
+              </dd>
             </div>
             <div>
               <dt>Referencia</dt>

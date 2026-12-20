@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { scenes } from '../../src/engine/timeline';
+import { readFileSync } from 'node:fs';
+const catalog = JSON.parse(readFileSync('src/data/content.json', 'utf8')) as {
+  works: { category: string }[];
+};
 import AxeBuilder from '@axe-core/playwright';
 
 test('tour loads, stations reverse, and detail navigation restores the scroll position', async ({
@@ -43,14 +48,14 @@ test('archive filters, search, detail, demo contact and direct 404 work', async 
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/archivo');
-  await expect(page.locator('.work-card')).toHaveCount(4);
+  await expect(page.locator('.work-card')).toHaveCount(catalog.works.length);
   await page.getByRole('button', { name: 'Pintura', exact: true }).click();
   await expect(page).toHaveURL(/categoria=pintura/);
   await expect(page.locator('.work-card')).toHaveCount(2);
   await page.getByRole('searchbox').fill('no existe');
   await expect(page.locator('.work-card')).toHaveCount(0);
   await page.getByRole('button', { name: 'Ver todos los estudios' }).click();
-  await expect(page.locator('.work-card')).toHaveCount(4);
+  await expect(page.locator('.work-card')).toHaveCount(catalog.works.length);
   await page.locator('.work-card').first().click();
   await page.getByRole('link', { name: 'Consultar referencia' }).click();
   await expect(page).toHaveURL(/contacto\?obra=/);
@@ -66,7 +71,9 @@ test('reduced motion and missing WebGL keep the same catalog available', async (
   await page.goto('/');
   await expect(page.locator('.simple-tour')).toBeVisible();
   await expect(page.locator('canvas')).toHaveCount(0);
-  await expect(page.locator('.work-card')).toHaveCount(4);
+  await expect(page.locator('.work-card')).toHaveCount(
+    catalog.works.filter((w) => w.category !== 'mural').length,
+  );
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
@@ -133,7 +140,7 @@ test('all chapter samples are reversible and tour controls meet automated contra
 }) => {
   await page.goto('/');
   await expect(page.locator('.tour')).toHaveClass(/is-ready/);
-  for (const id of ['entrada', 'vestibulo', 'trazo']) {
+  for (const { id } of scenes) {
     for (const p of [0.01, 0.25, 0.5, 0.75, 0.99, 0.75, 0.5, 0.25, 0.01]) {
       await page.evaluate(
         ({ id, p }) => {
@@ -155,6 +162,32 @@ test('all chapter samples are reversible and tour controls meet automated contra
   }
 });
 
+test('mural mask reverses exactly and every object opens its own record', async ({ page }) => {
+  await page.goto('/#murales');
+  await expect(page.locator('.tour')).toHaveClass(/is-ready/);
+  const jump = async (p: number) => {
+    await page.evaluate((p) => {
+      const el = document.getElementById('murales')!;
+      scrollTo(0, el.offsetTop + el.offsetHeight * p);
+    }, p);
+    await expect
+      .poll(async () => Number(await page.locator('canvas').getAttribute('data-progress')))
+      .toBeCloseTo(p, 2);
+  };
+  await jump(0.45);
+  const first = await page.locator('canvas').screenshot({ path: 'qa/mural-half.png' });
+  await jump(0.77);
+  await jump(0.45);
+  expect(await page.locator('canvas').screenshot()).toEqual(first);
+  for (const title of ['Vasija de tierra', 'Semilla errante', 'Cuenco de calma']) {
+    await page.goto('/#materia');
+    await page.getByRole('button', { name: `Ver ${title}` }).click();
+    await page.getByRole('link', { name: /Ver pieza completa/ }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page.locator('dd').first()).toContainText('Render de modelo original');
+  }
+});
+
 for (const [width, height] of [
   [390, 844],
   [360, 800],
@@ -164,7 +197,7 @@ for (const [width, height] of [
 ]) {
   test(`responsive layout ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    for (const id of ['entrada', 'vestibulo', 'trazo']) {
+    for (const { id } of scenes) {
       await page.goto(`/#${id}`);
       if (height < 500) await expect(page.locator('.simple-tour')).toBeVisible();
       else {

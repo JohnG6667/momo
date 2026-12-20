@@ -1,0 +1,131 @@
+import { Link } from 'react-router-dom';
+import { scenes } from '../engine/timeline';
+import { catalog } from '../data/catalog';
+import { Artwork } from '../components/Artwork';
+import type { CSSProperties } from 'react';
+
+export function ExtendedTour({
+  active,
+  featured,
+  simple = false,
+}: {
+  active: string;
+  featured: number;
+  simple?: boolean;
+}) {
+  const objects = catalog.works.filter((w) => w.category === 'ceramica');
+  const mural = catalog.works.find((w) => w.category === 'mural')!;
+  return (
+    <>
+      {scenes.slice(3).map((scene) => {
+        const work = scene.id === 'murales' ? mural : objects[featured];
+        return (
+          <section
+            key={scene.id}
+            id={scene.id}
+            className={simple ? 'editorial-section' : 'tour-chapter'}
+            style={
+              simple
+                ? undefined
+                : ({ '--chapter-height': `${scene.height - 100}vh` } as CSSProperties)
+            }
+          >
+            <div
+              className={
+                simple ? '' : `scene-panel gallery-panel expansion-panel ${scene.id}-panel`
+              }
+              inert={!simple && active !== scene.id}
+              data-visible={active === scene.id}
+            >
+              <div className={simple ? '' : 'scene-copy'}>
+                <p className="eyebrow">
+                  {scene.id === 'materia'
+                    ? 'Segunda planta · Estudios de materia'
+                    : scene.id === 'murales'
+                      ? 'Primera planta · Mural provisional'
+                      : 'El recorrido · Cambio de planta'}
+                </p>
+                <h2 tabIndex={-1}>
+                  {scene.id === 'murales' ? (
+                    <>
+                      Muros
+                      <br /> <em>vivos.</em>
+                    </>
+                  ) : scene.id === 'ascenso' ? (
+                    <>
+                      De la imagen
+                      <br /> <em>a la materia.</em>
+                    </>
+                  ) : (
+                    <>
+                      Materia
+                      <br /> <em>y criaturas.</em>
+                    </>
+                  )}
+                </h2>
+                {scene.id === 'ascenso' ? (
+                  <p>
+                    La forma cambia. El recorrido continúa hacia los objetos y sus pequeñas
+                    historias.
+                  </p>
+                ) : (
+                  work && (
+                    <div className="artwork-label">
+                      <h3>{work.title}</h3>
+                      <p>
+                        {scene.id === 'murales'
+                          ? 'Revelación de una imagen de demo. No representa un registro del proceso de la artista.'
+                          : 'Modelo original de demostración. No reproduce una pieza real de MOMO.'}
+                      </p>
+                      <Link className="text-link" to={`/obra/${work.slug}`}>
+                        Ver {scene.id === 'murales' ? 'mural' : 'pieza'} completa ↗
+                      </Link>
+                    </div>
+                  )
+                )}
+                {simple && scene.id === 'ascenso' && (
+                  <Link className="text-link" to="/#materia">
+                    Ir a la sala de materia →
+                  </Link>
+                )}
+              </div>
+              {simple && scene.id === 'murales' && (
+                <figure className="simple-mural">
+                  <Artwork work={mural} />
+                </figure>
+              )}
+              {simple && scene.id === 'materia' && (
+                <div className="works-grid">
+                  {objects.map((item) => (
+                    <Link className="work-card" to={`/obra/${item.slug}`} key={item.id}>
+                      <Artwork work={item} />
+                      <h3>{item.title} ↗</h3>
+                      <span className="eyebrow">Render de modelo · Demo</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+              {!simple && scene.id === 'materia' && (
+                <nav className="work-stations" aria-label="Piezas de la sala">
+                  {objects.map((item, i) => (
+                    <button
+                      key={item.id}
+                      aria-label={`Ver ${item.title}`}
+                      aria-current={i === featured ? 'true' : undefined}
+                      onClick={() => {
+                        const el = document.getElementById('materia')!;
+                        scrollTo(0, el.offsetTop + el.offsetHeight * [0.28, 0.54, 0.81][i]);
+                      }}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </button>
+                  ))}
+                </nav>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </>
+  );
+}

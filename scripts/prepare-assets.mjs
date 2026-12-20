@@ -27,9 +27,13 @@ for (const work of content.works) {
       width: result.width,
       height: result.height,
       bytes: result.size,
-      source: 'OpenAI built-in image_gen; original prompt in docs/asset-prompts.json',
-      author: 'AI-generated demonstration',
-      license: 'Generated output; pending human rights review before release',
+      source:
+        work.origin === 'model'
+          ? 'Original parametric geometry in src/scenes/Expansion.tsx, captured in ObjectStudio'
+          : 'OpenAI built-in image_gen; original prompt in docs/asset-prompts.json',
+      author:
+        work.origin === 'model' ? 'MOMO project prototype geometry' : 'AI-generated demonstration',
+      license: 'Original demonstration resource; pending human review before release',
       placeholder: true,
       approval: 'pending',
       master: `incoming/generated/${work.assetId}.png`,

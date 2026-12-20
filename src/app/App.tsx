@@ -1,5 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+const ObjectStudio = import.meta.env.DEV
+  ? lazy(() =>
+      import('../scenes/ObjectStudio').then((module) => ({ default: module.ObjectStudio })),
+    )
+  : () => null;
 import { Tour } from '../pages/Tour';
 import { Archive } from '../pages/Archive';
 import { WorkPage } from '../pages/Work';
@@ -146,6 +151,16 @@ export default function App() {
       </header>
       <RouteEffects />
       <Routes>
+        {import.meta.env.DEV && (
+          <Route
+            path="/__qa/object/:kind"
+            element={
+              <Suspense fallback={null}>
+                <ObjectStudio />
+              </Suspense>
+            }
+          />
+        )}
         <Route path="/" element={<Tour simple={simple} />} />
         <Route path="/archivo" element={<Archive />} />
         <Route path="/obra/:slug" element={<WorkPage />} />

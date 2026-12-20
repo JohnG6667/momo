@@ -18,5 +18,10 @@
     "id": "illust-02",
     "prompt": "Use case: illustration-story. Single original botanical fine art ink drawing, portrait 4:5. An elegant study of two wild seed pods and a curling fern frond in a light airy asymmetrical arrangement on warm ivory cotton paper. Finely observed black ink, intricate crosshatching, subtle graphite shadows, original hand-drawn linework, generous blank space. No orchid flowers. Straight-on flat scan, no frames or props, no writing, signature, watermark or logos. This is provisional original art for a demo gallery, not an existing artist's work.",
     "tool": "built-in image_gen"
+  },
+  {
+    "id": "mural-01",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. Create one ORIGINAL horizontal botanical mural artwork, aspect ratio 2:1. Flat straight-on full artwork, no room, no frame, no text, no signature. An elegant imaginary long-winged bird moving through giant coral flowers, curling deep forest-green leaves and warm ivory negative space, muted ochre seed pods, red oxide and clay pink accents. Hand-painted matte pigment with beautiful tangible brush grain, intricate black organic outlines and selective crosshatching, a contemporary neotraditional botanical composition, balanced and spacious rather than busy. Entire composition contained, no identifiable franchise character, no imitation of a specific artist. Provisional AI demonstration artwork for MOMO museum; not attributed to MOMO."
   }
 ]

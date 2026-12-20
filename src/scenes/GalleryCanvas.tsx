@@ -2,9 +2,10 @@ import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
-import { cameraPose, smooth } from '../engine/timeline';
+import { viewPose, smooth } from '../engine/timeline';
 import { tourStore } from '../engine/scroll';
 import { catalog } from '../data/catalog';
+import { Mural, UpperGallery } from './Expansion';
 
 type V3 = [number, number, number];
 
@@ -187,31 +188,11 @@ function World({ onReady, onLost }: { onReady: () => void; onLost: () => void })
     gl.shadowMap.needsUpdate = true;
     const apply = () => {
       const state = tourStore.get();
-      const pose = cameraPose(state.id, state.p);
-      const mobile = size.width < 700;
-      const mobileEntry = state.id === 'entrada' ? smooth(0.45, 1, state.p) : 1;
+      const pose = viewPose(state.id, state.p, size.width < 700);
       camera.position.set(...pose.position);
-      if (mobile) {
-        if (state.id === 'entrada') {
-          camera.position.x += 0.7 * mobileEntry;
-          camera.position.y += 0.4 * (1 - mobileEntry);
-          camera.position.z += -2.5 * (1 - mobileEntry) + 0.1 * mobileEntry;
-        } else {
-          camera.position.x += 0.7;
-          camera.position.z += 0.1;
-        }
-      }
-      camera.lookAt(
-        ...(mobile
-          ? ([
-              (pose.target[0] + 1.3) * mobileEntry,
-              2.1 - 0.1 * mobileEntry,
-              pose.target[2] * mobileEntry,
-            ] as V3)
-          : pose.target),
-      );
+      camera.lookAt(...pose.target);
       const perspective = camera as THREE.PerspectiveCamera;
-      perspective.fov = mobile ? 48 : pose.fov;
+      perspective.fov = pose.fov;
       perspective.updateProjectionMatrix();
       const opening = state.id === 'entrada' ? smooth(0.62, 0.84, state.p) : 1;
       if (opening !== lastOpening.current) {
@@ -273,10 +254,14 @@ function World({ onReady, onLost }: { onReady: () => void; onLost: () => void })
       <DoorLeaf side={1} groupRef={right} />
       <Block at={[0, 2.7, -9]} size={[13, 5.4, 0.3]} />
       <Block at={[-6.5, 2.7, -4.5]} size={[0.3, 5.4, 9]} />
-      <Block at={[6.5, 2.7, -4.5]} size={[0.3, 5.4, 9]} />
+      <Block at={[6.5, 2.7, -5.55]} size={[0.3, 5.4, 6.9]} />
+      <Suspense fallback={null}>
+        <Mural />
+      </Suspense>
+      <UpperGallery />
       <Block at={[0, 5.3, -4.5]} size={[13, 0.2, 9]} />
       <Block at={[0, 0.12, -8.8]} size={[13, 0.24, 0.08]} color="#c6b89e" />
-      {[-5.6, 5.6].map((x) => (
+      {[-5.6].map((x) => (
         <group key={x}>
           <Block at={[x, 2.65, -3]} size={[0.35, 5.3, 0.35]} color="#cec0a7" />
           <Block at={[x, 0.13, -3]} size={[0.5, 0.26, 0.5]} color="#b9a98f" />
@@ -285,7 +270,7 @@ function World({ onReady, onLost }: { onReady: () => void; onLost: () => void })
       {catalog.works.slice(0, 3).map((work, i) => (
         <Painting key={work.id} assetId={work.assetId} x={-3 + i * 3} />
       ))}
-      <group position={[3.9, 0, -3.5]}>
+      <group position={[-4.6, 0, -1.8]}>
         <Block at={[0, 0.95, 0]} size={[0.75, 1.9, 0.75]} color="#c8b89a" />
         <mesh position={[0, 2.23, 0]} castShadow>
           <torusGeometry args={[0.27, 0.11, 16, 40]} />
