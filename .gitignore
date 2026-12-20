@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+!.env.example
+referencias/privadas/
+incoming/
+qa/
+test-results/
+playwright-report/
+*.log
+.DS_Store

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "mode": "demo",
+  "artist": {
+    "publicName": "MOMO",
+    "locale": "es",
+    "identityApproved": false,
+    "tagline": null,
+    "bio": null,
+    "statement": null,
+    "vision": null,
+    "mission": null,
+    "portrait": null,
+    "contacts": {
+      "approved": false,
+      "instagramUrl": null,
+      "email": null,
+      "whatsappE164": null
+    }
+  },
+  "categories": [
+    {"id": "ilustracion", "label": "Ilustración"},
+    {"id": "pintura", "label": "Pintura"},
+    {"id": "mural", "label": "Murales"},
+    {"id": "ceramica", "label": "Cerámica y arcilla"},
+    {"id": "objetos", "label": "Objetos artesanales"},
+    {"id": "fotografia", "label": "Fotografía"}
+  ],
+  "works": [
+    {
+      "id": "demo-illust-01",
+      "slug": "estudio-botanico-demo",
+      "title": "Estudio botánico (muestra)",
+      "category": "ilustracion",
+      "year": null,
+      "technique": null,
+      "materials": [],
+      "dimensions": null,
+      "description": "Recurso de prueba; no es una obra de Momo.",
+      "price": null,
+      "status": null,
+      "images": [
+        {"assetId": "illust-01", "role": "main", "alt": "Ilustración botánica provisional en tinta", "path": null}
+      ],
+      "modelAssetId": null,
+      "seriesId": null,
+      "featured": true,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending"
+    },
+    {
+      "id": "demo-figure-01",
+      "slug": "criatura-demo",
+      "title": "Criatura de arcilla (muestra)",
+      "category": "ceramica",
+      "year": null,
+      "technique": null,
+      "materials": [],
+      "dimensions": null,
+      "description": "Pieza ficticia para probar la vitrina; no se ofrece a la venta.",
+      "price": null,
+      "status": null,
+      "images": [
+        {"assetId": "figure-01", "role": "main", "alt": "Figura artesanal provisional", "path": null}
+      ],
+      "modelAssetId": "model-figure-01",
+      "seriesId": null,
+      "featured": true,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending"
+    },
+    {
+      "id": "demo-photo-01",
+      "slug": "estudio-de-luz-demo",
+      "title": "Estudio de luz (muestra)",
+      "category": "fotografia",
+      "year": null,
+      "technique": null,
+      "materials": [],
+      "dimensions": null,
+      "description": "Fotografía provisional para probar la sala.",
+      "price": null,
+      "status": null,
+      "images": [
+        {"assetId": "photo-a-01", "role": "main", "alt": "Estudio fotográfico provisional de luz", "path": null}
+      ],
+      "modelAssetId": null,
+      "seriesId": "demo-series-a",
+      "featured": true,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending"
+    }
+  ],
+  "series": [
+    {
+      "id": "demo-series-a",
+      "slug": "luz-demo",
+      "title": "Estudios de luz (muestra)",
+      "description": "Serie provisional de prueba.",
+      "workIds": ["demo-photo-01"],
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending"
+    }
+  ],
+  "events": [],
+  "placements": [
+    {"sceneId": "trazo", "slotId": "frame-01", "workId": "demo-illust-01"},
+    {"sceneId": "materia", "slotId": "vitrine-01", "workId": "demo-figure-01"},
+    {"sceneId": "mirada", "slotId": "print-01", "workId": "demo-photo-01"}
+  ]
+}

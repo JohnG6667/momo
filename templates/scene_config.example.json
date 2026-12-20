@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "note": "Valores iniciales ajustables. station es el progreso local estable de navegación. Las poses y recursos se fijan después de modelar el museo.",
+  "scenes": [
+    {"id":"entrada","label":"Entrada","heightVh":240,"station":0.12,"scene":"Entrance","palette":"paper"},
+    {"id":"vestibulo","label":"Conoce a Momo","heightVh":190,"station":0.50,"scene":"Lobby","palette":"paper"},
+    {"id":"trazo","label":"Trazo y pigmento","heightVh":360,"station":0.28,"scene":"Paintings","palette":"paper"},
+    {"id":"murales","label":"Muros vivos","heightVh":240,"station":0.77,"scene":"Murals","palette":"paper"},
+    {"id":"ascenso","label":"Ascenso","heightVh":170,"station":0.15,"scene":"Staircase","palette":"clay"},
+    {"id":"materia","label":"Materia y criaturas","heightVh":340,"station":0.26,"scene":"Ceramics","palette":"clay"},
+    {"id":"objetivo","label":"De la materia a la mirada","heightVh":170,"station":0.30,"scene":"CameraTransition","palette":"ink"},
+    {"id":"mirada","label":"Luz y mirada","heightVh":320,"station":0.28,"scene":"Photography","palette":"forest"},
+    {"id":"taller","label":"El origen","heightVh":240,"station":0.43,"scene":"Studio","palette":"paper"},
+    {"id":"contacto","label":"Contacto","heightVh":140,"station":0.70,"scene":"Closing","palette":"paper"}
+  ]
+}

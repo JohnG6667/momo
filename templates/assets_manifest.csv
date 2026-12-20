@@ -1,0 +1,7 @@
+asset_id,category,role,source_type,source_url_or_reference,author,license,credit,master_private_path,web_path,width_px,height_px,byte_size,placeholder,approval,notes
+illust-01,ilustracion,artwork,planned,,,,,,,,,,true,pending,Generar o adquirir recurso legítimo
+figure-01,ceramica,artwork,planned,,,,,,,,,,true,pending,Fotografía temporal
+model-figure-01,ceramica,model,planned,,,,,,,,,,true,pending,Geometría original provisional
+photo-a-01,fotografia,artwork,planned,,,,,,,,,,true,pending,Serie provisional
+camera-original,architecture,model,planned,,,,,,,,,,true,pending,Cámara 3D genérica propia
+ornament-01,identity,ornament,planned,,,,,,,,,,true,pending,Trazados botánicos originales
