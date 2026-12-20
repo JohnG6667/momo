@@ -1,0 +1,48 @@
+# MOMO · Una galería viva
+
+Prototipo de exposición digital narrada por scroll. Primera entrega: umbral, vestíbulo y galería, con archivo y fichas independientes. Ver estado y limitaciones en [PROGRESS.md](PROGRESS.md).
+
+## Ejecutar localmente
+
+Node 22.12 o superior; verificado con Node 24.14.1 y npm 11.11.0.
+
+```powershell
+cd D:\PROJECTS\momo
+npm ci
+npm run dev -- --port 5173 --strictPort
+```
+
+Abrir http://127.0.0.1:5173/. Si ese puerto ya ejecuta MOMO, usar el servidor existente. No requiere claves de IA ni servicios externos.
+
+## Verificar
+
+```powershell
+npm run typecheck
+npm run lint
+npm test
+npx playwright install chromium
+npm run test:e2e
+npm run build
+npm run preview -- --port 4173 --strictPort
+```
+
+Con preview activo, `node scripts/measure.mjs` registra métricas locales. Capturas, trazas e informes quedan excluidos de Git en `qa/`, `test-results/` y `playwright-report/`.
+
+## Organización
+
+- `src/engine/`: cámara, scroll e historial.
+- `src/scenes/`: arquitectura y render bajo demanda.
+- `src/pages/`: recorrido y páginas HTML accesibles.
+- `src/data/`: catálogo e inventario de recursos.
+- `public/assets/`: derivados locales y licencias tipográficas.
+- `scripts/`: preparación de imágenes, validación y medición.
+
+Las obras de demo fueron generadas con la herramienta integrada image_gen; no se atribuyen a MOMO. Prompts exactos en `docs/asset-prompts.json`; doce derivados WebP en `public/assets/artwork/`; másteres privados en `incoming/generated/`. Para regenerar derivados con los másteres disponibles: `node scripts/prepare-assets.mjs`. El repositorio ya contiene los WebP necesarios para ejecutar una clonación limpia.
+
+El contacto solo copia una referencia. Biografía, retrato, precios, dimensiones, fechas y contactos reales siguen pendientes. La demo tiene noindex; `npm run build:release` se bloquea hasta integrar contenido aprobado y prerender de rutas.
+
+## Hosting futuro
+
+React Router usa History API: servir archivos existentes y resolver otras rutas a `index.html`. Se incluye `public/_redirects` para hosts compatibles. En Nginx, la regla equivalente es `try_files $uri $uri/ /index.html;`. No se ha desplegado el sitio. Antes de publicar, completar prerender y metadatos aprobados.
+
+Ver decisiones y licencias en `docs/decisiones.md`; integración del contenido real en `docs/06_CONTENT_HANDOFF.md`. D–J, pulido artístico final y pruebas en dispositivos físicos siguen pendientes.

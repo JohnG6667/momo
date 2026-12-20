@@ -1,0 +1,100 @@
+/* Encadre: mantener las obras completas y reservar una zona de lectura independiente. */
+.is-ready .entrance-poster {
+  visibility: hidden;
+}
+.is-ready .gallery-canvas {
+  transition: none;
+}
+.lobby-panel .scene-copy {
+  max-width: 430px;
+  padding: 28px 28px 28px 0;
+}
+.lobby-panel .scene-copy h2 {
+  font-size: clamp(52px, 4.6vw, 72px);
+}
+.scene-copy {
+  background: var(--paper);
+}
+@media (max-width: 600px) {
+  .tour {
+    background: #ede3d0;
+  }
+  .gallery-canvas {
+    top: calc(43dvh * (1 - var(--mobile-reveal, 0)) + 90px * var(--mobile-reveal, 0));
+    height: calc(
+      47dvh * (1 - var(--mobile-reveal, 0)) + (100dvh - 350px) * var(--mobile-reveal, 0)
+    );
+  }
+  .hero-copy {
+    top: 15%;
+  }
+  .hero-actions .text-link {
+    background: var(--paper);
+    padding-inline: 8px;
+  }
+  .hero-description {
+    margin-top: 12px;
+  }
+  .hero-actions {
+    margin-top: 14px;
+  }
+  .lobby-panel .scene-copy {
+    padding: 18px;
+    max-width: none;
+  }
+  .lobby-panel .scene-copy h2 {
+    font-size: 36px;
+  }
+  .scene-copy h2 br {
+    display: block;
+  }
+  .gallery-panel .scene-copy h2 br {
+    display: inline;
+  }
+  .gallery-panel .scene-copy h2 br:after {
+    content: ' ';
+  }
+  .gallery-panel .scene-copy h2 em:before {
+    content: ' ';
+  }
+  .gallery-panel .scene-copy h2 {
+    font-size: 30px;
+  }
+  .scene-copy,
+  .gallery-panel .scene-copy {
+    background: var(--paper);
+  }
+}
+@media (max-height: 650px) and (min-width: 601px) {
+  .lobby-panel .scene-copy {
+    max-width: 340px;
+    top: 19%;
+    padding: 15px;
+  }
+  .lobby-panel .scene-copy h2 {
+    font-size: 36px;
+  }
+  .lobby-panel .scene-copy > p:not(.eyebrow) {
+    font-size: 10px;
+    margin: 8px 0;
+  }
+  .lobby-panel .scene-copy small {
+    display: none;
+  }
+  .scene-copy {
+    max-width: 300px;
+  }
+  .gallery-panel .scene-copy h2 {
+    font-size: 35px;
+  }
+  .gallery-panel .scene-copy h2 br {
+    display: none;
+  }
+  .gallery-panel .scene-copy h2 em:before {
+    content: ' ';
+  }
+  .artwork-label .text-link {
+    min-height: 32px;
+    margin-top: 6px;
+  }
+}

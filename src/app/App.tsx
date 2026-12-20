@@ -1,0 +1,206 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { Tour } from '../pages/Tour';
+import { Archive } from '../pages/Archive';
+import { WorkPage } from '../pages/Work';
+import { Contact, Editorial, NotFound } from '../pages/Editorial';
+import { scenes } from '../engine/timeline';
+import { catalog } from '../data/catalog';
+import { navigationPositions as positions } from '../engine/navigation';
+
+function RouteEffects() {
+  const location = useLocation();
+  const type = useNavigationType();
+  const previous = useRef<{ key: string; url: string; y: number; focus: string | null } | null>(
+    null,
+  );
+  useLayoutEffect(() => {
+    const url = location.pathname + location.search + location.hash;
+    // Save only on a real history entry change, not StrictMode's mount/cleanup probe.
+    if (
+      previous.current &&
+      (previous.current.key !== location.key || previous.current.url !== url)
+    ) {
+      positions.set(previous.current.key, {
+        url: previous.current.url,
+        y: previous.current.y,
+        focus: previous.current.focus,
+      });
+    }
+    previous.current = { key: location.key, url, y: window.scrollY, focus: null };
+    const entry = positions.get(location.key);
+    const cached = entry?.url === url ? entry : undefined;
+    const rememberScroll = () => {
+      if (previous.current) previous.current.y = window.scrollY;
+    };
+    const rememberFocus = () => {
+      if (previous.current)
+        previous.current.focus =
+          document.activeElement?.getAttribute('href') ?? previous.current.focus;
+    };
+    window.addEventListener('scroll', rememberScroll, { passive: true });
+    document.addEventListener('focusin', rememberFocus);
+    let frame = 0;
+    if (!location.hash || (type === 'POP' && cached))
+      frame = requestAnimationFrame(() => {
+        window.scrollTo(0, type === 'POP' ? (cached?.y ?? 0) : 0);
+        if (type === 'POP' && cached?.focus)
+          document
+            .querySelector<HTMLElement>(`a[href="${CSS.escape(cached.focus)}"]`)
+            ?.focus({ preventScroll: true });
+        else if (type !== 'POP') {
+          const main = document.querySelector<HTMLElement>('main');
+          main?.setAttribute('tabindex', '-1');
+          main?.focus({ preventScroll: true });
+        }
+      });
+    const work = catalog.works.find((w) => location.pathname === `/obra/${w.slug}`);
+    const titles: Record<string, string> = {
+      '/': 'Una galería viva',
+      '/archivo': 'El archivo',
+      '/artista': 'Sobre la artista',
+      '/eventos': 'Trayectoria',
+      '/contacto': 'Contacto',
+    };
+    document.title = `${work?.title ?? titles[location.pathname] ?? 'Sala no encontrada'} — MOMO`;
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', rememberScroll);
+      document.removeEventListener('focusin', rememberFocus);
+    };
+  }, [location, type]);
+  return null;
+}
+
+export default function App() {
+  const location = useLocation();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const restoreMenuFocus = useRef(true);
+  const [simple, setSimple] = useState(() => {
+    try {
+      return (
+        localStorage.getItem('momo-simple') === 'true' ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => {
+      if (media.matches) setSimple(true);
+    };
+    media.addEventListener('change', change);
+    return () => media.removeEventListener('change', change);
+  }, []);
+  const toggleSimple = () => {
+    const next = !simple;
+    setSimple(next);
+    try {
+      localStorage.setItem('momo-simple', String(next));
+    } catch {
+      /* The current session remains usable when storage is unavailable. */
+    }
+  };
+  useEffect(() => {
+    dialog.current?.close();
+  }, [location]);
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual';
+  }, []);
+  return (
+    <>
+      <a className="skip-link" href="#contenido">
+        Saltar al contenido
+      </a>
+      <header className="site-header">
+        <Link to="/" className="wordmark" aria-label="MOMO, inicio">
+          MOMO
+        </Link>
+        <nav className="primary-nav" aria-label="Navegación principal">
+          <NavLink to="/" end>
+            Exposición
+          </NavLink>
+          <NavLink to="/archivo">
+            Archivo <span>↗</span>
+          </NavLink>
+          <NavLink to="/contacto">Contacto</NavLink>
+        </nav>
+        <button
+          ref={menuButton}
+          className="menu-button"
+          onClick={() => {
+            restoreMenuFocus.current = true;
+            dialog.current?.showModal();
+          }}
+          aria-label="Abrir directorio de salas"
+        >
+          Directorio{' '}
+          <span className="menu-icon" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+        </button>
+      </header>
+      <RouteEffects />
+      <Routes>
+        <Route path="/" element={<Tour simple={simple} />} />
+        <Route path="/archivo" element={<Archive />} />
+        <Route path="/obra/:slug" element={<WorkPage />} />
+        <Route path="/artista" element={<Editorial kind="artista" />} />
+        <Route path="/eventos" element={<Editorial kind="eventos" />} />
+        <Route path="/contacto" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <div className="demo-indicator">
+        <span className="demo-dot" /> Vista de demostración
+      </div>
+      <dialog
+        ref={dialog}
+        className="directory"
+        onClose={() => {
+          if (restoreMenuFocus.current) menuButton.current?.focus();
+        }}
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest('a')) restoreMenuFocus.current = false;
+          if (event.target === dialog.current) dialog.current?.close();
+        }}
+      >
+        <div className="directory-inner">
+          <div className="directory-top">
+            <span className="eyebrow">El recorrido · Primera entrega</span>
+            <button onClick={() => dialog.current?.close()} aria-label="Cerrar directorio">
+              Cerrar ×
+            </button>
+          </div>
+          <h2>
+            Elige tu
+            <br />
+            <em>propio camino.</em>
+          </h2>
+          <nav aria-label="Salas de la exposición">
+            {scenes.map((scene, i) => (
+              <Link key={scene.id} to={`/#${scene.id}`}>
+                <span className="eyebrow">0{i + 1}</span>
+                <span>{scene.label}</span>
+                <span>↗</span>
+              </Link>
+            ))}
+          </nav>
+          <div className="directory-secondary">
+            <Link to="/archivo">Archivo de obras ↗</Link>
+            <Link to="/artista">La artista ↗</Link>
+            <Link to="/contacto">Contacto ↗</Link>
+          </div>
+          <button className="simple-toggle" aria-pressed={simple} onClick={toggleSimple}>
+            <span>Modo sencillo</span>
+            <span>{simple ? 'Activado ✓' : 'Desactivado'}</span>
+          </button>
+          <p className="small-copy">Imágenes y lectura, sin viajes de cámara.</p>
+        </div>
+      </dialog>
+    </>
+  );
+}

@@ -1,0 +1,92 @@
+{
+  "mode": "demo",
+  "artist": {
+    "name": "MOMO",
+    "bio": null,
+    "statement": null,
+    "portrait": null,
+    "identityApproved": false,
+    "contacts": {
+      "approved": false,
+      "email": null,
+      "instagram": null,
+      "whatsapp": null
+    }
+  },
+  "works": [
+    {
+      "id": "demo-illust-01",
+      "assetId": "illust-01",
+      "slug": "herbario-del-silencio",
+      "title": "Herbario del silencio",
+      "category": "ilustracion",
+      "alt": "Orquídeas en tinta negra con tramado fino sobre papel marfil.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO."
+    },
+    {
+      "id": "demo-paint-01",
+      "assetId": "paint-01",
+      "slug": "lo-que-permanece",
+      "title": "Lo que permanece",
+      "category": "pintura",
+      "alt": "Granada abierta, dos peras y un cuenco claro bajo una rama en flor sobre fondo verde oscuro.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO."
+    },
+    {
+      "id": "demo-paint-02",
+      "assetId": "paint-02",
+      "slug": "territorio-interior",
+      "title": "Territorio interior",
+      "category": "pintura",
+      "alt": "Flor coral y hojas verdes entre formas de paisaje terracota y marfil.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO."
+    },
+    {
+      "id": "demo-illust-02",
+      "assetId": "illust-02",
+      "slug": "formas-de-regreso",
+      "title": "Formas de regreso",
+      "category": "ilustracion",
+      "alt": "Dos cápsulas de semillas y una rama de helecho dibujadas en tinta sobre papel claro.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": false,
+      "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO."
+    }
+  ],
+  "events": [],
+  "series": []
+}

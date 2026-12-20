@@ -1,0 +1,40 @@
+import sharp from 'sharp';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const content = JSON.parse(await readFile('src/data/content.json', 'utf8'));
+const manifest = [];
+for (const work of content.works) {
+  const source = resolve('incoming/generated', `${work.assetId}.png`);
+  const output = `public/assets/artwork/${work.assetId}`;
+  await mkdir(output, { recursive: true });
+  for (const [variant, width, quality] of [
+    ['preview', 640, 80],
+    ['texture', 1024, 85],
+    ['detail', 1600, 90],
+  ]) {
+    const path = `${output}/${variant}.webp`;
+    const result = await sharp(source)
+      .rotate()
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality })
+      .toFile(path);
+    manifest.push({
+      assetId: work.assetId,
+      category: work.category,
+      variant,
+      path: path.replace('public', ''),
+      width: result.width,
+      height: result.height,
+      bytes: result.size,
+      source: 'OpenAI built-in image_gen; original prompt in docs/asset-prompts.json',
+      author: 'AI-generated demonstration',
+      license: 'Generated output; pending human rights review before release',
+      placeholder: true,
+      approval: 'pending',
+      master: `incoming/generated/${work.assetId}.png`,
+    });
+  }
+}
+await writeFile('src/data/assets.json', JSON.stringify(manifest, null, 2) + '\n');
+console.log(`Prepared ${manifest.length} local image variants.`);

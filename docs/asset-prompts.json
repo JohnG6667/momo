@@ -1,0 +1,22 @@
+[
+  {
+    "id": "illust-01",
+    "prompt": "Use case: illustration-story. Create one original fine art botanical ink illustration for a provisional gallery artwork, not a website. Portrait aspect 4:5. An imaginary curving wild orchid branch and unfurling leaves, two exquisite blooms, fine hand-drawn black ink crosshatching with delicate stippling on warm ivory fibrous paper. Asymmetric spacious composition, entire plant contained with generous margins. Subtle antique engraving craft but contemporary restraint. No text, no lettering, no signature, no border, no frame, no watermark. This is original demo art, not attributed to an existing artist.",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "paint-01",
+    "prompt": "Use case: stylized-concept. Single original fine-art oil painting, portrait 4:5, flat straight-on reproduction with no frame. A deep red pomegranate split beside two ochre pears and a small irregular ivory ceramic bowl on a dark walnut table, one thin flowering branch rising into a muted deep forest green background. Beautiful old-master-like side light from upper left, rich restrained red oxide, warm ivory, forest and amber palette, tactile brushstrokes, contemplative asymmetric still life, generous shadow space, contemporary gallery quality. All objects fully composed within artwork. No text, signature, watermark or logo. Original provisional demo art, do not imitate a particular artist.",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "paint-02",
+    "prompt": "Use case: stylized-concept. Original contemporary fine art painting, flat frontal reproduction, portrait 4:5. Large sculptural botanical leaves and a single pale coral flower emerging from an abstract mountainous landscape, muted terracotta red oxide, dusty rose clay, very deep forest green and warm ivory. Matte pigment, visible dry brush and layered paper texture, sophisticated expressive organic composition with asymmetry and negative space, rich but restrained, museum print quality. Entire artwork edge to edge without surrounding frame. No text, no signature, no watermark, no imitation of any specific artist. Provisional gallery demonstration artwork.",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "illust-02",
+    "prompt": "Use case: illustration-story. Single original botanical fine art ink drawing, portrait 4:5. An elegant study of two wild seed pods and a curling fern frond in a light airy asymmetrical arrangement on warm ivory cotton paper. Finely observed black ink, intricate crosshatching, subtle graphite shadows, original hand-drawn linework, generous blank space. No orchid flowers. Straight-on flat scan, no frames or props, no writing, signature, watermark or logos. This is provisional original art for a demo gallery, not an existing artist's work.",
+    "tool": "built-in image_gen"
+  }
+]
