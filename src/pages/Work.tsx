@@ -11,7 +11,9 @@ export function WorkPage() {
   const opener = useRef<HTMLButtonElement>(null);
   const [zoom, setZoom] = useState(false);
   if (!work) return <NotFound />;
-  const next = catalog.works[(catalog.works.indexOf(work) + 1) % catalog.works.length];
+  const series = catalog.series.find((s) => s.id === work.seriesId);
+  const sequence = series ? catalog.works.filter((w) => w.seriesId === series.id) : catalog.works;
+  const next = sequence[(sequence.indexOf(work) + 1) % sequence.length];
   return (
     <main id="contenido" className="page work-page">
       <div className="page-kicker">
@@ -39,6 +41,11 @@ export function WorkPage() {
           <p className="eyebrow">{categoryLabel(work.category)}</p>
           <h1>{work.title}</h1>
           <p>{work.description}</p>
+          {series && (
+            <Link className="text-link" to={`/serie/${series.slug}`}>
+              Serie: {series.title} ↗
+            </Link>
+          )}
           <dl>
             <div>
               <dt>Recurso</dt>

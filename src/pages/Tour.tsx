@@ -12,12 +12,13 @@
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { scenes, featuredIndex, smooth } from '../engine/timeline';
+import { scenes, featuredIndex, photoSeriesIndex, opticalState, smooth } from '../engine/timeline';
 import { tourStore } from '../engine/scroll';
 import { catalog, categoryLabel } from '../data/catalog';
 import { Botanical } from '../components/Botanical';
 import { Artwork } from '../components/Artwork';
 import { ExtendedTour } from './ExtendedTour';
+import { PhotographyTour } from './PhotographyTour';
 import { navigationPositions } from '../engine/navigation';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -57,8 +58,10 @@ export function Tour({ simple }: { simple: boolean }) {
   const navigationType = useNavigationType();
   const [active, setActive] = useState('entrada');
   const [featured, setFeatured] = useState(0);
+  const [seriesIndex, setSeriesIndex] = useState(0);
   const [available, setAvailable] = useState(supportsWebGL);
   const [ready, setReady] = useState(false);
+  const [photosReady, setPhotosReady] = useState(false);
   const [shortViewport, setShortViewport] = useState(
     () => matchMedia('(max-height: 500px)').matches,
   );
@@ -70,6 +73,7 @@ export function Tour({ simple }: { simple: boolean }) {
   }, []);
   const fallback = simple || !available || shortViewport;
   const onReady = useCallback(() => setReady(true), []);
+  const onPhotosReady = useCallback(() => setPhotosReady(true), []);
   const onLost = useCallback(() => setAvailable(false), []);
   const work = catalog.works[featured];
 
@@ -95,6 +99,11 @@ export function Tour({ simple }: { simple: boolean }) {
       tourStore.set({ id, p, total });
       setActive(id);
       setFeatured(featuredIndex(p));
+      setSeriesIndex(photoSeriesIndex(p));
+      container.style.setProperty(
+        '--optical-cover',
+        String(id === 'objetivo' ? opticalState(p).cover : 0),
+      );
       container.style.setProperty(
         '--intro-opacity',
         String(1 - smooth(0.35, 0.65, id === 'entrada' ? p : 1)),
@@ -202,6 +211,7 @@ export function Tour({ simple }: { simple: boolean }) {
           </div>
         </section>
         <ExtendedTour active={active} featured={featured} simple />
+        <PhotographyTour active={active} seriesIndex={seriesIndex} simple />
         <TourEnd />
       </main>
     );
@@ -221,7 +231,7 @@ export function Tour({ simple }: { simple: boolean }) {
       </div>
       <CanvasBoundary onError={onLost}>
         <Suspense fallback={null}>
-          <GalleryCanvas onReady={onReady} onLost={onLost} />
+          <GalleryCanvas onReady={onReady} onLost={onLost} onPhotosReady={onPhotosReady} />
         </Suspense>
       </CanvasBoundary>
       <section
@@ -347,6 +357,7 @@ export function Tour({ simple }: { simple: boolean }) {
         </div>
       </section>
       <ExtendedTour active={active} featured={featured} />
+      <PhotographyTour active={active} seriesIndex={seriesIndex} ready={photosReady} />
       <div className="tour-tail" />
       <div className="tour-hud">
         <span className="hud-current">
@@ -384,7 +395,7 @@ function TourEnd() {
         </Link>
       </div>
       <p className="end-note">
-        El recorrido ya reúne trazo, mural y materia. La sala de fotografía y el taller están en
+        El recorrido reúne trazo, mural, materia y mirada. El taller y la sala de cierre están en
         preparación.
       </p>
       <Link className="footer-wordmark" to="/#entrada">

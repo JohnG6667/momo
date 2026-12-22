@@ -2,10 +2,11 @@ import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
-import { viewPose, smooth } from '../engine/timeline';
+import { viewPose, opticalState, smooth } from '../engine/timeline';
 import { tourStore } from '../engine/scroll';
 import { catalog } from '../data/catalog';
 import { Mural, UpperGallery } from './Expansion';
+import { PhotographicWing } from './PhotographicWing';
 
 type V3 = [number, number, number];
 
@@ -177,9 +178,18 @@ function Floor() {
   );
 }
 
-function World({ onReady, onLost }: { onReady: () => void; onLost: () => void }) {
+function World({
+  onReady,
+  onLost,
+  onPhotosReady,
+}: {
+  onReady: () => void;
+  onLost: () => void;
+  onPhotosReady: () => void;
+}) {
   const left = useRef<THREE.Group>(null);
   const right = useRef<THREE.Group>(null);
+  const lowerFloors = useRef<THREE.Group>(null);
   const { camera, invalidate, gl, size } = useThree();
   const lastOpening = useRef(-1);
   useEffect(() => {
@@ -188,6 +198,9 @@ function World({ onReady, onLost }: { onReady: () => void; onLost: () => void })
     gl.shadowMap.needsUpdate = true;
     const apply = () => {
       const state = tourStore.get();
+      if (lowerFloors.current)
+        lowerFloors.current.visible =
+          state.id !== 'mirada' && !(state.id === 'objetivo' && opticalState(state.p).nextFloor);
       const pose = viewPose(state.id, state.p, size.width < 700);
       camera.position.set(...pose.position);
       camera.lookAt(...pose.target);
@@ -224,64 +237,67 @@ function World({ onReady, onLost }: { onReady: () => void; onLost: () => void })
       <color attach="background" args={['#ede3d0']} />
       <ambientLight intensity={1.1} color="#fff3df" />
       <hemisphereLight args={['#fff9ed', '#8b7760', 1.1]} />
-      <directionalLight
-        position={[-4, 9, 6]}
-        intensity={2.5}
-        color="#fff1d6"
-        castShadow
-        shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-12}
-        shadow-camera-right={12}
-        shadow-camera-top={10}
-        shadow-camera-bottom={-10}
-        shadow-bias={-0.0004}
-      />
-      <pointLight position={[0, 4, -5]} intensity={28} distance={15} color="#ffead0" />
-      <Floor />
-      <Block at={[-7, 3.5, 0.6]} size={[10.4, 7, 0.5]} />
-      <Block at={[7, 3.5, 0.6]} size={[10.4, 7, 0.5]} />
-      <Block at={[0, 6, 0.6]} size={[3.6, 2.6, 0.5]} />
-      <Arch z={0.85} />
-      <mesh position={[0, 2.9, 0.79]}>
-        <circleGeometry args={[1.8, 48, 0, Math.PI]} />
-        <meshStandardMaterial color="#182d27" roughness={0.75} />
-      </mesh>
-      <mesh position={[0, 2.9, 0.86]}>
-        <torusGeometry args={[1.45, 0.012, 8, 48, Math.PI]} />
-        <meshStandardMaterial color="#b69555" metalness={0.5} roughness={0.5} />
-      </mesh>
-      <DoorLeaf side={-1} groupRef={left} />
-      <DoorLeaf side={1} groupRef={right} />
-      <Block at={[0, 2.7, -9]} size={[13, 5.4, 0.3]} />
-      <Block at={[-6.5, 2.7, -4.5]} size={[0.3, 5.4, 9]} />
-      <Block at={[6.5, 2.7, -5.55]} size={[0.3, 5.4, 6.9]} />
-      <Suspense fallback={null}>
-        <Mural />
-      </Suspense>
-      <UpperGallery />
-      <Block at={[0, 5.3, -4.5]} size={[13, 0.2, 9]} />
-      <Block at={[0, 0.12, -8.8]} size={[13, 0.24, 0.08]} color="#c6b89e" />
-      {[-5.6].map((x) => (
-        <group key={x}>
-          <Block at={[x, 2.65, -3]} size={[0.35, 5.3, 0.35]} color="#cec0a7" />
-          <Block at={[x, 0.13, -3]} size={[0.5, 0.26, 0.5]} color="#b9a98f" />
-        </group>
-      ))}
-      {catalog.works.slice(0, 3).map((work, i) => (
-        <Painting key={work.id} assetId={work.assetId} x={-3 + i * 3} />
-      ))}
-      <group position={[-4.6, 0, -1.8]}>
-        <Block at={[0, 0.95, 0]} size={[0.75, 1.9, 0.75]} color="#c8b89a" />
-        <mesh position={[0, 2.23, 0]} castShadow>
-          <torusGeometry args={[0.27, 0.11, 16, 40]} />
-          <meshStandardMaterial color="#ad6247" roughness={0.85} />
+      <PhotographicWing onReady={onPhotosReady} />
+      <group ref={lowerFloors}>
+        <directionalLight
+          position={[-4, 9, 6]}
+          intensity={2.5}
+          color="#fff1d6"
+          castShadow
+          shadow-mapSize={[2048, 2048]}
+          shadow-camera-left={-12}
+          shadow-camera-right={12}
+          shadow-camera-top={10}
+          shadow-camera-bottom={-10}
+          shadow-bias={-0.0004}
+        />
+        <pointLight position={[0, 4, -5]} intensity={28} distance={15} color="#ffead0" />
+        <Floor />
+        <Block at={[-7, 3.5, 0.6]} size={[10.4, 7, 0.5]} />
+        <Block at={[7, 3.5, 0.6]} size={[10.4, 7, 0.5]} />
+        <Block at={[0, 6, 0.6]} size={[3.6, 2.6, 0.5]} />
+        <Arch z={0.85} />
+        <mesh position={[0, 2.9, 0.79]}>
+          <circleGeometry args={[1.8, 48, 0, Math.PI]} />
+          <meshStandardMaterial color="#182d27" roughness={0.75} />
         </mesh>
-      </group>
-      <group position={[-2.3, 0, -2.2]}>
-        <Block at={[0, 0.52, 0]} size={[1.8, 0.12, 0.55]} color="#513d2b" />
-        {[-0.7, 0.7].map((x) => (
-          <Block key={x} at={[x, 0.25, 0]} size={[0.1, 0.5, 0.4]} color="#342c23" />
+        <mesh position={[0, 2.9, 0.86]}>
+          <torusGeometry args={[1.45, 0.012, 8, 48, Math.PI]} />
+          <meshStandardMaterial color="#b69555" metalness={0.5} roughness={0.5} />
+        </mesh>
+        <DoorLeaf side={-1} groupRef={left} />
+        <DoorLeaf side={1} groupRef={right} />
+        <Block at={[0, 2.7, -9]} size={[13, 5.4, 0.3]} />
+        <Block at={[-6.5, 2.7, -4.5]} size={[0.3, 5.4, 9]} />
+        <Block at={[6.5, 2.7, -5.55]} size={[0.3, 5.4, 6.9]} />
+        <Suspense fallback={null}>
+          <Mural />
+        </Suspense>
+        <UpperGallery />
+        <Block at={[0, 5.3, -4.5]} size={[13, 0.2, 9]} />
+        <Block at={[0, 0.12, -8.8]} size={[13, 0.24, 0.08]} color="#c6b89e" />
+        {[-5.6].map((x) => (
+          <group key={x}>
+            <Block at={[x, 2.65, -3]} size={[0.35, 5.3, 0.35]} color="#cec0a7" />
+            <Block at={[x, 0.13, -3]} size={[0.5, 0.26, 0.5]} color="#b9a98f" />
+          </group>
         ))}
+        {catalog.works.slice(0, 3).map((work, i) => (
+          <Painting key={work.id} assetId={work.assetId} x={-3 + i * 3} />
+        ))}
+        <group position={[-4.6, 0, -1.8]}>
+          <Block at={[0, 0.95, 0]} size={[0.75, 1.9, 0.75]} color="#c8b89a" />
+          <mesh position={[0, 2.23, 0]} castShadow>
+            <torusGeometry args={[0.27, 0.11, 16, 40]} />
+            <meshStandardMaterial color="#ad6247" roughness={0.85} />
+          </mesh>
+        </group>
+        <group position={[-2.3, 0, -2.2]}>
+          <Block at={[0, 0.52, 0]} size={[1.8, 0.12, 0.55]} color="#513d2b" />
+          {[-0.7, 0.7].map((x) => (
+            <Block key={x} at={[x, 0.25, 0]} size={[0.1, 0.5, 0.4]} color="#342c23" />
+          ))}
+        </group>
       </group>
     </>
   );
@@ -290,9 +306,11 @@ function World({ onReady, onLost }: { onReady: () => void; onLost: () => void })
 export default function GalleryCanvas({
   onReady,
   onLost,
+  onPhotosReady,
 }: {
   onReady: () => void;
   onLost: () => void;
+  onPhotosReady: () => void;
 }) {
   return (
     <div className="gallery-canvas" aria-hidden="true">
@@ -300,14 +318,15 @@ export default function GalleryCanvas({
         shadows={{ type: THREE.PCFShadowMap }}
         frameloop="demand"
         dpr={[1, 1.5]}
-        camera={{ position: [0, 2, 9], fov: 44 }}
+        camera={{ position: [0, 2, 9], fov: 44, near: 0.03 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         fallback={null}
       >
         <Suspense fallback={null}>
-          <World onReady={onReady} onLost={onLost} />
+          <World onReady={onReady} onLost={onLost} onPhotosReady={onPhotosReady} />
         </Suspense>
       </Canvas>
+      <div className="optical-curtain" />
     </div>
   );
 }

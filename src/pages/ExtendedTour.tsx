@@ -17,7 +17,7 @@ export function ExtendedTour({
   const mural = catalog.works.find((w) => w.category === 'mural')!;
   return (
     <>
-      {scenes.slice(3).map((scene) => {
+      {scenes.slice(3, 6).map((scene) => {
         const work = scene.id === 'murales' ? mural : objects[featured];
         return (
           <section

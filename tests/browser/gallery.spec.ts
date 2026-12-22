@@ -97,7 +97,14 @@ test('keyboard directory and accessible HTML pages', async ({ page }) => {
   await expect(page.locator('.directory')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Abrir directorio de salas' })).toBeFocused();
-  for (const route of ['/archivo', '/obra/herbario-del-silencio', '/contacto', '/artista']) {
+  for (const route of [
+    '/archivo',
+    '/obra/herbario-del-silencio',
+    '/contacto',
+    '/artista',
+    '/serie/respirar-el-bosque',
+    '/serie/la-luz-habita',
+  ]) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
@@ -203,6 +210,8 @@ for (const [width, height] of [
       else {
         await expect(page.locator('.tour')).toHaveClass(/is-ready/);
         await expect(page.locator('.tour')).toHaveAttribute('data-active-scene', id);
+        if (id === 'mirada')
+          await expect(page.locator('canvas')).toHaveAttribute('data-photos-ready', 'true');
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
@@ -220,3 +229,59 @@ for (const [width, height] of [
     await page.screenshot({ path: `qa/${width}x${height}-archivo.png`, fullPage: true });
   });
 }
+
+test('photographic series link tour, archive and detail with reversible optical transition', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  const missing: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('response', (response) => {
+    if (response.status() >= 400) missing.push(response.url());
+  });
+  await page.goto('/#objetivo');
+  await expect(page.locator('.tour')).toHaveClass(/is-ready/);
+  await expect(page.locator('canvas')).toHaveAttribute('data-photos-ready', 'true');
+  const jump = async (p: number) => {
+    await page.evaluate((p) => {
+      const el = document.getElementById('objetivo')!;
+      scrollTo(0, el.offsetTop + el.offsetHeight * p);
+    }, p);
+    await expect
+      .poll(async () => Number(await page.locator('canvas').getAttribute('data-progress')))
+      .toBeCloseTo(p, 2);
+  };
+  await jump(0.5);
+  const first = await page.locator('.gallery-canvas').screenshot({ path: 'qa/lens-half.png' });
+  for (const p of [0.64, 0.74, 0.76, 0.9, 0.99, 0.9, 0.76, 0.74, 0.64]) {
+    await jump(p);
+    if (p === 0.74 || p === 0.76)
+      await expect(page.locator('.optical-curtain')).toHaveCSS('opacity', '1');
+    await page.screenshot({ path: `qa/lens-${p}.png` });
+  }
+  await jump(0.5);
+  expect(await page.locator('.gallery-canvas').screenshot()).toEqual(first);
+  await page.getByRole('link', { name: 'Ir a fotografía' }).click();
+  for (const [name, slug] of [
+    ['Respirar el bosque', 'respirar-el-bosque'],
+    ['La luz habita', 'la-luz-habita'],
+  ]) {
+    await page.getByRole('button', { name: `Ver serie ${name}` }).click();
+    const before = await page.evaluate(() => scrollY);
+    await page.getByRole('link', { name: 'Explorar serie completa' }).click();
+    await expect(page).toHaveURL(new RegExp(`/serie/${slug}`));
+    await expect(page.locator('.series-sequence > li')).toHaveCount(3);
+    await expect(page).toHaveTitle(`${name} — MOMO`);
+    await page.locator('.series-image').first().click();
+    await expect(page.locator('.work-info')).toContainText('generada con IA');
+    await page.goBack();
+    await page.goBack();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(before, 0);
+  }
+  await page.goto('/archivo?categoria=fotografia');
+  await expect(page.locator('.work-card')).toHaveCount(6);
+  await page.goto('/serie/no-existe');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Esta sala');
+  expect(errors).toEqual([]);
+  expect(missing).toEqual([]);
+});

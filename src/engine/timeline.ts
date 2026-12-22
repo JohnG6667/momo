@@ -5,6 +5,8 @@ export const scenes = [
   { id: 'murales', label: 'Muros vivos', height: 240, station: 0.77 },
   { id: 'ascenso', label: 'De la imagen a la materia', height: 170, station: 0.5 },
   { id: 'materia', label: 'Materia y criaturas', height: 340, station: 0.28 },
+  { id: 'objetivo', label: 'De la materia a la mirada', height: 170, station: 0.3 },
+  { id: 'mirada', label: 'Luz y mirada', height: 320, station: 0.28 },
 ] as const;
 
 export type SceneId = (typeof scenes)[number]['id'];
@@ -61,7 +63,25 @@ const keys: Record<SceneId, Key[]> = {
     { p: 0.46, position: [19.3, 5.3, -1.2], target: [18.9, 5.1, -4.7], fov: 48 },
     { p: 0.64, position: [19.3, 5.3, -1.2], target: [18.9, 5.1, -4.7], fov: 48 },
     { p: 0.72, position: [22.3, 5.3, -1.2], target: [21.9, 5.1, -4.7], fov: 48 },
-    { p: 1, position: [22.3, 5.3, -1.2], target: [21.9, 5.1, -4.7], fov: 48 },
+    { p: 0.9, position: [22.3, 5.3, -1.2], target: [21.9, 5.1, -4.7], fov: 48 },
+    { p: 1, position: [20.8, 5.3, -2.6], target: [21.5, 5.3, 0], fov: 48 },
+  ],
+  objetivo: [
+    { p: 0, position: [20.8, 5.3, -2.6], target: [21.5, 5.3, 0], fov: 48 },
+    { p: 0.25, position: [20.9, 5.45, -2.4], target: [22.3, 5.3, 0], fov: 44 },
+    { p: 0.3, position: [20.9, 5.45, -2.4], target: [22.3, 5.3, 0], fov: 44 },
+    { p: 0.65, position: [21.47, 5.3, -0.68], target: [21.47, 5.3, 0], fov: 40 },
+    { p: 0.749, position: [21.47, 5.3, -0.68], target: [21.47, 5.3, 0], fov: 40 },
+    // The optical mask is fully closed throughout this deliberate change of floor.
+    { p: 0.75, position: [0, 8.9, -28], target: [1, 9.2, -35.8], fov: 48 },
+    { p: 1, position: [0, 8.9, -28], target: [1, 9.2, -35.8], fov: 48 },
+  ],
+  mirada: [
+    { p: 0, position: [0, 8.9, -28], target: [1, 9.2, -35.8], fov: 48 },
+    { p: 0.18, position: [-0.8, 8.9, -29.6], target: [-0.7, 9.2, -35.8], fov: 48 },
+    { p: 0.4, position: [-0.8, 8.9, -29.6], target: [-0.7, 9.2, -35.8], fov: 48 },
+    { p: 0.6, position: [5.2, 8.9, -29.6], target: [5.3, 9.2, -35.8], fov: 48 },
+    { p: 1, position: [5.2, 8.9, -29.6], target: [5.3, 9.2, -35.8], fov: 48 },
   ],
 };
 
@@ -82,13 +102,28 @@ export function cameraPose(id: SceneId, progress: number): Pose {
 
 export const featuredIndex = (p: number) => (p < 0.41 ? 0 : p < 0.68 ? 1 : 2);
 
+export const photoSeriesIndex = (p: number) => (p < 0.5 ? 0 : 1);
+export function opticalState(p: number) {
+  return {
+    closure: smooth(0.36, 0.68, p),
+    cover: smooth(0.64, 0.7, p) * (1 - smooth(0.82, 0.94, p)),
+    nextFloor: p >= 0.75,
+  };
+}
+
 /** Responsive framing preserves the exact pose at every chapter boundary. */
 export function viewPose(id: SceneId, p: number, mobile: boolean): Pose {
   const pose = cameraPose(id, p);
   if (!mobile) return pose;
   pose.fov = 48;
-  if (id === 'ascenso' || id === 'materia') {
-    if (id === 'materia') pose.target[0] += 1.1 * smooth(0, 0.18, p);
+  if (['ascenso', 'materia', 'objetivo', 'mirada'].includes(id)) {
+    if (id === 'materia') pose.target[0] += 1.1 * smooth(0, 0.18, p) * (1 - smooth(0.9, 1, p));
+    if (id === 'objetivo') pose.target[0] -= 0.8 * smooth(0, 0.25, p) * (1 - smooth(0.3, 0.65, p));
+    if (id === 'mirada') {
+      const t = smooth(0, 0.18, p);
+      pose.position[0] += 0.8 * t;
+      pose.target[0] += 1.5 * t;
+    }
     return pose;
   }
   const entry = id === 'entrada' ? smooth(0.45, 1, p) : 1;

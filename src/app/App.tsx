@@ -8,6 +8,7 @@ const ObjectStudio = import.meta.env.DEV
 import { Tour } from '../pages/Tour';
 import { Archive } from '../pages/Archive';
 import { WorkPage } from '../pages/Work';
+import { SeriesPage } from '../pages/Series';
 import { Contact, Editorial, NotFound } from '../pages/Editorial';
 import { scenes } from '../engine/timeline';
 import { catalog } from '../data/catalog';
@@ -60,6 +61,7 @@ function RouteEffects() {
         }
       });
     const work = catalog.works.find((w) => location.pathname === `/obra/${w.slug}`);
+    const series = catalog.series.find((s) => location.pathname === `/serie/${s.slug}`);
     const titles: Record<string, string> = {
       '/': 'Una galería viva',
       '/archivo': 'El archivo',
@@ -67,7 +69,7 @@ function RouteEffects() {
       '/eventos': 'Trayectoria',
       '/contacto': 'Contacto',
     };
-    document.title = `${work?.title ?? titles[location.pathname] ?? 'Sala no encontrada'} — MOMO`;
+    document.title = `${work?.title ?? series?.title ?? titles[location.pathname] ?? 'Sala no encontrada'} — MOMO`;
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', rememberScroll);
@@ -164,6 +166,7 @@ export default function App() {
         <Route path="/" element={<Tour simple={simple} />} />
         <Route path="/archivo" element={<Archive />} />
         <Route path="/obra/:slug" element={<WorkPage />} />
+        <Route path="/serie/:slug" element={<SeriesPage />} />
         <Route path="/artista" element={<Editorial kind="artista" />} />
         <Route path="/eventos" element={<Editorial kind="eventos" />} />
         <Route path="/contacto" element={<Contact />} />

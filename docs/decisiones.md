@@ -35,3 +35,14 @@ Mural con máscara, escalera y segunda planta, objetos/cerámica, cámara y diaf
 - Sombras de renders con normal bias para eliminar acne, perfiles de vasija/cuenco suavizados mediante spline. Instancing de peldaños y soportes evita 58 draw calls respecto a la implementación inicial.
 - La ruta de captura solo existe en desarrollo. Importación condicional y lazy evita incluir el estudio en producción o cargar WebGL al abrir páginas editoriales.
 - Recursos con `origin=ai|model|approved` validado; falta revisión humana para publicación. No se publicaron referencias ni se desplegó el sitio.
+
+## 2026-12-22 · Objetivo y fotografía, G–H
+
+- Cámara genérica original sobre pedestal de la segunda planta, sin marca. Ocho láminas forman una apertura poligonal: se actualizan los vértices interiores de geometrías reutilizadas; el borde exterior queda contenido en el objetivo. No se crean geometrías por frame.
+- La oclusión depende de `opticalState(p)`: cerrada completamente entre p=0.70 y 0.82. El cambio de planta ocurre entre 0.749 y 0.75, oculto en ambos sentidos. Los controles DOM siguen utilizables durante el cierre. No se afirma continuidad física entre plantas en este umbral óptico.
+- Tercera planta separada, suelo y=7.2 y cámara y=8.9. Sala verde/carbono con dos impresiones principales, marcos, focos y banco. Las imágenes conservan proporción y color mediante material básico sRGB sin tone mapping.
+- `PhotographyRoom` se importa al alcanzar materia, objetivo o mirada. Solo se descargan las dos texturas destacadas; las otras imágenes pertenecen a las páginas de serie. Al saltar a fotografía con carga lenta se presenta una imagen HTML y los enlaces, hasta que la sala esté lista.
+- Seis imágenes nuevas generadas por la herramienta integrada image_gen, no fotografías documentales reales: bosque/vegetación y luz/arquitectura. Másteres `incoming/generated/photo-a-01.png` a `photo-b-03.png`; derivados públicos, prompts y procedencia registrados. Sin personas identificables, marcas ni atribución a MOMO.
+- Series en el catálogo con id, slug, descripción, coverId y estado provisional; obras enlazadas mediante seriesId. Validador comprueba referencias, portadas, unicidad y mínimo dos obras por serie. El orden editorial sigue el catálogo. Navegación por serie en `/serie/:slug`, archivo y fichas, con título de documento y restauración de historial.
+- Revisión visual corrigió láminas que sobresalían del objetivo, orientación del encuadre de la cámara y borde derecho del print en escritorio. G–H permanecen en nivel de prototipo: materialidad final y conexión con taller pendientes.
+- El cambio de planta desactiva grupos completos, incluidas sus luces, manteniendo un único canvas y el mismo store. La pasada de medición A–H pasó de 16.8 a 20.3 FPS rAF de escritorio en SwiftShader; no se declara alcanzada la meta de 60 FPS ni se extrapola a GPU física. Detalle en PROGRESS.md y registro privado qa/metrics.json.

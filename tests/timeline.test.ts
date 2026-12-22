@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cameraPose, viewPose, scenes } from '../src/engine/timeline';
+import { cameraPose, viewPose, opticalState, scenes } from '../src/engine/timeline';
 
 describe('deterministic camera journey', () => {
   it('keeps mobile chapter transitions continuous', () => {
@@ -28,7 +28,9 @@ describe('deterministic camera journey', () => {
           expect(pose.position[2]).toBeLessThan(-0.1);
         }
         if (scene.id === 'materia') expect(pose.position[1]).toBeGreaterThan(5);
-        expect(pose.position[2]).toBeGreaterThan(-8.5);
+        expect(pose.position[2]).toBeGreaterThan(
+          scene.id === 'mirada' || scene.id === 'objetivo' ? -35.8 : -8.5,
+        );
       }
     }
   });
@@ -43,5 +45,26 @@ describe('deterministic camera journey', () => {
   it('crosses the doorway only after its leaves have opened', () => {
     for (let p = 0; p <= 0.84; p += 0.01)
       expect(cameraPose('entrada', p).position[2]).toBeGreaterThan(1);
+  });
+  it('changes floors only behind a completely closed optical mask', () => {
+    for (const p of [0.74, 0.749, 0.7495, 0.75, 0.76, 0.82]) expect(opticalState(p).cover).toBe(1);
+    expect(opticalState(0).cover).toBe(0);
+    expect(opticalState(1).cover).toBe(0);
+    expect(opticalState(0.74).nextFloor).toBe(false);
+    expect(opticalState(0.75).nextFloor).toBe(true);
+    for (let i = 0; i <= 100; i++) {
+      const state = opticalState(i / 100);
+      expect(state.cover).toBeGreaterThanOrEqual(0);
+      expect(state.cover).toBeLessThanOrEqual(1);
+      if (i) expect(state.closure).toBeGreaterThanOrEqual(opticalState((i - 1) / 100).closure);
+    }
+  });
+  it('holds both photographic stations and keeps a human eye height on the third floor', () => {
+    for (const mobile of [false, true]) {
+      expect(viewPose('mirada', 0.2, mobile)).toEqual(viewPose('mirada', 0.39, mobile));
+      expect(viewPose('mirada', 0.61, mobile)).toEqual(viewPose('mirada', 0.81, mobile));
+      for (let i = 0; i <= 100; i++)
+        expect(viewPose('mirada', i / 100, mobile).position[1] - 7.2).toBeCloseTo(1.7);
+    }
   });
 });

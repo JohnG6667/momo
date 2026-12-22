@@ -1,6 +1,6 @@
 # MOMO · Una galería viva
 
-Prototipo de exposición digital narrada por scroll. Seis capítulos: umbral, vestíbulo, galería, mural, ascenso y sala de materia, con archivo y fichas independientes. Ver estado y limitaciones en [PROGRESS.md](PROGRESS.md).
+Prototipo de exposición digital narrada por scroll. Ocho capítulos: umbral, vestíbulo, galería, mural, ascenso, materia, objetivo y fotografía; con archivo, series y fichas independientes. Ver estado y limitaciones en [PROGRESS.md](PROGRESS.md).
 
 ## Ejecutar localmente
 
@@ -37,7 +37,7 @@ Con preview activo, `node scripts/measure.mjs` registra métricas locales. Captu
 - `public/assets/`: derivados locales y licencias tipográficas.
 - `scripts/`: preparación de imágenes, validación y medición.
 
-El archivo contiene cinco imágenes de demo generadas con image_gen y tres renders de modelos paramétricos originales; no se atribuyen a MOMO. Prompts exactos en `docs/asset-prompts.json`; veinticuatro derivados WebP en `public/assets/artwork/`; másteres privados en `incoming/generated/`. Para capturar los modelos con dev activo: `node scripts/capture-objects.mjs`. Para regenerar derivados con los másteres disponibles: `node scripts/prepare-assets.mjs`. El repositorio ya contiene los WebP necesarios para ejecutar una clonación limpia.
+El archivo contiene once imágenes de demo generadas con image_gen y tres renders de modelos paramétricos originales; no se atribuyen a MOMO. Las seis imágenes de apariencia fotográfica se organizan en dos series: `/serie/respirar-el-bosque` y `/serie/la-luz-habita`. Prompts exactos en `docs/asset-prompts.json`; cuarenta y dos derivados WebP en `public/assets/artwork/`; másteres privados en `incoming/generated/`. Para capturar los modelos con dev activo: `node scripts/capture-objects.mjs`. Para regenerar derivados con los másteres disponibles: `node scripts/prepare-assets.mjs`. El repositorio ya contiene los WebP necesarios para ejecutar una clonación limpia.
 
 El contacto solo copia una referencia. Biografía, retrato, precios, dimensiones, fechas y contactos reales siguen pendientes. La demo tiene noindex; `npm run build:release` se bloquea hasta integrar contenido aprobado y prerender de rutas.
 
@@ -45,4 +45,4 @@ El contacto solo copia una referencia. Biografía, retrato, precios, dimensiones
 
 React Router usa History API: servir archivos existentes y resolver otras rutas a `index.html`. Se incluye `public/_redirects` para hosts compatibles. En Nginx, la regla equivalente es `try_files $uri $uri/ /index.html;`. No se ha desplegado el sitio. Antes de publicar, completar prerender y metadatos aprobados.
 
-Ver decisiones y licencias en `docs/decisiones.md`; integración del contenido real en `docs/06_CONTENT_HANDOFF.md`. G–J, pulido artístico final y pruebas en dispositivos físicos siguen pendientes.
+Ver decisiones y licencias en `docs/decisiones.md`; integración del contenido real en `docs/06_CONTENT_HANDOFF.md`. I–J, pulido artístico final y pruebas en dispositivos físicos siguen pendientes.

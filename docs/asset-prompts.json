@@ -23,5 +23,41 @@
     "id": "mural-01",
     "tool": "built-in image_gen",
     "prompt": "Use case: stylized-concept. Create one ORIGINAL horizontal botanical mural artwork, aspect ratio 2:1. Flat straight-on full artwork, no room, no frame, no text, no signature. An elegant imaginary long-winged bird moving through giant coral flowers, curling deep forest-green leaves and warm ivory negative space, muted ochre seed pods, red oxide and clay pink accents. Hand-painted matte pigment with beautiful tangible brush grain, intricate black organic outlines and selective crosshatching, a contemporary neotraditional botanical composition, balanced and spacious rather than busy. Entire composition contained, no identifiable franchise character, no imitation of a specific artist. Provisional AI demonstration artwork for MOMO museum; not attributed to MOMO."
+  },
+  {
+    "id": "photo-a-01",
+    "prompt": "Use case: photorealistic-natural. Asset type: provisional image for an art photography portfolio prototype, clearly labeled AI demo by its surrounding UI. Create one original high quality fine art photographic image. Subject: A layered cloud forest, low morning mist between slim trunks, giant fern fronds close to camera and natural moss. A narrow shaft of soft sunlight reveals dew. Landscape 3:2. Medium: convincing optical photography with subtle grain, realistic exposure and restrained color, carefully composed negative space. Entire image is the photograph, edge to edge, no frame, no collage, no typography, signatures, watermarks, logos, recognizable people or identifiable locations. Not a representation of a real photographer's work. No illustration or painterly effect.",
+    "tool": "built-in image_gen",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "photo-a-02",
+    "prompt": "Use case: photorealistic-natural. Asset type: provisional image for an art photography portfolio prototype, clearly labeled AI demo by its surrounding UI. Create one original high quality fine art photographic image. Subject: Intimate close-up of a single unfurling fern among dark wet foliage in a cloud forest, droplets, restrained natural green tones, shallow optical depth of field, no fake bokeh circles. Portrait 4:5. Medium: convincing optical photography with subtle grain, realistic exposure and restrained color, carefully composed negative space. Entire image is the photograph, edge to edge, no frame, no collage, no typography, signatures, watermarks, logos, recognizable people or identifiable locations. Not a representation of a real photographer's work. No illustration or painterly effect.",
+    "tool": "built-in image_gen",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "photo-a-03",
+    "prompt": "Use case: photorealistic-natural. Asset type: provisional image for an art photography portfolio prototype, clearly labeled AI demo by its surrounding UI. Create one original high quality fine art photographic image. Subject: A clear shallow forest stream over weathered stones, delicate reflections of canopy, one fallen ochre leaf, gentle ripples, quiet diffused daylight, natural textures. Landscape 3:2. Medium: convincing optical photography with subtle grain, realistic exposure and restrained color, carefully composed negative space. Entire image is the photograph, edge to edge, no frame, no collage, no typography, signatures, watermarks, logos, recognizable people or identifiable locations. Not a representation of a real photographer's work. No illustration or painterly effect.",
+    "tool": "built-in image_gen",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "photo-b-01",
+    "prompt": "Use case: photorealistic-natural. Asset type: provisional image for an art photography portfolio prototype, clearly labeled AI demo by its surrounding UI. Create one original high quality fine art photographic image. Subject: An anonymous ordinary plaster stairwell with a deep rectangular window, oblique afternoon sunlight creating a precise geometric shadow, worn ivory plaster and warm muted clay floor, quiet human scale, no luxury hotel styling. Landscape 3:2. Medium: convincing optical photography with subtle grain, realistic exposure and restrained color, carefully composed negative space. Entire image is the photograph, edge to edge, no frame, no collage, no typography, signatures, watermarks, logos, recognizable people or identifiable locations. Not a representation of a real photographer's work. No illustration or painterly effect.",
+    "tool": "built-in image_gen",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "photo-b-02",
+    "prompt": "Use case: photorealistic-natural. Asset type: provisional image for an art photography portfolio prototype, clearly labeled AI demo by its surrounding UI. Create one original high quality fine art photographic image. Subject: A close architectural study of light on a simple white curved wall beside a dark doorway, a tiny patch of terracotta floor, soft imperfections, austere and tactile. Portrait 4:5. Medium: convincing optical photography with subtle grain, realistic exposure and restrained color, carefully composed negative space. Entire image is the photograph, edge to edge, no frame, no collage, no typography, signatures, watermarks, logos, recognizable people or identifiable locations. Not a representation of a real photographer's work. No illustration or painterly effect.",
+    "tool": "built-in image_gen",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "photo-b-03",
+    "prompt": "Use case: photorealistic-natural. Asset type: provisional image for an art photography portfolio prototype, clearly labeled AI demo by its surrounding UI. Create one original high quality fine art photographic image. Subject: A rainy anonymous courtyard seen through a glass pane, delicate water droplets in foreground, muted amber reflection of one window on grey stone, calm evening natural light. Landscape 3:2. Medium: convincing optical photography with subtle grain, realistic exposure and restrained color, carefully composed negative space. Entire image is the photograph, edge to edge, no frame, no collage, no typography, signatures, watermarks, logos, recognizable people or identifiable locations. Not a representation of a real photographer's work. No illustration or painterly effect.",
+    "tool": "built-in image_gen",
+    "date": "2026-12-22"
   }
 ]

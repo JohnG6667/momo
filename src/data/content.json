@@ -31,7 +31,8 @@
       "approval": "pending",
       "featured": true,
       "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
-      "origin": "ai"
+      "origin": "ai",
+      "seriesId": null
     },
     {
       "id": "demo-paint-01",
@@ -50,7 +51,8 @@
       "approval": "pending",
       "featured": true,
       "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
-      "origin": "ai"
+      "origin": "ai",
+      "seriesId": null
     },
     {
       "id": "demo-paint-02",
@@ -69,7 +71,8 @@
       "approval": "pending",
       "featured": true,
       "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
-      "origin": "ai"
+      "origin": "ai",
+      "seriesId": null
     },
     {
       "id": "demo-illust-02",
@@ -88,7 +91,8 @@
       "approval": "pending",
       "featured": false,
       "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
-      "origin": "ai"
+      "origin": "ai",
+      "seriesId": null
     },
     {
       "id": "demo-mural-01",
@@ -107,7 +111,8 @@
       "approval": "pending",
       "featured": true,
       "description": "Estudio visual original generado con IA para explorar el espacio expositivo. Es una imagen de demostración y no una obra de MOMO.",
-      "origin": "ai"
+      "origin": "ai",
+      "seriesId": null
     },
     {
       "id": "demo-object-01",
@@ -126,7 +131,8 @@
       "approval": "pending",
       "featured": true,
       "description": "Render de un modelo paramétrico original de demostración. La misma geometría aparece en la sala de materia. No reproduce una obra real de MOMO ni está a la venta.",
-      "origin": "model"
+      "origin": "model",
+      "seriesId": null
     },
     {
       "id": "demo-object-02",
@@ -145,7 +151,8 @@
       "approval": "pending",
       "featured": true,
       "description": "Render de un modelo paramétrico original de demostración. La misma geometría aparece en la sala de materia. No reproduce una obra real de MOMO ni está a la venta.",
-      "origin": "model"
+      "origin": "model",
+      "seriesId": null
     },
     {
       "id": "demo-object-03",
@@ -164,9 +171,149 @@
       "approval": "pending",
       "featured": true,
       "description": "Render de un modelo paramétrico original de demostración. La misma geometría aparece en la sala de materia. No reproduce una obra real de MOMO ni está a la venta.",
-      "origin": "model"
+      "origin": "model",
+      "seriesId": null
+    },
+    {
+      "id": "demo-photo-a-01",
+      "assetId": "photo-a-01",
+      "slug": "entre-la-niebla",
+      "title": "Entre la niebla",
+      "category": "fotografia",
+      "alt": "Helechos y troncos de un bosque húmedo entre luz difusa y niebla.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "origin": "ai",
+      "seriesId": "bosque",
+      "description": "Imagen de apariencia fotográfica generada con IA para esta demostración. No documenta un lugar real ni es una fotografía de MOMO."
+    },
+    {
+      "id": "demo-photo-a-02",
+      "assetId": "photo-a-02",
+      "slug": "el-primer-pliegue",
+      "title": "El primer pliegue",
+      "category": "fotografia",
+      "alt": "Un helecho joven se desenrolla con una gota suspendida sobre hojas oscuras.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": false,
+      "origin": "ai",
+      "seriesId": "bosque",
+      "description": "Imagen de apariencia fotográfica generada con IA para esta demostración. No documenta un lugar real ni es una fotografía de MOMO."
+    },
+    {
+      "id": "demo-photo-a-03",
+      "assetId": "photo-a-03",
+      "slug": "agua-quieta",
+      "title": "Agua quieta",
+      "category": "fotografia",
+      "alt": "Un arroyo poco profundo entre piedras y reflejos verdes, con una hoja ocre.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": false,
+      "origin": "ai",
+      "seriesId": "bosque",
+      "description": "Imagen de apariencia fotográfica generada con IA para esta demostración. No documenta un lugar real ni es una fotografía de MOMO."
+    },
+    {
+      "id": "demo-photo-b-01",
+      "assetId": "photo-b-01",
+      "slug": "la-hora-oblicua",
+      "title": "La hora oblicua",
+      "category": "fotografia",
+      "alt": "Luz de una ventana sobre una escalera de yeso y baldosas terracota.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": true,
+      "origin": "ai",
+      "seriesId": "luz",
+      "description": "Imagen de apariencia fotográfica generada con IA para esta demostración. No documenta un lugar real ni es una fotografía de MOMO."
+    },
+    {
+      "id": "demo-photo-b-02",
+      "assetId": "photo-b-02",
+      "slug": "curva-de-luz",
+      "title": "Curva de luz",
+      "category": "fotografia",
+      "alt": "Una pared curva blanca junto a un umbral oscuro y suelo terracota.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": false,
+      "origin": "ai",
+      "seriesId": "luz",
+      "description": "Imagen de apariencia fotográfica generada con IA para esta demostración. No documenta un lugar real ni es una fotografía de MOMO."
+    },
+    {
+      "id": "demo-photo-b-03",
+      "assetId": "photo-b-03",
+      "slug": "despues-de-la-lluvia",
+      "title": "Después de la lluvia",
+      "category": "fotografia",
+      "alt": "Gotas sobre vidrio y reflejos ámbar en el suelo de un patio.",
+      "year": null,
+      "technique": null,
+      "dimensions": null,
+      "price": null,
+      "status": null,
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending",
+      "featured": false,
+      "origin": "ai",
+      "seriesId": "luz",
+      "description": "Imagen de apariencia fotográfica generada con IA para esta demostración. No documenta un lugar real ni es una fotografía de MOMO."
     }
   ],
   "events": [],
-  "series": []
+  "series": [
+    {
+      "id": "bosque",
+      "slug": "respirar-el-bosque",
+      "title": "Respirar el bosque",
+      "description": "Niebla, agua y pequeñas formas de la vegetación. Tres estudios generados con IA para explorar una secuencia de contemplación.",
+      "coverId": "demo-photo-a-01",
+      "placeholder": true,
+      "approval": "pending"
+    },
+    {
+      "id": "luz",
+      "slug": "la-luz-habita",
+      "title": "La luz habita",
+      "description": "Ventanas, umbrales y reflejos: la luz transforma espacios cotidianos. Serie provisional de tres imágenes generadas con IA.",
+      "coverId": "demo-photo-b-01",
+      "placeholder": true,
+      "approval": "pending"
+    }
+  ]
 }

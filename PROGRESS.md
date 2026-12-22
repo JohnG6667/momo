@@ -1,13 +1,13 @@
 # MOMO — PROGRESS
 
-Fecha: 2026-12-20. Prototipo A–F funcional; avance global orientativo del 40 %.
+Fecha: 2026-12-22. Prototipo A–H funcional; avance global orientativo del 55 % (estimación de alcance, no aprobación artística).
 
 Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 
 ## Gates
 - [x] 0 Preparación: stack, dependencias exactas, lockfile y repositorio.
 - [x] 1 Vertical slice A–C funcional y revisado; pulido artístico final pendiente.
-- [ ] 2 Mundo completo A–J: A–F implementados; G–J pendientes.
+- [ ] 2 Mundo completo A–J: A–H implementados; I–J pendientes.
 - [ ] 3 Pulido artístico y recursos.
 - [ ] 4 Catálogo y funcionalidad.
 - [ ] 5 Auditoría.
@@ -26,7 +26,8 @@ Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 - Archivo con filtros y búsqueda, ficha por URL, visor ampliable, directorio por teclado, restauración de scroll y foco.
 - Rutas de artista, eventos y contacto sin información inventada; contacto solo copia referencias.
 - Modo sencillo persistente, reduced motion, fallback sin WebGL y por pérdida de contexto. Ventanas de hasta 500 px de alto usan lectura editorial.
-- Cinco imágenes originales generadas con IA y tres renders de modelos propios: veinticuatro derivados WebP locales. No son obras de MOMO.
+- Once imágenes originales generadas con IA y tres renders de modelos propios: cuarenta y dos derivados WebP locales. No son obras de MOMO.
+- Cámara con diafragma reversible, sala fotográfica y dos series navegables desde tour, archivo y fichas.
 - Sombras cacheadas salvo movimiento de puertas; transición gradual del encuadre móvil.
 
 ## Decisiones y recursos
@@ -40,8 +41,8 @@ La puerta verde aparece desde el inicio: el match cut preciso tinta/relieve sigu
 |---|---|
 | npm run typecheck | Correcto |
 | npm run lint | Correcto |
-| npm test | 5 pruebas de cámara aprobadas |
-| npm run test:e2e | 12 pruebas Chromium aprobadas; test-results/.last-run.json: passed |
+| npm test | 7 pruebas de cámara/oclusión aprobadas |
+| npm run test:e2e | 14 pruebas Chromium aprobadas en la ejecución A–H; incluye carga lenta y series |
 | npm run build | Correcto; catálogo y medios validados |
 | npm run build:release | Bloqueo esperado por demo, permisos y prerender pendiente |
 | npm audit --omit=dev | 0 vulnerabilidades en la ejecución registrada |
@@ -50,14 +51,14 @@ Capturas privadas revisadas en `qa/`: `desktop-entrada.png`, `desktop-vestibulo.
 
 ## Rendimiento y limitaciones
 Medición del build en Chromium 161.0.8219.4, Windows, sin throttling, ANGLE/SwiftShader (software). Registro: `qa/metrics.json`.
-- Medición A–F del 20 de diciembre, 21:11 UTC: JS incluyendo 3D, 379550 bytes gzip (~371 KiB); imágenes/fuentes iniciales, 957140 bytes (~935 KiB).
-- CLS inicial: 0.0036 escritorio / 0.0109 móvil. Incluyendo scroll programático móvil: 0.1809; pendiente reducir cambios de composición.
-- Cadencia rAF durante scroll: ~20.5 FPS a 1440x900 y ~59.8 FPS a 390x844; p95 de intervalo entre frames: 66.7 / 16.8 ms. No es benchmark de GPU física; la meta de escritorio no está cumplida en SwiftShader.
+- Medición A–H del 22 de diciembre, 17:24 UTC: JS incluyendo todos los chunks 3D, 384173 bytes gzip (~375 KiB); imágenes/fuentes iniciales, 957140 bytes (~935 KiB). Las fotos no incrementan la descarga inicial del tour.
+- CLS inicial: 0.0032 escritorio / 0.0109 móvil. Incluyendo scroll programático móvil: 0.1832; pendiente reducir cambios de composición. LCP local observado: 112 / 76 ms, sin throttling; no representa una conexión real.
+- Cadencia rAF durante scroll: ~20.3 FPS a 1440x900 y ~58.8 FPS a 390x844; p95 de intervalo entre frames: 83.3 / 16.8 ms. Antes de desactivar las plantas/luces fuera de vista se observaron 16.8 / 57.1 FPS en una pasada del mismo recorrido. Son muestras de laboratorio, no benchmark de GPU física; la meta de escritorio no está cumplida en SwiftShader.
 - Sin errores JS en la medición. Avisos: THREE.Clock obsoleto dentro de R3F y stalls ReadPixels del renderizador de software.
-- Pendientes G–J, fotografía contextual, nuevas disciplinas y series, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
+- Pendientes I–J, fotografía contextual, completar cantidades de murales/objetos, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
 
 ## Próximo paso ejecutable
-Implementar G, transición de cámara y diafragma, y H, sala fotográfica con dos series demo identificadas. Después I–J: taller y cierre arquitectónico. Afinar iluminación/materialidad de la segunda planta antes de considerarla arte final.
+Implementar I–J: taller sugerido con recursos contextuales explícitamente demo, acceso a trayectoria sin credenciales inventadas y sala de cierre con luz natural. Después afinar materiales, luz, transición tinta/relieve, rendimiento y prerender. Faltan al menos un segundo mural, una cuarta pieza y dos imágenes contextuales para alcanzar los mínimos iniciales de recursos.
 
 ## Ampliación de esta sesión: D–F
 - Mural `Jardín del viento`, original generado con image_gen, imagen completa 2:1 en muro lateral. Revelación mediante máscara geométrica irregular reversible; no representa un video del proceso de MOMO.
@@ -69,7 +70,18 @@ Implementar G, transición de cámara y diafragma, y H, sala fotográfica con do
 - Typecheck, lint y build aprobados. 5 pruebas unitarias y 12 pruebas de navegador; las muestras de avance/retroceso y la matriz responsive cubren A–F. Prueba adicional compara píxeles de la máscara antes/después de invertir scroll y abre las tres fichas de objetos.
 - Capturas nuevas en `qa/`: `transition-murales-*.png`, `transition-ascenso-*.png`, `transition-materia-*.png`, `mural-half.png` y estaciones a 390x844, 360x800, 1920x1080, 3440x1440 y 844x390. Revisión visual efectuada; arte y materiales aún provisionales.
 - Build mantiene carga diferida del motor. El estudio de captura `/__qa/object/:kind` solo está disponible en desarrollo y queda excluido del build.
-- Las métricas de la sección anterior ya incluyen A–F. Registro completo local en `qa/metrics.json`.
+- Esta ampliación se midió originalmente con A–F. La sección de rendimiento y `qa/metrics.json` contienen ahora la medición más reciente, A–H.
+
+## 2026-12-22 · Ampliación G–H
+- Objetivo genérico de geometría propia, pedestal y ocho láminas de diafragma. Cierre dependiente del scroll, vértices reutilizados y normales planas corregidas. El cambio de planta está oculto por completo entre p=0.70 y 0.82 y funciona al retroceder.
+- Sala verde/carbón en y=7.2 con dos impresiones principales a color fiel; estaciones de lectura estables en escritorio/móvil. Plantas y luces ajenas a la vista se desactivan tras la oclusión.
+- Seis imágenes de apariencia fotográfica generadas mediante image_gen integrado, revisadas y copiadas a `incoming/generated/photo-a-01.png`…`photo-b-03.png`. Series `Respirar el bosque` y `La luz habita`; no son fotografías documentales ni obras de MOMO. Prompts exactos en `docs/asset-prompts.json`; dieciocho WebP nuevos en `public/assets/artwork/photo-*`.
+- Catálogo de 14 estudios, dos series y 42 variantes locales; relaciones y portadas validadas. Rutas `/serie/respirar-el-bosque` y `/serie/la-luz-habita`, filtro Fotografía y navegación entre fichas de la misma serie. Historial restaura la estación del tour.
+- La sala se carga al llegar a materia/objetivo/mirada; solo dos texturas 3D destacadas. Prueba de red comprueba ausencia de fotos al inicio. Con carga lenta, imagen HTML y enlaces visibles hasta que el 3D esté listo.
+- Pruebas: 7 unitarias y 14 de navegador. Muestras adelante/atrás A–H, oclusión total antes/después del cambio de planta, comparación exacta de píxeles del diafragma al invertir scroll, dos series, seis fotos, navegación, axe, modo sencillo y carga diferida.
+- Capturas privadas: `qa/lens-half.png`, `qa/lens-0.64.png`, `qa/lens-0.74.png`, `qa/lens-0.76.png`, `qa/lens-0.9.png`; `qa/transition-mirada-*.png`, variantes G/H a 360x800, 390x844, 1920x1080, 3440x1440 y 844x390. Revisión editorial: `qa/1440-serie-*.png`, `qa/390-serie-*.png`, `qa/1440-lens-final.png`, `qa/390-mirada-serie-2.png`.
+- Correcciones visuales: hojas del iris contenidas dentro del objetivo, cámara fuera de la cartela, prints completos con margen, altura natural de imágenes en páginas de serie para evitar vacíos en móvil.
+- G/H son prototipos funcionales revisados. Materialidad final, transición H→taller y contenido aprobado siguen pendientes. No se desplegó el sitio.
 
 ## Arranque verificado
 Servidor local: http://127.0.0.1:5173/ (HTTP 200 comprobado).

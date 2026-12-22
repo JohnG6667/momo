@@ -53,7 +53,9 @@ for (const [width, height] of [
         last = now;
         scrollTo(
           0,
-          Math.min(1, (now - start) / 8000) * (document.getElementById('materia').offsetTop + document.getElementById('materia').offsetHeight * 0.81),
+          Math.min(1, (now - start) / 8000) *
+            (document.getElementById('mirada').offsetTop +
+              document.getElementById('mirada').offsetHeight * 0.81),
         );
         if (now - start < 8000) requestAnimationFrame(sample);
         else resolve();

@@ -64,6 +64,16 @@ export function Archive() {
       <p className="result-count" aria-live="polite">
         {results.length} {results.length === 1 ? 'estudio' : 'estudios'}
       </p>
+      {(category === 'todas' || category === 'fotografia') && (
+        <nav className="series-links" aria-label="Explorar por serie">
+          <span className="eyebrow">Series de fotografía</span>
+          {catalog.series.map((series) => (
+            <Link key={series.id} className="text-link" to={`/serie/${series.slug}`}>
+              {series.title} ↗
+            </Link>
+          ))}
+        </nav>
+      )}
       <div className="works-grid">
         {results.map((work, i) => (
           <Link className="work-card" key={work.id} to={`/obra/${work.slug}`}>

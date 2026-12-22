@@ -7,5 +7,6 @@ export const categories = [
   { id: 'pintura', label: 'Pintura' },
   { id: 'mural', label: 'Murales' },
   { id: 'ceramica', label: 'Cerámica y objetos' },
+  { id: 'fotografia', label: 'Fotografía' },
 ] as const;
 export const categoryLabel = (id: string) => categories.find((c) => c.id === id)?.label ?? id;

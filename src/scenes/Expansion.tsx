@@ -38,7 +38,7 @@ export function Mural() {
       const revealed =
         state.id === 'murales'
           ? smooth(0.25, 0.66, state.p)
-          : ['ascenso', 'materia'].includes(state.id)
+          : ['ascenso', 'materia', 'objetivo', 'mirada'].includes(state.id)
             ? 1
             : 0;
       if (mask.current) {
