@@ -200,7 +200,8 @@ function World({
       const state = tourStore.get();
       if (lowerFloors.current)
         lowerFloors.current.visible =
-          state.id !== 'mirada' && !(state.id === 'objetivo' && opticalState(state.p).nextFloor);
+          !['mirada', 'taller', 'contacto'].includes(state.id) &&
+          !(state.id === 'objetivo' && opticalState(state.p).nextFloor);
       const pose = viewPose(state.id, state.p, size.width < 700);
       camera.position.set(...pose.position);
       camera.lookAt(...pose.target);

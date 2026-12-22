@@ -2,6 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { cameraPose, viewPose, opticalState, scenes } from '../src/engine/timeline';
 
 describe('deterministic camera journey', () => {
+  it('passes through the final doorways with clearance and holds the closing view', () => {
+    for (const id of ['taller', 'contacto'] as const) {
+      for (const mobile of [false, true])
+        for (let i = 0; i <= 200; i++) {
+          const pose = viewPose(id, i / 200, mobile);
+          expect(pose.position[1] - 7.2).toBeCloseTo(1.7);
+          for (const wall of [11, 23])
+            if (Math.abs(pose.position[0] - wall) < 0.3) {
+              expect(pose.position[2]).toBeGreaterThan(-29.5);
+              expect(pose.position[2]).toBeLessThan(-26.9);
+            }
+        }
+    }
+    expect(cameraPose('contacto', 0.35)).toEqual(cameraPose('contacto', 1));
+  });
   it('keeps mobile chapter transitions continuous', () => {
     for (let i = 0; i < scenes.length - 1; i++) {
       expect(viewPose(scenes[i].id, 1, true)).toEqual(viewPose(scenes[i + 1].id, 0, true));
@@ -20,8 +35,8 @@ describe('deterministic camera journey', () => {
         expect([...pose.position, ...pose.target, pose.fov].every(Number.isFinite)).toBe(true);
         expect(pose.position[1]).toBeGreaterThan(1.5);
         expect(pose.position[0]).toBeGreaterThan(-6.3);
-        expect(pose.position[0]).toBeLessThan(23.9);
-        if (pose.position[0] >= 7 && pose.position[0] <= 13.4) {
+        expect(pose.position[0]).toBeLessThan(33.9);
+        if (scene.id === 'ascenso' && pose.position[0] >= 7 && pose.position[0] <= 13.4) {
           const stepHeight = Math.min(3.6, Math.ceil((pose.position[0] - 7) / 0.32) * 0.18);
           expect(pose.position[1] - stepHeight).toBeGreaterThan(1.4);
           expect(pose.position[2]).toBeGreaterThan(-1.9);
@@ -29,7 +44,7 @@ describe('deterministic camera journey', () => {
         }
         if (scene.id === 'materia') expect(pose.position[1]).toBeGreaterThan(5);
         expect(pose.position[2]).toBeGreaterThan(
-          scene.id === 'mirada' || scene.id === 'objetivo' ? -35.8 : -8.5,
+          ['mirada', 'objetivo', 'taller', 'contacto'].includes(scene.id) ? -35.8 : -8.5,
         );
       }
     }

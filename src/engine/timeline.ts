@@ -7,6 +7,8 @@ export const scenes = [
   { id: 'materia', label: 'Materia y criaturas', height: 340, station: 0.28 },
   { id: 'objetivo', label: 'De la materia a la mirada', height: 170, station: 0.3 },
   { id: 'mirada', label: 'Luz y mirada', height: 320, station: 0.28 },
+  { id: 'taller', label: 'El origen', height: 240, station: 0.43 },
+  { id: 'contacto', label: 'Una conversación', height: 140, station: 0.7 },
 ] as const;
 
 export type SceneId = (typeof scenes)[number]['id'];
@@ -81,7 +83,22 @@ const keys: Record<SceneId, Key[]> = {
     { p: 0.18, position: [-0.8, 8.9, -29.6], target: [-0.7, 9.2, -35.8], fov: 48 },
     { p: 0.4, position: [-0.8, 8.9, -29.6], target: [-0.7, 9.2, -35.8], fov: 48 },
     { p: 0.6, position: [5.2, 8.9, -29.6], target: [5.3, 9.2, -35.8], fov: 48 },
-    { p: 1, position: [5.2, 8.9, -29.6], target: [5.3, 9.2, -35.8], fov: 48 },
+    { p: 0.82, position: [5.2, 8.9, -29.6], target: [5.3, 9.2, -35.8], fov: 48 },
+    { p: 1, position: [8.8, 8.9, -28.2], target: [14, 9, -28.2], fov: 48 },
+  ],
+  taller: [
+    { p: 0, position: [8.8, 8.9, -28.2], target: [14, 9, -28.2], fov: 48 },
+    { p: 0.2, position: [13, 8.9, -28.2], target: [16.3, 9, -34.7], fov: 48 },
+    { p: 0.3, position: [14.8, 8.9, -29.8], target: [14.6, 9, -34.7], fov: 48 },
+    { p: 0.6, position: [14.8, 8.9, -29.8], target: [14.6, 9, -34.7], fov: 48 },
+    { p: 0.7, position: [19.2, 8.9, -29.8], target: [19, 9, -34.7], fov: 48 },
+    { p: 0.85, position: [19.2, 8.9, -29.8], target: [19, 9, -34.7], fov: 48 },
+    { p: 1, position: [21.4, 8.9, -28.2], target: [26, 9, -28.2], fov: 48 },
+  ],
+  contacto: [
+    { p: 0, position: [21.4, 8.9, -28.2], target: [26, 9, -28.2], fov: 48 },
+    { p: 0.3, position: [25.5, 8.9, -28.2], target: [26.4, 9.5, -35.8], fov: 48 },
+    { p: 1, position: [25.5, 8.9, -28.2], target: [26.4, 9.5, -35.8], fov: 48 },
   ],
 };
 
@@ -116,13 +133,23 @@ export function viewPose(id: SceneId, p: number, mobile: boolean): Pose {
   const pose = cameraPose(id, p);
   if (!mobile) return pose;
   pose.fov = 48;
-  if (['ascenso', 'materia', 'objetivo', 'mirada'].includes(id)) {
+  if (['ascenso', 'materia', 'objetivo', 'mirada', 'taller', 'contacto'].includes(id)) {
     if (id === 'materia') pose.target[0] += 1.1 * smooth(0, 0.18, p) * (1 - smooth(0.9, 1, p));
     if (id === 'objetivo') pose.target[0] -= 0.8 * smooth(0, 0.25, p) * (1 - smooth(0.3, 0.65, p));
     if (id === 'mirada') {
-      const t = smooth(0, 0.18, p);
+      const t = smooth(0, 0.18, p) * (1 - smooth(0.82, 1, p));
       pose.position[0] += 0.8 * t;
       pose.target[0] += 1.5 * t;
+    }
+    if (id === 'taller') {
+      const t = smooth(0.2, 0.3, p) * (1 - smooth(0.85, 1, p));
+      pose.position[0] += 0.8 * t;
+      pose.target[0] += 1.7 * t;
+    }
+    if (id === 'contacto') {
+      const t = smooth(0, 0.3, p);
+      pose.position[0] += 1.5 * t;
+      pose.target[0] += 2.4 * t;
     }
     return pose;
   }

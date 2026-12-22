@@ -1,6 +1,6 @@
 # MOMO · Una galería viva
 
-Prototipo de exposición digital narrada por scroll. Ocho capítulos: umbral, vestíbulo, galería, mural, ascenso, materia, objetivo y fotografía; con archivo, series y fichas independientes. Ver estado y limitaciones en [PROGRESS.md](PROGRESS.md).
+Prototipo de exposición digital narrada por scroll. Diez capítulos: umbral, vestíbulo, galería, mural, ascenso, materia, objetivo, fotografía, taller y cierre; con archivo, series y fichas independientes. Ver estado y limitaciones en [PROGRESS.md](PROGRESS.md).
 
 ## Ejecutar localmente
 
@@ -43,8 +43,8 @@ El contacto solo copia una referencia. Biografía, retrato, precios, dimensiones
 
 ## Hosting futuro
 
-El taller editorial está disponible en `/taller`, con dos imágenes contextuales de demo y seis derivados adicionales en `public/assets/context/`. Su sala 3D y el cierre arquitectónico siguen pendientes.
+El taller editorial está disponible en `/taller`, con dos imágenes contextuales de demo y seis derivados adicionales en `public/assets/context/`. Su sala 3D y el cierre arquitectónico son accesibles directamente en `/#taller` y `/#contacto`.
 
 React Router usa History API: servir archivos existentes y resolver otras rutas a `index.html`. Se incluye `public/_redirects` para hosts compatibles. En Nginx, la regla equivalente es `try_files $uri $uri/ /index.html;`. No se ha desplegado el sitio. Antes de publicar, completar prerender y metadatos aprobados.
 
-Ver decisiones y licencias en `docs/decisiones.md`; integración del contenido real en `docs/06_CONTENT_HANDOFF.md`. I–J, pulido artístico final y pruebas en dispositivos físicos siguen pendientes.
+Ver decisiones y licencias en `docs/decisiones.md`; integración del contenido real en `docs/06_CONTENT_HANDOFF.md`. Pulido artístico final, optimización, prerender y pruebas en dispositivos físicos siguen pendientes.

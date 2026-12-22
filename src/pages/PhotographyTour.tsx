@@ -24,7 +24,7 @@ export function PhotographyTour({
           <p role="status">Preparando la sala. La serie ya está disponible.</p>
         </div>
       )}
-      {scenes.slice(6).map((scene) => (
+      {scenes.slice(6, 8).map((scene) => (
         <section
           key={scene.id}
           id={scene.id}

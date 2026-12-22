@@ -18,6 +18,7 @@ import { catalog, categoryLabel } from '../data/catalog';
 import { Botanical } from '../components/Botanical';
 import { Artwork } from '../components/Artwork';
 import { ExtendedTour } from './ExtendedTour';
+import { ClosingTour } from './ClosingTour';
 import { PhotographyTour } from './PhotographyTour';
 import { navigationPositions } from '../engine/navigation';
 
@@ -212,6 +213,7 @@ export function Tour({ simple }: { simple: boolean }) {
         </section>
         <ExtendedTour active={active} featured={featured} simple />
         <PhotographyTour active={active} seriesIndex={seriesIndex} simple />
+        <ClosingTour active={active} simple />
         <TourEnd />
       </main>
     );
@@ -358,6 +360,7 @@ export function Tour({ simple }: { simple: boolean }) {
       </section>
       <ExtendedTour active={active} featured={featured} />
       <PhotographyTour active={active} seriesIndex={seriesIndex} ready={photosReady} />
+      <ClosingTour active={active} />
       <div className="tour-tail" />
       <div className="tour-hud">
         <span className="hud-current">
@@ -395,8 +398,8 @@ function TourEnd() {
         </Link>
       </div>
       <p className="end-note">
-        El recorrido reúne trazo, mural, materia y mirada. Puedes explorar la propuesta editorial
-        del taller mientras se prepara su sala tridimensional.
+        Diez capítulos para recorrer trazo, mural, materia, mirada y taller. Las obras y los
+        espacios de esta versión son de demostración.
       </p>
       <Link className="text-link" to="/taller">
         Explorar el taller de demostración ↗

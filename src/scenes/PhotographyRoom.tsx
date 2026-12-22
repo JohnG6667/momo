@@ -4,6 +4,7 @@ import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { catalog } from '../data/catalog';
 import { tourStore } from '../engine/scroll';
+import { Workshop, Passage } from './Workshop';
 import { opticalState } from '../engine/timeline';
 
 function Surface({
@@ -36,7 +37,9 @@ export default function PhotographyRoom({ onReady }: { onReady: () => void }) {
     const apply = () => {
       const { id, p } = tourStore.get();
       if (room.current)
-        room.current.visible = id === 'mirada' || (id === 'objetivo' && opticalState(p).nextFloor);
+        room.current.visible =
+          ['mirada', 'taller', 'contacto'].includes(id) ||
+          (id === 'objetivo' && opticalState(p).nextFloor);
       invalidate();
     };
     apply();
@@ -54,7 +57,8 @@ export default function PhotographyRoom({ onReady }: { onReady: () => void }) {
       <Surface position={[3, 7.05, -31]} size={[16, 0.3, 12]} color="#252a25" />
       <Surface position={[3, 10, -36]} size={[16, 5.6, 0.25]} color="#122820" />
       <Surface position={[-5, 10, -31]} size={[0.25, 5.6, 10]} color="#15251f" />
-      <Surface position={[11, 10, -31]} size={[0.25, 5.6, 10]} color="#15251f" />
+      <Passage x={11} />
+      <Workshop />
       <Surface position={[3, 12.75, -31]} size={[16, 0.2, 12]} color="#111a16" />
       <Surface position={[3, 7.3, -35.8]} size={[16, 0.2, 0.08]} color="#6e715d" />
       {textures.map((texture, i) => {

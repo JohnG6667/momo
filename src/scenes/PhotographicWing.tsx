@@ -141,19 +141,21 @@ export function PhotographicWing({ onReady }: { onReady: () => void }) {
       const { id, p } = tourStore.get();
       if (cameraStage.current)
         cameraStage.current.visible =
-          id !== 'mirada' && !(id === 'objetivo' && opticalState(p).nextFloor);
+          !['mirada', 'taller', 'contacto'].includes(id) &&
+          !(id === 'objetivo' && opticalState(p).nextFloor);
       if (cameraLight.current) cameraLight.current.visible = id === 'materia' || id === 'objetivo';
     };
     apply();
     return tourStore.subscribe(apply);
   }, []);
   const [loadRoom, setLoadRoom] = useState(() =>
-    ['materia', 'objetivo', 'mirada'].includes(tourStore.get().id),
+    ['materia', 'objetivo', 'mirada', 'taller', 'contacto'].includes(tourStore.get().id),
   );
   useEffect(() => {
     if (loadRoom) return;
     return tourStore.subscribe(() => {
-      if (['materia', 'objetivo', 'mirada'].includes(tourStore.get().id)) setLoadRoom(true);
+      if (['materia', 'objetivo', 'mirada', 'taller', 'contacto'].includes(tourStore.get().id))
+        setLoadRoom(true);
     });
   }, [loadRoom]);
   return (

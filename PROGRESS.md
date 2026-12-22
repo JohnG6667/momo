@@ -1,13 +1,13 @@
 # MOMO — PROGRESS
 
-Fecha: 2026-12-22. Prototipo A–H funcional; avance global orientativo del 55 % (estimación de alcance, no aprobación artística).
+Fecha: 2026-12-22. Prototipo A–J implementado; avance global orientativo del 65 % (estimación de alcance, no aprobación artística).
 
 Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 
 ## Gates
 - [x] 0 Preparación: stack, dependencias exactas, lockfile y repositorio.
 - [x] 1 Vertical slice A–C funcional y revisado; pulido artístico final pendiente.
-- [ ] 2 Mundo completo A–J: A–H implementados; I–J pendientes.
+- [x] 2 Mundo completo A–J: recorrido de prototipo implementado y revisado; pulido artístico pendiente.
 - [ ] 3 Pulido artístico y recursos.
 - [ ] 4 Catálogo y funcionalidad.
 - [ ] 5 Auditoría.
@@ -41,8 +41,8 @@ La puerta verde aparece desde el inicio: el match cut preciso tinta/relieve sigu
 |---|---|
 | npm run typecheck | Correcto |
 | npm run lint | Correcto |
-| npm test | 7 pruebas de cámara/oclusión aprobadas |
-| npm run test:e2e | 14 pruebas Chromium aprobadas en la ejecución A–H; incluye carga lenta y series |
+| npm test | 8 pruebas de cámara/oclusión y paso por puertas aprobadas |
+| npm run test:e2e | 16 aprobadas en suite A–J; la prueba restante aprobó al corregir su selector y repetirla aisladamente (17 casos verificados) |
 | npm run build | Correcto; catálogo y medios validados |
 | npm run build:release | Bloqueo esperado por demo, permisos y prerender pendiente |
 | npm audit --omit=dev | 0 vulnerabilidades en la ejecución registrada |
@@ -55,10 +55,10 @@ Medición del build en Chromium 161.0.8219.4, Windows, sin throttling, ANGLE/Swi
 - CLS inicial: 0.0032 escritorio / 0.0109 móvil. Incluyendo scroll programático móvil: 0.1832; pendiente reducir cambios de composición. LCP local observado: 112 / 76 ms, sin throttling; no representa una conexión real.
 - Cadencia rAF durante scroll: ~20.3 FPS a 1440x900 y ~58.8 FPS a 390x844; p95 de intervalo entre frames: 83.3 / 16.8 ms. Antes de desactivar las plantas/luces fuera de vista se observaron 16.8 / 57.1 FPS en una pasada del mismo recorrido. Son muestras de laboratorio, no benchmark de GPU física; la meta de escritorio no está cumplida en SwiftShader.
 - Sin errores JS en la medición. Avisos: THREE.Clock obsoleto dentro de R3F y stalls ReadPixels del renderizador de software.
-- Pendientes I–J, fotografía contextual, completar cantidades de murales/objetos, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
+- Las métricas anteriores corresponden a A–H; no se han repetido tras incorporar I–J. Pendientes completar cantidades de murales/objetos, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
 
 ## Próximo paso ejecutable
-Implementar I–J: taller sugerido con recursos contextuales explícitamente demo, acceso a trayectoria sin credenciales inventadas y sala de cierre con luz natural. Después afinar materiales, luz, transición tinta/relieve, rendimiento y prerender. Faltan al menos un segundo mural, una cuarta pieza y dos imágenes contextuales para alcanzar los mínimos iniciales de recursos.
+Afinar materiales, luz, transición tinta/relieve, rendimiento y prerender. El taller y el cierre ya tienen recorrido funcional, pero la iluminación y la geometría siguen siendo provisionales. Faltan al menos un segundo mural y una cuarta pieza para alcanzar los mínimos iniciales de recursos; las dos imágenes contextuales ya están integradas.
 
 ## Ampliación de esta sesión: D–F
 - Mural `Jardín del viento`, original generado con image_gen, imagen completa 2:1 en muro lateral. Revelación mediante máscara geométrica irregular reversible; no representa un video del proceso de MOMO.
@@ -94,3 +94,12 @@ Implementar I–J: taller sugerido con recursos contextuales explícitamente dem
 Servidor local: http://127.0.0.1:5173/ (HTTP 200 comprobado).
 Desde `D:\PROJECTS\momo`: `npm ci` y `npm run dev -- --port 5173 --strictPort`.
 QA: `npx playwright install chromium` y `npm run test:e2e`.
+
+## 2026-12-22 · Taller y cierre, I–J
+- Recorrido ampliado a diez capítulos, con pasos abiertos entre fotografía, taller y cierre en la tercera planta. Cámara continua y reversible, con estaciones para las dos imágenes contextuales y altura constante sobre el suelo. Carga diferida también al entrar directamente por `/#taller` o `/#contacto`.
+- Taller paramétrico con mesa, recipientes, papel e imágenes de demo; cierre con banco y ventana luminosa. Son geometrías e iluminación provisionales: falta profundidad material, sombras y tratamiento final de la luz natural. No representan el taller real de MOMO.
+- Contenido HTML disponible en modo sencillo; enlaces funcionales a taller editorial, trayectoria, contacto, archivo e inicio. Directorio corregido para mostrar el capítulo 10.
+- Revisión visual de escritorio y móvil: `qa/1920x1080-taller.png`, `qa/390x844-taller.png`, `qa/1920x1080-contacto.png`, `qa/390x844-contacto.png`, además de muestras de transición y matriz responsive. Se corrigió interferencia entre planos de imagen y marcos separando sus superficies.
+- Typecheck, lint, build y 8 pruebas unitarias correctos. Suite Chromium: 16 casos aprobados; el nuevo caso de navegación encontró un selector ambiguo entre enlaces del taller y del pie. Se acotó al capítulo y pasó en repetición aislada. Los 17 casos quedan verificados, incluidos avance/retroceso, anclas directas y cinco tamaños de pantalla.
+- Una ejecución anterior de Playwright se solapó con otra y perdió archivos de trazas; se descartó como evidencia y se repitieron las comprobaciones secuencialmente. No se han vuelto a medir FPS ni rendimiento de red de A–J.
+- Sin nuevas dependencias ni assets generados en esta ampliación. Se reutilizan las dos imágenes contextuales con procedencia registrada. No se desplegó el sitio.

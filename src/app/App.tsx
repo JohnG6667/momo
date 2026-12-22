@@ -204,7 +204,7 @@ export default function App() {
           <nav aria-label="Salas de la exposición">
             {scenes.map((scene, i) => (
               <Link key={scene.id} to={`/#${scene.id}`}>
-                <span className="eyebrow">0{i + 1}</span>
+                <span className="eyebrow">{String(i + 1).padStart(2, '0')}</span>
                 <span>{scene.label}</span>
                 <span>↗</span>
               </Link>

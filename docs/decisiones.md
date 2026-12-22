@@ -48,3 +48,10 @@ La preparación posterior de I incluye una ruta editorial `/taller` y dos imáge
 - Series en el catálogo con id, slug, descripción, coverId y estado provisional; obras enlazadas mediante seriesId. Validador comprueba referencias, portadas, unicidad y mínimo dos obras por serie. El orden editorial sigue el catálogo. Navegación por serie en `/serie/:slug`, archivo y fichas, con título de documento y restauración de historial.
 - Revisión visual corrigió láminas que sobresalían del objetivo, orientación del encuadre de la cámara y borde derecho del print en escritorio. G–H permanecen en nivel de prototipo: materialidad final y conexión con taller pendientes.
 - El cambio de planta desactiva grupos completos, incluidas sus luces, manteniendo un único canvas y el mismo store. La pasada de medición A–H pasó de 16.8 a 20.3 FPS rAF de escritorio en SwiftShader; no se declara alcanzada la meta de 60 FPS ni se extrapola a GPU física. Detalle en PROGRESS.md y registro privado qa/metrics.json.
+
+## 2026-12-22 · Taller y cierre, I–J
+
+- Se prolonga la tercera planta con taller y sala final. Pasos en x=11 y x=23 mantienen el tránsito dentro de aberturas reales; una prueba comprueba margen respecto a jambas y dinteles, además de altura de cámara. La ventana final es un fondo luminoso provisional, sin afirmar iluminación natural terminada.
+- `Workshop` reúne arquitectura y utilería paramétrica; `ClosingTour` conserva contenido semántico y enlaces fuera del canvas. Ambos capítulos comparten el progreso existente, con ajustes móviles que se desvanecen en los límites para mantener continuidad.
+- Las dos imágenes contextuales ya registradas se presentan completas y sin tone mapping. Se separan 12 mm del plano frontal de los marcos para evitar z-fighting. No se añade biografía ni se atribuye el taller de demostración al artista.
+- Se revisaron encuadres de escritorio y móvil, recorrido inverso y accesos directos. El recorrido A–J queda completo como prototipo; el siguiente trabajo es materialidad, luz, recursos mínimos pendientes, rendimiento y prerender. Las métricas A–H siguen siendo históricas.
