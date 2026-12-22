@@ -36,13 +36,17 @@ export default function PhotographyRoom({ onReady }: { onReady: () => void }) {
   useEffect(() => {
     const apply = () => {
       const { id, p } = tourStore.get();
-      if (room.current)
-        room.current.visible =
+      if (room.current) {
+        const visible =
           ['mirada', 'taller', 'contacto'].includes(id) ||
           (id === 'objetivo' && opticalState(p).nextFloor);
+        if (visible !== room.current.visible) gl.shadowMap.needsUpdate = true;
+        room.current.visible = visible;
+      }
       invalidate();
     };
     apply();
+    gl.shadowMap.needsUpdate = true;
     const unsubscribe = tourStore.subscribe(apply);
     gl.domElement.dataset.photosReady = 'true';
     invalidate();

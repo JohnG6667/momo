@@ -54,8 +54,8 @@ for (const [width, height] of [
         scrollTo(
           0,
           Math.min(1, (now - start) / 8000) *
-            (document.getElementById('mirada').offsetTop +
-              document.getElementById('mirada').offsetHeight * 0.81),
+            (document.getElementById('contacto').offsetTop +
+              document.getElementById('contacto').offsetHeight * 0.81),
         );
         if (now - start < 8000) requestAnimationFrame(sample);
         else resolve();

@@ -1,20 +1,33 @@
-import { Suspense } from 'react';
-import { useTexture } from '@react-three/drei';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { useThree } from '@react-three/fiber';
+import { RoundedBox, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { WorkshopMaterials, WorkshopMaterial } from './WorkshopMaterials';
+import { tourStore } from '../engine/scroll';
 
 function Box({
   at,
   size,
   color = '#d6c7ac',
+  finish = 'plaster',
+  rounded = false,
 }: {
   at: [number, number, number];
   size: [number, number, number];
   color?: string;
+  finish?: 'plaster' | 'wood' | 'stone';
+  rounded?: boolean;
 }) {
+  if (rounded)
+    return (
+      <RoundedBox position={at} args={size} radius={0.025} smoothness={2} castShadow receiveShadow>
+        <WorkshopMaterial color={color} finish={finish} />
+      </RoundedBox>
+    );
   return (
-    <mesh position={at}>
+    <mesh position={at} castShadow receiveShadow>
       <boxGeometry args={size} />
-      <meshStandardMaterial color={color} roughness={0.8} />
+      <WorkshopMaterial color={color} finish={finish} />
     </mesh>
   );
 }
@@ -46,56 +59,183 @@ function ContextPrint({ id, x }: { id: string; x: number }) {
   );
 }
 export function Workshop() {
+  const taskLights = useRef<THREE.Group>(null);
+  const windowLights = useRef<THREE.Group>(null);
+  const { gl, invalidate } = useThree();
+  useEffect(() => {
+    const apply = () => {
+      const { id, p } = tourStore.get();
+      const taskVisible =
+        id === 'taller' || (id === 'mirada' && p > 0.7) || (id === 'contacto' && p < 0.3);
+      const windowVisible = id === 'contacto' || (id === 'taller' && p > 0.7);
+      for (const [group, visible] of [
+        [taskLights.current, taskVisible],
+        [windowLights.current, windowVisible],
+      ] as const) {
+        if (group && group.visible !== visible) {
+          group.visible = visible;
+          gl.shadowMap.needsUpdate = true;
+          invalidate();
+        }
+      }
+    };
+    apply();
+    return tourStore.subscribe(apply);
+  }, [gl, invalidate]);
+  const windowWall = useMemo(() => {
+    const wall = new THREE.Shape();
+    wall.moveTo(23, 7.2);
+    wall.lineTo(34, 7.2);
+    wall.lineTo(34, 12.8);
+    wall.lineTo(23, 12.8);
+    wall.closePath();
+    const opening = new THREE.Path();
+    opening.moveTo(26.8, 8.2);
+    opening.lineTo(26.8, 11.6);
+    opening.lineTo(31, 11.6);
+    opening.lineTo(31, 8.2);
+    opening.closePath();
+    wall.holes.push(opening);
+    return wall;
+  }, []);
+  const tableTarget = useMemo(() => {
+    const target = new THREE.Object3D();
+    target.position.set(17.2, 8, -33.4);
+    return target;
+  }, []);
+  const sunlightTarget = useMemo(() => {
+    const target = new THREE.Object3D();
+    target.position.set(24, 7.2, -27);
+    return target;
+  }, []);
   return (
-    <group>
-      <Box at={[22.5, 7.05, -30.5]} size={[23, 0.3, 11]} color="#c7b596" />
-      <Box at={[17, 10, -36]} size={[12, 5.6, 0.25]} />
-      <Box at={[22.5, 12.8, -30.5]} size={[23, 0.15, 11]} color="#e9dfca" />
-      <Passage x={23} />
-      <Box at={[34, 10, -30.5]} size={[0.25, 5.6, 11]} />
-      <Box at={[22.5, 10, -25]} size={[23, 5.6, 0.25]} />
-      <Suspense fallback={null}>
-        <ContextPrint id="studio-01" x={16.3} />
-        <ContextPrint id="studio-02" x={20.7} />
-      </Suspense>
-      <Box at={[17.2, 8, -33.4]} size={[4.8, 0.14, 1.2]} color="#735236" />
-      {[15.2, 19.2].map((x) => (
-        <Box key={x} at={[x, 7.6, -33.4]} size={[0.12, 0.8, 1]} color="#54432e" />
-      ))}
-      {[15.8, 16.5, 18.6].map((x, i) => (
-        <group key={x} position={[x, 8.08, -33.4]}>
-          <mesh position={[0, 0.16, 0]}>
-            <cylinderGeometry args={[0.13, 0.1, 0.32, 24]} />
-            <meshStandardMaterial color={i === 1 ? '#9d6047' : '#d1c3a3'} />
-          </mesh>
-          {[0, 1, 2].map((j) => (
-            <mesh key={j} position={[(j - 1) * 0.055, 0.43, 0]} rotation={[0, 0, (j - 1) * 0.15]}>
-              <cylinderGeometry args={[0.012, 0.015, 0.5, 8]} />
-              <meshStandardMaterial color="#5e4830" />
+    <WorkshopMaterials>
+      <group>
+        <Box at={[22.5, 7.05, -30.5]} size={[23, 0.3, 11]} color="#c7b596" finish="stone" />
+        <Box at={[17, 10, -36]} size={[12, 5.6, 0.25]} />
+        <Box at={[22.5, 12.8, -30.5]} size={[23, 0.15, 11]} color="#e9dfca" />
+        <Passage x={23} />
+        <Box at={[34, 10, -30.5]} size={[0.25, 5.6, 11]} />
+        <Box at={[22.5, 10, -25]} size={[23, 5.6, 0.25]} />
+        <Suspense fallback={null}>
+          <ContextPrint id="studio-01" x={16.3} />
+          <ContextPrint id="studio-02" x={20.7} />
+        </Suspense>
+        <Box at={[17.2, 8, -33.4]} size={[4.8, 0.14, 1.2]} color="#57402d" finish="wood" rounded />
+        {[15.2, 19.2].map((x) => (
+          <Box key={x} at={[x, 7.6, -33.4]} size={[0.12, 0.8, 1]} color="#433629" finish="wood" />
+        ))}
+        {[15.8, 16.5, 18.6].map((x, i) => (
+          <group key={x} position={[x, 8.08, -33.4]}>
+            <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
+              <cylinderGeometry args={[0.13, 0.1, 0.32, 32, 1, true]} />
+              <meshStandardMaterial color={i === 1 ? '#9d6047' : '#d1c3a3'} />
             </mesh>
-          ))}
+            <mesh position={[0, 0.32, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.123, 0.009, 8, 32]} />
+              <meshStandardMaterial color={i === 1 ? '#ad745b' : '#ded0b1'} roughness={0.75} />
+            </mesh>
+            <mesh position={[0, 0.1, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <circleGeometry args={[0.11, 32]} />
+              <meshStandardMaterial color="#493c2e" />
+            </mesh>
+            {[0, 1, 2].map((j) => (
+              <group
+                key={j}
+                position={[(j - 1) * 0.055, 0.43, 0]}
+                rotation={[0, 0, (j - 1) * 0.15]}
+              >
+                <mesh castShadow>
+                  <cylinderGeometry args={[0.009, 0.013, 0.4, 8]} />
+                  <meshStandardMaterial color="#5e4830" />
+                </mesh>
+                <mesh position={[0, 0.22, 0]}>
+                  <cylinderGeometry args={[0.012, 0.012, 0.045, 8]} />
+                  <meshStandardMaterial color="#a99b7f" metalness={0.65} roughness={0.4} />
+                </mesh>
+                <mesh position={[0, 0.27, 0]} scale={[1, 1, 0.5]}>
+                  <cylinderGeometry args={[0.009, 0.012, 0.055, 8]} />
+                  <meshStandardMaterial color="#382e24" roughness={0.95} />
+                </mesh>
+              </group>
+            ))}
+          </group>
+        ))}
+        <Box at={[17.5, 8.09, -33.3]} size={[0.75, 0.03, 0.55]} color="#eee2ca" />
+        <Box at={[17.2, 11.65, -32.5]} size={[0.025, 2.3, 0.025]} color="#514634" />
+        <mesh position={[17.2, 10.55, -32.5]}>
+          <cylinderGeometry args={[0.09, 0.3, 0.16, 32]} />
+          <meshStandardMaterial color="#776345" metalness={0.55} roughness={0.45} />
+        </mesh>
+        <primitive object={tableTarget} />
+        <group ref={taskLights}>
+          <pointLight position={[17, 11, -32]} intensity={28} distance={10} color="#fff1d6" />
+          <spotLight
+            position={[17.2, 10.42, -32.5]}
+            target={tableTarget}
+            intensity={75}
+            angle={0.95}
+            penumbra={0.65}
+            distance={8}
+            color="#fff0d9"
+            castShadow
+            shadow-mapSize={[512, 512]}
+            shadow-bias={-0.0002}
+            shadow-normalBias={0.005}
+          />
         </group>
-      ))}
-      <Box at={[17.5, 8.09, -33.3]} size={[0.75, 0.03, 0.55]} color="#eee2ca" />
-      <pointLight position={[17, 11, -32]} intensity={22} distance={10} color="#fff1d6" />
-      {/* Solid wall surrounds a recessed window; the opening is never crossed by the camera. */}
-      <Box at={[24.9, 10, -36]} size={[3.8, 5.6, 0.3]} />
-      <Box at={[32.5, 10, -36]} size={[3, 5.6, 0.3]} />
-      <Box at={[28.9, 7.7, -36]} size={[4.2, 1, 0.3]} />
-      <Box at={[28.9, 12.2, -36]} size={[4.2, 1.2, 0.3]} />
-      <mesh position={[28.9, 9.9, -36.2]}>
-        <planeGeometry args={[4.2, 3.5]} />
-        <meshBasicMaterial color="#f6edcf" toneMapped={false} />
-      </mesh>
-      {[26.8, 28.9, 31].map((x) => (
-        <Box key={x} at={[x, 9.9, -35.85]} size={[0.08, 3.6, 0.18]} color="#8b7a58" />
-      ))}
-      <Box at={[28.9, 9.9, -35.84]} size={[4.2, 0.06, 0.18]} color="#8b7a58" />
-      <Box at={[29, 7.65, -34]} size={[3.2, 0.12, 0.65]} color="#9a805a" />
-      {[27.7, 30.3].map((x) => (
-        <Box key={x} at={[x, 7.4, -34]} size={[0.12, 0.5, 0.55]} color="#736143" />
-      ))}
-      <pointLight position={[29, 10.5, -34.5]} intensity={38} distance={12} color="#fff5da" />
-    </group>
+        <Box at={[17, 7.32, -35.8]} size={[12, 0.24, 0.08]} color="#aa987b" finish="stone" />
+        <Box at={[17, 12.4, -35.75]} size={[12, 0.09, 0.16]} color="#b6a286" />
+        {/* Solid wall surrounds a recessed window; the opening is never crossed by the camera. */}
+        <mesh position={[0, 0, -36.15]} castShadow receiveShadow>
+          <extrudeGeometry args={[windowWall, { depth: 0.3, bevelEnabled: false }]} />
+          <WorkshopMaterial color="#d6c7ac" finish="plaster" />
+        </mesh>
+        <mesh position={[28.9, 9.9, -36.2]}>
+          <planeGeometry args={[4.2, 3.5]} />
+          <meshBasicMaterial color="#f6edcf" toneMapped={false} />
+        </mesh>
+        {[26.8, 28.9, 31].map((x) => (
+          <Box
+            key={x}
+            at={[x, 9.9, -35.85]}
+            size={[0.08, 3.6, 0.18]}
+            color="#66563e"
+            finish="wood"
+          />
+        ))}
+        <Box at={[28.9, 9.9, -35.84]} size={[4.2, 0.06, 0.18]} color="#8b7a58" />
+        <Box
+          at={[28.9, 8.15, -35.8]}
+          size={[4.4, 0.12, 0.65]}
+          color="#ddd0b5"
+          finish="stone"
+          rounded
+        />
+        <Box at={[29, 7.65, -34]} size={[3.2, 0.12, 0.65]} color="#806244" finish="wood" rounded />
+        {[27.7, 30.3].map((x) => (
+          <Box key={x} at={[x, 7.4, -34]} size={[0.12, 0.5, 0.55]} color="#736143" />
+        ))}
+        <primitive object={sunlightTarget} />
+        {/* Cached window shadow: mullions project real geometry onto the floor. */}
+        <group ref={windowLights}>
+          <pointLight position={[29, 10.5, -34.5]} intensity={65} distance={12} color="#fff5da" />
+          <spotLight
+            position={[31, 12, -40]}
+            target={sunlightTarget}
+            intensity={450}
+            angle={0.65}
+            penumbra={0.15}
+            decay={2}
+            distance={30}
+            color="#fff0cf"
+            castShadow
+            shadow-mapSize={[1024, 1024]}
+            shadow-bias={-0.0002}
+            shadow-normalBias={0.006}
+          />
+        </group>
+      </group>
+    </WorkshopMaterials>
   );
 }

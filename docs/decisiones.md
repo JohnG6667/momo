@@ -55,3 +55,12 @@ La preparación posterior de I incluye una ruta editorial `/taller` y dos imáge
 - `Workshop` reúne arquitectura y utilería paramétrica; `ClosingTour` conserva contenido semántico y enlaces fuera del canvas. Ambos capítulos comparten el progreso existente, con ajustes móviles que se desvanecen en los límites para mantener continuidad.
 - Las dos imágenes contextuales ya registradas se presentan completas y sin tone mapping. Se separan 12 mm del plano frontal de los marcos para evitar z-fighting. No se añade biografía ni se atribuye el taller de demostración al artista.
 - Se revisaron encuadres de escritorio y móvil, recorrido inverso y accesos directos. El recorrido A–J queda completo como prototipo; el siguiente trabajo es materialidad, luz, recursos mínimos pendientes, rendimiento y prerender. Las métricas A–H siguen siendo históricas.
+
+## 2026-12-22 · Primera pasada artística H–J
+
+- Se reduce la iluminación ambiental solo en la tercera planta para diferenciar la sala de fotografías y dar volumen al taller/cierre. La transición de intensidad ocurre dentro de la oclusión del objetivo; al retroceder se restaura la iluminación de las plantas inferiores.
+- Estuco, piedra y madera usan tres campos de altura originales de 256×256 generados localmente en `WorkshopMaterials.tsx`. Son texturas procedurales de arquitectura, no fotografías ni obras del catálogo. Se comparten entre superficies del taller/cierre, incluyen mipmaps y se liberan al desmontar. Una primera versión demasiado ondulada se sustituyó por ruido interpolado de amplitud baja tras revisar capturas.
+- Cantos suaves en mesa, banco y alféizar; recipientes abiertos con borde, pinceles con virola y cerdas; zócalo y remate del taller. Se reutiliza RoundedBox de Drei, sin dependencias adicionales.
+- Ventana con foco exterior y sombras geométricas sobre suelo/banco (1024²); lámpara de trabajo con foco y sombras (512²). Los mapas se mantienen en caché y se invalidan al cargar o cambiar la visibilidad de la planta. No se añadió animación continua ni postprocesado.
+- Las luces de taller y cierre se activan antes de acceder a su sala y se desactivan al dejarla atrás; el cambio está ligado al progreso, también al retroceder. Así la sala fotográfica no paga el coste de las dos luces con sombra ajenas. Se volvió a comprobar el recorrido y los encuadres después de este ajuste.
+- Las imágenes conservan material básico sRGB sin tone mapping. El pulido es parcial: no se declara fotorrealismo, aprobación final ni acabado del resto de salas.

@@ -190,6 +190,8 @@ function World({
   const left = useRef<THREE.Group>(null);
   const right = useRef<THREE.Group>(null);
   const lowerFloors = useRef<THREE.Group>(null);
+  const ambient = useRef<THREE.AmbientLight>(null);
+  const hemisphere = useRef<THREE.HemisphereLight>(null);
   const { camera, invalidate, gl, size } = useThree();
   const lastOpening = useRef(-1);
   useEffect(() => {
@@ -198,6 +200,11 @@ function World({
     gl.shadowMap.needsUpdate = true;
     const apply = () => {
       const state = tourStore.get();
+      const upper =
+        ['mirada', 'taller', 'contacto'].includes(state.id) ||
+        (state.id === 'objetivo' && opticalState(state.p).nextFloor);
+      if (ambient.current) ambient.current.intensity = upper ? 0.45 : 1.1;
+      if (hemisphere.current) hemisphere.current.intensity = upper ? 0.65 : 1.1;
       if (lowerFloors.current)
         lowerFloors.current.visible =
           !['mirada', 'taller', 'contacto'].includes(state.id) &&
@@ -236,8 +243,8 @@ function World({
   return (
     <>
       <color attach="background" args={['#ede3d0']} />
-      <ambientLight intensity={1.1} color="#fff3df" />
-      <hemisphereLight args={['#fff9ed', '#8b7760', 1.1]} />
+      <ambientLight ref={ambient} intensity={1.1} color="#fff3df" />
+      <hemisphereLight ref={hemisphere} args={['#fff9ed', '#8b7760', 1.1]} />
       <PhotographicWing onReady={onPhotosReady} />
       <group ref={lowerFloors}>
         <directionalLight

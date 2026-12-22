@@ -8,7 +8,7 @@ Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 - [x] 0 Preparación: stack, dependencias exactas, lockfile y repositorio.
 - [x] 1 Vertical slice A–C funcional y revisado; pulido artístico final pendiente.
 - [x] 2 Mundo completo A–J: recorrido de prototipo implementado y revisado; pulido artístico pendiente.
-- [ ] 3 Pulido artístico y recursos.
+- [ ] 3 Pulido artístico y recursos: primera pasada de materiales y luz H–J; resto del recorrido pendiente.
 - [ ] 4 Catálogo y funcionalidad.
 - [ ] 5 Auditoría.
 - [ ] 6 Contenido real aprobado.
@@ -42,7 +42,7 @@ La puerta verde aparece desde el inicio: el match cut preciso tinta/relieve sigu
 | npm run typecheck | Correcto |
 | npm run lint | Correcto |
 | npm test | 8 pruebas de cámara/oclusión y paso por puertas aprobadas |
-| npm run test:e2e | 16 aprobadas en suite A–J; la prueba restante aprobó al corregir su selector y repetirla aisladamente (17 casos verificados) |
+| npm run test:e2e | 17 aprobadas en suite completa; 3 comprobaciones de recorrido/responsive repetidas correctamente tras ajustar el muro de cierre |
 | npm run build | Correcto; catálogo y medios validados |
 | npm run build:release | Bloqueo esperado por demo, permisos y prerender pendiente |
 | npm audit --omit=dev | 0 vulnerabilidades en la ejecución registrada |
@@ -50,15 +50,15 @@ La puerta verde aparece desde el inicio: el match cut preciso tinta/relieve sigu
 Capturas privadas revisadas en `qa/`: `desktop-entrada.png`, `desktop-vestibulo.png`, `desktop-trazo.png`, `transition-*.png`, y variantes 390x844, 360x800, 1920x1080, 3440x1440 y 844x390. Se corrigieron cartelas superpuestas, encuadres, restauración de anclas y una lectura DOM durante desmontaje. No constituye aprobación artística definitiva.
 
 ## Rendimiento y limitaciones
-Medición del build en Chromium 161.0.8219.4, Windows, sin throttling, ANGLE/SwiftShader (software). Registro: `qa/metrics.json`.
+Medición histórica A–H del build en Chromium 161.0.8219.4, Windows, sin throttling, ANGLE/SwiftShader (software). La medición actual A–J figura al final; `qa/metrics.json` contiene esa ejecución más reciente.
 - Medición A–H del 22 de diciembre, 17:24 UTC: JS incluyendo todos los chunks 3D, 384173 bytes gzip (~375 KiB); imágenes/fuentes iniciales, 957140 bytes (~935 KiB). Las fotos no incrementan la descarga inicial del tour.
 - CLS inicial: 0.0032 escritorio / 0.0109 móvil. Incluyendo scroll programático móvil: 0.1832; pendiente reducir cambios de composición. LCP local observado: 112 / 76 ms, sin throttling; no representa una conexión real.
 - Cadencia rAF durante scroll: ~20.3 FPS a 1440x900 y ~58.8 FPS a 390x844; p95 de intervalo entre frames: 83.3 / 16.8 ms. Antes de desactivar las plantas/luces fuera de vista se observaron 16.8 / 57.1 FPS en una pasada del mismo recorrido. Son muestras de laboratorio, no benchmark de GPU física; la meta de escritorio no está cumplida en SwiftShader.
 - Sin errores JS en la medición. Avisos: THREE.Clock obsoleto dentro de R3F y stalls ReadPixels del renderizador de software.
-- Las métricas anteriores corresponden a A–H; no se han repetido tras incorporar I–J. Pendientes completar cantidades de murales/objetos, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
+- Las métricas anteriores corresponden a A–H y no son comparables directamente con el recorrido A–J medido al final de este documento. Pendientes completar cantidades de murales/objetos, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
 
 ## Próximo paso ejecutable
-Afinar materiales, luz, transición tinta/relieve, rendimiento y prerender. El taller y el cierre ya tienen recorrido funcional, pero la iluminación y la geometría siguen siendo provisionales. Faltan al menos un segundo mural y una cuarta pieza para alcanzar los mínimos iniciales de recursos; las dos imágenes contextuales ya están integradas.
+Extender el pulido de materiales/luz a entrada, vestíbulo y salas de obra; resolver transición tinta/relieve, rendimiento y prerender. H–J cuentan con una primera pasada artística revisada, todavía sin aprobación final. Faltan al menos un segundo mural y una cuarta pieza para alcanzar los mínimos iniciales de recursos; las dos imágenes contextuales ya están integradas.
 
 ## Ampliación de esta sesión: D–F
 - Mural `Jardín del viento`, original generado con image_gen, imagen completa 2:1 en muro lateral. Revelación mediante máscara geométrica irregular reversible; no representa un video del proceso de MOMO.
@@ -103,3 +103,19 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 - Typecheck, lint, build y 8 pruebas unitarias correctos. Suite Chromium: 16 casos aprobados; el nuevo caso de navegación encontró un selector ambiguo entre enlaces del taller y del pie. Se acotó al capítulo y pasó en repetición aislada. Los 17 casos quedan verificados, incluidos avance/retroceso, anclas directas y cinco tamaños de pantalla.
 - Una ejecución anterior de Playwright se solapó con otra y perdió archivos de trazas; se descartó como evidencia y se repitieron las comprobaciones secuencialmente. No se han vuelto a medir FPS ni rendimiento de red de A–J.
 - Sin nuevas dependencias ni assets generados en esta ampliación. Se reutilizan las dos imágenes contextuales con procedencia registrada. No se desplegó el sitio.
+
+## 2026-12-22 · Pulido artístico: primera pasada H–J
+- Sala fotográfica con menor luz ambiental, conservando el color de los prints. Taller con estuco sutil, mesa de madera oscura con cantos suaves, recipientes abiertos y pinceles detallados. Foco de trabajo con sombras reales sobre mesa y muro.
+- Cierre con alféizar de piedra y banco de madera, luz exterior que atraviesa la ventana y proyecta sombras geométricas. Muro modelado como una sola pieza con abertura para eliminar juntas luminosas alrededor de la ventana.
+- Tres texturas procedurales originales de arquitectura, compartidas y liberadas al desmontar. Sin descargas externas, nuevas dependencias ni alteraciones de las imágenes. Procedencia y decisiones en `docs/decisiones.md`.
+- Se revisaron capturas reales del taller, fotografías y cierre en escritorio y móvil. Corregida una primera textura de estuco demasiado repetitiva. Evidencias: `qa/1920x1080-taller.png`, `qa/1920x1080-contacto.png`, `qa/390x844-taller.png`, `qa/390x844-contacto.png`, `qa/390x844-mirada.png`; transiciones `qa/transition-*.png` y matriz responsive completa.
+- Typecheck, lint y build correctos; 8 pruebas unitarias y 17 de navegador aprobadas. Tras ajustar el muro se repitieron 3 casos: recorrido de todos los capítulos adelante/atrás con axe, escritorio 1920×1080 y móvil 390×844; correctos.
+- Fase 3 continúa abierta. Pendiente extender el tratamiento al resto de escenas, afinar materiales de mobiliario y luz indirecta, y revisar hardware físico. No se declara acabado fotorrealista ni aprobación artística final.
+- Tras limitar las luces por sala se repitieron typecheck, lint, build y los 3 casos de recorrido/responsive anteriores: correctos. Capturas finales revisadas; no se altera el encuadre ni el catálogo.
+
+### Medición A–J tras el pulido
+- `node scripts/measure.mjs`, 2026-12-22 20:48 UTC. Chromium 161.0.8219.4, Windows, preview local, sin throttling, ANGLE/SwiftShader. El script ahora recorre hasta contacto; no comparar directamente con la pasada antigua A–H. Registro: `qa/metrics.json`.
+- JS total incluyendo chunks diferidos: 388571 bytes gzip (~379 KiB). Multimedia inicial: 957140 bytes (~935 KiB). No hay nuevas descargas de texturas arquitectónicas: se generan al cargar la sala.
+- Cadencia rAF en scroll: 17.3 FPS a 1440×900 y 57.4 a 390×844; p95 de intervalo: 116.7 / 16.8 ms. La pasada previa a limitar luces dio 15.4 / 56.5 FPS y p95 100 / 16.8 ms (`qa/metrics-before-light-culling.json`). La media mejora en esta muestra, pero la cola de escritorio no; son observaciones aisladas, no garantía de mejora sostenida. Meta de escritorio pendiente y GPU física sin verificar.
+- CLS inicial: 0.0036 / 0.0109; incluyendo scroll programático: 0.0038 / 0.1840. El desplazamiento acumulado móvil sigue pendiente. LCP local 92 ms en ambas vistas; no representa una conexión real.
+- Sin errores JS. Persisten avisos de THREE.Clock interno de R3F y ReadPixels del renderizador de software.
