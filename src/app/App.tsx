@@ -9,6 +9,7 @@ import { Tour } from '../pages/Tour';
 import { Archive } from '../pages/Archive';
 import { WorkPage } from '../pages/Work';
 import { SeriesPage } from '../pages/Series';
+import { StudioPage } from '../pages/Studio';
 import { Contact, Editorial, NotFound } from '../pages/Editorial';
 import { scenes } from '../engine/timeline';
 import { catalog } from '../data/catalog';
@@ -68,6 +69,7 @@ function RouteEffects() {
       '/artista': 'Sobre la artista',
       '/eventos': 'Trayectoria',
       '/contacto': 'Contacto',
+      '/taller': 'El origen',
     };
     document.title = `${work?.title ?? series?.title ?? titles[location.pathname] ?? 'Sala no encontrada'} — MOMO`;
     return () => {
@@ -167,6 +169,7 @@ export default function App() {
         <Route path="/archivo" element={<Archive />} />
         <Route path="/obra/:slug" element={<WorkPage />} />
         <Route path="/serie/:slug" element={<SeriesPage />} />
+        <Route path="/taller" element={<StudioPage />} />
         <Route path="/artista" element={<Editorial kind="artista" />} />
         <Route path="/eventos" element={<Editorial kind="eventos" />} />
         <Route path="/contacto" element={<Contact />} />
@@ -210,6 +213,7 @@ export default function App() {
           <div className="directory-secondary">
             <Link to="/archivo">Archivo de obras ↗</Link>
             <Link to="/artista">La artista ↗</Link>
+            <Link to="/taller">El taller · Demo ↗</Link>
             <Link to="/contacto">Contacto ↗</Link>
           </div>
           <button className="simple-toggle" aria-pressed={simple} onClick={toggleSimple}>

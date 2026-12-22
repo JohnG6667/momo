@@ -84,6 +84,13 @@ Implementar I–J: taller sugerido con recursos contextuales explícitamente dem
 - G/H son prototipos funcionales revisados. Materialidad final, transición H→taller y contenido aprobado siguen pendientes. No se desplegó el sitio.
 
 ## Arranque verificado
+### Taller editorial incorporado
+- Ruta `/taller`, accesible desde el directorio y el cierre del recorrido, con enlaces a artista, eventos y contacto. La escena 3D I y el cierre J siguen pendientes; el tour conserva ocho capítulos.
+- Dos recursos contextuales originales generados con image_gen integrado: `incoming/generated/studio-01.png` y `studio-02.png`. Seis derivados en `public/assets/context/`; prompts en `docs/asset-prompts.json`. Están separados de las obras, identificados como demo y validados con bloqueo de release.
+- Inventario actual: 14 estudios y 2 imágenes contextuales, 48 variantes locales. No se inventó información de trayectoria.
+- Typecheck, lint y build correctos. Dos nuevas pruebas Playwright aprobadas: carga de imágenes, accesibilidad axe, navegación y ausencia de desbordamiento a 1440 y 390 px. Capturas observadas: `qa/1440-taller-editorial.png` y `qa/390-taller-editorial.png`.
+- Las métricas A–H anteriores no se han repetido para este cambio editorial.
+
 Servidor local: http://127.0.0.1:5173/ (HTTP 200 comprobado).
 Desde `D:\PROJECTS\momo`: `npm ci` y `npm run dev -- --port 5173 --strictPort`.
 QA: `npx playwright install chromium` y `npm run test:e2e`.

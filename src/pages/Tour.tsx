@@ -395,9 +395,12 @@ function TourEnd() {
         </Link>
       </div>
       <p className="end-note">
-        El recorrido reúne trazo, mural, materia y mirada. El taller y la sala de cierre están en
-        preparación.
+        El recorrido reúne trazo, mural, materia y mirada. Puedes explorar la propuesta editorial
+        del taller mientras se prepara su sala tridimensional.
       </p>
+      <Link className="text-link" to="/taller">
+        Explorar el taller de demostración ↗
+      </Link>
       <Link className="footer-wordmark" to="/#entrada">
         MOMO
       </Link>

@@ -4,9 +4,9 @@ import { resolve } from 'node:path';
 
 const content = JSON.parse(await readFile('src/data/content.json', 'utf8'));
 const manifest = [];
-for (const work of content.works) {
+for (const work of [...content.works, ...content.contextImages]) {
   const source = resolve('incoming/generated', `${work.assetId}.png`);
-  const output = `public/assets/artwork/${work.assetId}`;
+  const output = `public/assets/${work.category === 'contexto' ? 'context' : 'artwork'}/${work.assetId}`;
   await mkdir(output, { recursive: true });
   for (const [variant, width, quality] of [
     ['preview', 640, 80],

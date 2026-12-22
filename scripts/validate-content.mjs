@@ -72,6 +72,25 @@ for (const item of content.works) {
       errors.push(`Missing ${variant}: ${item.id}`);
   }
 }
+for (const item of content.contextImages) {
+  const result = z
+    .object({
+      id: z.string().min(1),
+      assetId: z.string().regex(/^[a-z0-9-]+$/),
+      alt: z.string().min(12),
+      caption: z.string().min(12),
+      origin: z.enum(['ai', 'approved']),
+      placeholder: z.boolean(),
+      visibility: z.enum(['demo', 'draft', 'public', 'private']),
+      approval: z.enum(['pending', 'approved', 'rejected']),
+    })
+    .safeParse(item);
+  if (!result.success || ids.has(item.id)) errors.push(`Invalid context image: ${item.id}`);
+  ids.add(item.id);
+  for (const variant of ['preview', 'texture', 'detail'])
+    if (!assets.some((a) => a.assetId === item.assetId && a.variant === variant))
+      errors.push(`Missing context ${variant}: ${item.id}`);
+}
 for (const asset of assets) {
   const absolute = resolve('public', `.${asset.path}`);
   if (!absolute.startsWith(resolve('public') + sep) || /privadas|incoming/.test(asset.path)) {
@@ -97,6 +116,8 @@ async function scan(directory) {
 }
 await scan('public');
 if (process.argv.includes('--release')) {
+  if (content.contextImages.some((item) => item.placeholder || item.approval !== 'approved'))
+    errors.push('Release blocked: provisional context images remain.');
   if (content.series.some((s) => s.placeholder || s.approval !== 'approved'))
     errors.push('Release blocked: provisional series remain.');
   if (content.mode !== 'public') errors.push('Release blocked: site is in demo mode.');

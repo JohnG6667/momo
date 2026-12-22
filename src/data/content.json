@@ -315,5 +315,35 @@
       "placeholder": true,
       "approval": "pending"
     }
-  ]
+  ],
+  "contextImages": [
+    {
+      "id": "context-studio-01",
+      "assetId": "studio-01",
+      "category": "contexto",
+      "alt": "Manos anónimas modelando un cuenco de arcilla sobre una mesa de madera.",
+      "caption": "Escena de taller generada con IA. No documenta el proceso ni el taller real de MOMO.",
+      "origin": "ai",
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending"
+    },
+    {
+      "id": "context-studio-02",
+      "assetId": "studio-02",
+      "category": "contexto",
+      "alt": "Cuaderno con estudios botánicos, pinceles y pigmentos sobre una mesa de madera.",
+      "caption": "Bodegón de demostración generado con IA. No reproduce bocetos ni materiales reales de MOMO.",
+      "origin": "ai",
+      "placeholder": true,
+      "visibility": "demo",
+      "approval": "pending"
+    }
+  ],
+  "studio": {
+    "title": "El origen",
+    "intro": "Una idea toma forma entre papel, pigmento y materia. Este espacio propone una pausa para mirar los materiales y los gestos que acompañan la creación.",
+    "notice": "Representación de demostración. Las imágenes y los objetos no reconstruyen el taller real de MOMO.",
+    "trajectory": "La trayectoria, las exposiciones y las colaboraciones se incorporarán con información confirmada por la artista."
+  }
 }

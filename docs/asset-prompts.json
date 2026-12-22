@@ -59,5 +59,17 @@
     "prompt": "Use case: photorealistic-natural. Asset type: provisional image for an art photography portfolio prototype, clearly labeled AI demo by its surrounding UI. Create one original high quality fine art photographic image. Subject: A rainy anonymous courtyard seen through a glass pane, delicate water droplets in foreground, muted amber reflection of one window on grey stone, calm evening natural light. Landscape 3:2. Medium: convincing optical photography with subtle grain, realistic exposure and restrained color, carefully composed negative space. Entire image is the photograph, edge to edge, no frame, no collage, no typography, signatures, watermarks, logos, recognizable people or identifiable locations. Not a representation of a real photographer's work. No illustration or painterly effect.",
     "tool": "built-in image_gen",
     "date": "2026-12-22"
+  },
+  {
+    "id": "studio-01",
+    "prompt": "Use case: photorealistic-natural. Asset type: clearly labeled AI demo contextual photograph for an artist portfolio prototype. Create one original cinematic editorial photograph, landscape 16:9. Close view of two anonymous adult hands shaping a small irregular clay bowl on a worn wooden workbench, natural clay dust, a wooden modelling tool resting to one side, warm diffused window light. Crop above wrists, no face, no identifying jewelry or tattoos. Tactile realistic skin, physically plausible fingers and clay, quiet composition, authentic workshop materials, muted earth colors. This is a fictional generic workshop, not the real artist's studio or documented process. No logos, text, lettering, signature, watermark, collage or illustration.",
+    "tool": "built-in image_gen",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "studio-02",
+    "prompt": "Use case: photorealistic-natural. Asset type: AI demo contextual photograph for a provisional art portfolio. Create one original fine editorial photographic still life, landscape 16:9. An open unbranded sketchbook on a worn wooden studio table, loose simple original botanical pencil studies with no words, three paintbrushes, a ceramic cup and tiny dishes of ochre and burnt sienna pigments, soft side daylight revealing paper fibers and imperfect wood. Restrained composition with generous quiet space. No people, no writing, no logos, no signature, no watermark, no collage. No copy of any artist's work. This is a fictional generic studio scene, not documentation of a real artist.",
+    "tool": "built-in image_gen",
+    "date": "2026-12-22"
   }
 ]

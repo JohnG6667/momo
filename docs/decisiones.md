@@ -38,6 +38,8 @@ Mural con máscara, escalera y segunda planta, objetos/cerámica, cámara y diaf
 
 ## 2026-12-22 · Objetivo y fotografía, G–H
 
+La preparación posterior de I incluye una ruta editorial `/taller` y dos imágenes contextuales separadas de las obras mediante `contextImages`. No se presenta como escena 3D terminada. El generador de derivados y el validador incluyen estos recursos y bloquean su publicación mientras sean provisionales.
+
 - Cámara genérica original sobre pedestal de la segunda planta, sin marca. Ocho láminas forman una apertura poligonal: se actualizan los vértices interiores de geometrías reutilizadas; el borde exterior queda contenido en el objetivo. No se crean geometrías por frame.
 - La oclusión depende de `opticalState(p)`: cerrada completamente entre p=0.70 y 0.82. El cambio de planta ocurre entre 0.749 y 0.75, oculto en ambos sentidos. Los controles DOM siguen utilizables durante el cierre. No se afirma continuidad física entre plantas en este umbral óptico.
 - Tercera planta separada, suelo y=7.2 y cámara y=8.9. Sala verde/carbono con dos impresiones principales, marcos, focos y banco. Las imágenes conservan proporción y color mediante material básico sRGB sin tone mapping.
