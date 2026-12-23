@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
 import { RoundedBox, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
-import { WorkshopMaterials, WorkshopMaterial } from './WorkshopMaterials';
+import { ArchitecturalMaterial } from './ArchitecturalMaterials';
 import { tourStore } from '../engine/scroll';
 
 function Box({
@@ -21,13 +21,13 @@ function Box({
   if (rounded)
     return (
       <RoundedBox position={at} args={size} radius={0.025} smoothness={2} castShadow receiveShadow>
-        <WorkshopMaterial color={color} finish={finish} />
+        <ArchitecturalMaterial relief color={color} finish={finish} />
       </RoundedBox>
     );
   return (
     <mesh position={at} castShadow receiveShadow>
       <boxGeometry args={size} />
-      <WorkshopMaterial color={color} finish={finish} />
+      <ArchitecturalMaterial relief color={color} finish={finish} />
     </mesh>
   );
 }
@@ -109,7 +109,7 @@ export function Workshop() {
     return target;
   }, []);
   return (
-    <WorkshopMaterials>
+    <>
       <group>
         <Box at={[22.5, 7.05, -30.5]} size={[23, 0.3, 11]} color="#c7b596" finish="stone" />
         <Box at={[17, 10, -36]} size={[12, 5.6, 0.25]} />
@@ -189,7 +189,7 @@ export function Workshop() {
         {/* Solid wall surrounds a recessed window; the opening is never crossed by the camera. */}
         <mesh position={[0, 0, -36.15]} castShadow receiveShadow>
           <extrudeGeometry args={[windowWall, { depth: 0.3, bevelEnabled: false }]} />
-          <WorkshopMaterial color="#d6c7ac" finish="plaster" />
+          <ArchitecturalMaterial relief color="#d6c7ac" finish="plaster" />
         </mesh>
         <mesh position={[28.9, 9.9, -36.2]}>
           <planeGeometry args={[4.2, 3.5]} />
@@ -236,6 +236,6 @@ export function Workshop() {
           />
         </group>
       </group>
-    </WorkshopMaterials>
+    </>
   );
 }

@@ -8,7 +8,7 @@ Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 - [x] 0 Preparación: stack, dependencias exactas, lockfile y repositorio.
 - [x] 1 Vertical slice A–C funcional y revisado; pulido artístico final pendiente.
 - [x] 2 Mundo completo A–J: recorrido de prototipo implementado y revisado; pulido artístico pendiente.
-- [ ] 3 Pulido artístico y recursos: primera pasada de materiales y luz H–J; resto del recorrido pendiente.
+- [ ] 3 Pulido artístico y recursos: primera pasada A–C y H–J; faltan transición de entrada y detalle D–G.
 - [ ] 4 Catálogo y funcionalidad.
 - [ ] 5 Auditoría.
 - [ ] 6 Contenido real aprobado.
@@ -58,7 +58,7 @@ Medición histórica A–H del build en Chromium 161.0.8219.4, Windows, sin thro
 - Las métricas anteriores corresponden a A–H y no son comparables directamente con el recorrido A–J medido al final de este documento. Pendientes completar cantidades de murales/objetos, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
 
 ## Próximo paso ejecutable
-Extender el pulido de materiales/luz a entrada, vestíbulo y salas de obra; resolver transición tinta/relieve, rendimiento y prerender. H–J cuentan con una primera pasada artística revisada, todavía sin aprobación final. Faltan al menos un segundo mural y una cuarta pieza para alcanzar los mínimos iniciales de recursos; las dos imágenes contextuales ya están integradas.
+Pulir mural, escalera, vitrinas y objetivo; resolver transición tinta/relieve, rendimiento y prerender. A–C y H–J cuentan con una primera pasada artística revisada, todavía sin aprobación final. Faltan al menos un segundo mural y una cuarta pieza para alcanzar los mínimos iniciales de recursos; las dos imágenes contextuales ya están integradas.
 
 ## Ampliación de esta sesión: D–F
 - Mural `Jardín del viento`, original generado con image_gen, imagen completa 2:1 en muro lateral. Revelación mediante máscara geométrica irregular reversible; no representa un video del proceso de MOMO.
@@ -119,3 +119,14 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 - Cadencia rAF en scroll: 17.3 FPS a 1440×900 y 57.4 a 390×844; p95 de intervalo: 116.7 / 16.8 ms. La pasada previa a limitar luces dio 15.4 / 56.5 FPS y p95 100 / 16.8 ms (`qa/metrics-before-light-culling.json`). La media mejora en esta muestra, pero la cola de escritorio no; son observaciones aisladas, no garantía de mejora sostenida. Meta de escritorio pendiente y GPU física sin verificar.
 - CLS inicial: 0.0036 / 0.0109; incluyendo scroll programático: 0.0038 / 0.1840. El desplazamiento acumulado móvil sigue pendiente. LCP local 92 ms en ambas vistas; no representa una conexión real.
 - Sin errores JS. Persisten avisos de THREE.Clock interno de R3F y ReadPixels del renderizador de software.
+
+## 2026-12-22 · Pulido artístico A–C
+- Puertas de madera pintada con cantos suavizados y relieve botánico más fino, arco de piedra mate, muros de estuco y banco de madera. Marcos menos dominantes: madera, filete metálico estrecho y paspartú claro, sin cambiar tamaño, proporción ni color de las imágenes.
+- Foco amplio sobre el muro de obras, sin mapa de sombras adicional. Luz ambiental ajustada con restitución gradual al salir del mural. Detalles de luminarias y remate superior del muro.
+- Materiales compartidos por todo el canvas en `ArchitecturalMaterials.tsx`; se elimina el proveedor duplicado del taller y el ruido anterior del suelo. Las 34 juntas del suelo usan una malla instanciada. Sin nuevas dependencias ni recursos externos.
+- Revisión visual: `qa/1920x1080-entrada.png`, `qa/1920x1080-vestibulo.png`, `qa/1920x1080-trazo.png`, `qa/390x844-entrada.png`, `qa/390x844-vestibulo.png`; matriz responsive y transiciones regeneradas. Se ajustaron el normal bias y alcance de la sombra principal tras detectar punteado en el muro móvil; queda grano/aliasing fino a revisar en hardware físico.
+- Typecheck, lint, 8 pruebas unitarias, build y suite completa de 17 pruebas Chromium correctos. Después de los ajustes de sombras se repitieron escritorio/móvil y reversibilidad del mural (3 casos), y una última pasada móvil de todos los capítulos; correctos. No se marca terminada la fase artística.
+- Servidores dev 5173 y preview 4173 reiniciados en segundo plano con ventana oculta. No se desplegó el sitio.
+- La primera medición con relieve en todas las superficies dio 12.5 FPS escritorio / 52.0 móvil en SwiftShader. Se retiró el bump mapping de las superficies grandes de la primera planta, conservando su textura de color y el relieve previo del taller. Typecheck, lint, build y dos casos responsive de todo el recorrido volvieron a pasar; capturas finales revisadas. Registro de esa primera pasada: `qa/metrics-first-floor-with-bump.json`.
+- Medición final: 23 de diciembre 02:37 UTC (22 de diciembre, hora local), Chromium 161.0.8219.4, preview sin throttling, SwiftShader. Cadencia rAF 13.6 FPS escritorio 1440×900 / 54.3 móvil 390×844; p95 166.7 / 33.3 ms. No se alcanza la meta de escritorio; frente al registro anterior de H–J (17.3 / 57.4) esta pasada es inferior. Hace falta perfilar y verificar hardware físico antes de ampliar el coste visual. No se declara mejora global de rendimiento.
+- JS total 388567 bytes gzip; multimedia inicial 957140 bytes. LCP local 96 / 96 ms; CLS inicial 0.0036 / 0.0109 y con scroll programático 0.0038 / 0.1891. Sin errores JS, mismos avisos de THREE.Clock y ReadPixels. `qa/metrics.json` contiene esta ejecución; `qa/metrics-before-first-floor-polish.json` conserva la anterior.

@@ -54,7 +54,7 @@ function heightField(finish: Finish) {
   return texture;
 }
 
-export function WorkshopMaterials({ children }: { children: ReactNode }) {
+export function ArchitecturalMaterials({ children }: { children: ReactNode }) {
   const maps = useMemo(
     () => ({
       plaster: heightField('plaster'),
@@ -67,13 +67,21 @@ export function WorkshopMaterials({ children }: { children: ReactNode }) {
   return <Surfaces.Provider value={maps}>{children}</Surfaces.Provider>;
 }
 
-export function WorkshopMaterial({ color, finish }: { color: string; finish: Finish }) {
+export function ArchitecturalMaterial({
+  color,
+  finish,
+  relief = false,
+}: {
+  color: string;
+  finish: Finish;
+  relief?: boolean;
+}) {
   const maps = useContext(Surfaces);
   return (
     <meshStandardMaterial
       color={color}
       map={maps?.[finish]}
-      bumpMap={maps?.[finish]}
+      bumpMap={relief ? maps?.[finish] : undefined}
       bumpScale={finish === 'wood' ? 0.003 : 0.002}
       roughness={finish === 'wood' ? 0.65 : 0.92}
     />

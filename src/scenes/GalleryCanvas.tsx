@@ -1,12 +1,13 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
-import { useTexture } from '@react-three/drei';
+import { RoundedBox, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { viewPose, opticalState, smooth } from '../engine/timeline';
 import { tourStore } from '../engine/scroll';
 import { catalog } from '../data/catalog';
 import { Mural, UpperGallery } from './Expansion';
 import { PhotographicWing } from './PhotographicWing';
+import { ArchitecturalMaterials, ArchitecturalMaterial } from './ArchitecturalMaterials';
 
 type V3 = [number, number, number];
 
@@ -14,17 +15,35 @@ function Block({
   at,
   size,
   color = '#e7dcc8',
+  finish = 'plaster',
+  rounded = false,
   ...rest
 }: {
   at: V3;
   size: V3;
   color?: string;
+  finish?: 'plaster' | 'wood' | 'stone';
+  rounded?: boolean;
   rotation?: V3;
 }) {
+  if (rounded)
+    return (
+      <RoundedBox
+        position={at}
+        args={size}
+        radius={0.012}
+        smoothness={2}
+        receiveShadow
+        castShadow
+        {...rest}
+      >
+        <ArchitecturalMaterial color={color} finish={finish} />
+      </RoundedBox>
+    );
   return (
     <mesh position={at} receiveShadow castShadow {...rest}>
       <boxGeometry args={size} />
-      <meshStandardMaterial color={color} roughness={0.86} />
+      <ArchitecturalMaterial color={color} finish={finish} />
     </mesh>
   );
 }
@@ -58,7 +77,7 @@ function Arch({ z, radius = 1.8 }: { z: number; radius?: number }) {
           },
         ]}
       />
-      <meshStandardMaterial color="#cfc1a6" roughness={0.8} />
+      <ArchitecturalMaterial color="#cfc1a6" finish="stone" />
     </mesh>
   );
 }
@@ -73,11 +92,22 @@ function DoorLeaf({
   return (
     <group ref={groupRef} position={[side * 1.8, 0, 0.85]}>
       <group position={[-side * 0.9, 0, 0]}>
-        <Block at={[0, 1.45, 0]} size={[1.79, 2.9, 0.13]} color="#182d27" />
+        <Block at={[0, 1.45, 0]} size={[1.79, 2.9, 0.13]} color="#182d27" finish="wood" rounded />
         {[0.5, 1.6, 2.55].map((y, i) => (
           <group key={y}>
-            <Block at={[0, y, 0.08]} size={[1.48, i === 1 ? 1.5 : 0.45, 0.06]} color="#233e33" />
-            <Block at={[0, y, 0.115]} size={[1.36, i === 1 ? 1.38 : 0.33, 0.018]} color="#182d27" />
+            <Block
+              at={[0, y, 0.08]}
+              size={[1.48, i === 1 ? 1.5 : 0.45, 0.06]}
+              color="#2b4438"
+              finish="wood"
+              rounded
+            />
+            <Block
+              at={[0, y, 0.115]}
+              size={[1.36, i === 1 ? 1.38 : 0.33, 0.018]}
+              color="#182d27"
+              finish="wood"
+            />
           </group>
         ))}
         <mesh position={[side * 0.59, 1.35, 0.18]}>
@@ -103,7 +133,7 @@ function BotanicalRelief() {
   return (
     <group>
       <mesh>
-        <tubeGeometry args={[stem, 24, 0.009, 6, false]} />
+        <tubeGeometry args={[stem, 24, 0.006, 6, false]} />
         <meshStandardMaterial color="#b69555" metalness={0.6} roughness={0.45} />
       </mesh>
       {Array.from({ length: 7 }, (_, i) => (
@@ -111,7 +141,7 @@ function BotanicalRelief() {
           key={i}
           position={[i % 2 ? 0.11 : -0.12, 1 + i * 0.16, 0.14]}
           rotation={[0, 0, i % 2 ? -0.65 : 0.65]}
-          scale={[0.075, 0.19, 0.012]}
+          scale={[0.055, 0.155, 0.009]}
         >
           <sphereGeometry args={[1, 12, 8]} />
           <meshStandardMaterial color="#a88c54" metalness={0.5} roughness={0.5} />
@@ -130,50 +160,54 @@ function Painting({ assetId, x }: { assetId: string; x: number }) {
   const w = h * ratio;
   return (
     <group position={[x, 2, -8.75]}>
-      <Block at={[0, 0, -0.07]} size={[w + 0.22, h + 0.22, 0.1]} color="#4c3826" />
-      <Block at={[0, 0, -0.005]} size={[w + 0.12, h + 0.12, 0.035]} color="#b69555" />
-      <mesh position={[0, 0, 0.02]}>
+      <Block
+        at={[0, 0, -0.07]}
+        size={[w + 0.25, h + 0.25, 0.1]}
+        color="#4c3826"
+        finish="wood"
+        rounded
+      />
+      <Block at={[0, 0, -0.005]} size={[w + 0.19, h + 0.19, 0.035]} color="#a88c54" />
+      <Block at={[0, 0, 0.01]} size={[w + 0.16, h + 0.16, 0.018]} color="#e8deca" />
+      <mesh position={[0, 0, 0.025]}>
         <planeGeometry args={[w, h]} />
         <meshBasicMaterial map={map} toneMapped={false} />
       </mesh>
       <Block at={[w / 2 - 0.12, -h / 2 - 0.25, 0]} size={[0.24, 0.08, 0.02]} color="#eee7d9" />
       <Block at={[0, 1.4, 0.15]} size={[0.48, 0.035, 0.18]} color="#675332" />
+      <Block at={[0, 1.32, 0.23]} size={[0.58, 0.055, 0.07]} color="#8c7750" rounded />
     </group>
   );
 }
 
 function Floor() {
-  const texture = useMemo(() => {
-    const size = 128;
-    const bytes = new Uint8Array(size * size * 4);
-    for (let i = 0; i < size * size; i++) {
-      const noise = Math.sin(i * 73.23) * 43758.5453;
-      const n = (noise - Math.floor(noise)) * 10;
-      bytes[i * 4] = 183 + n;
-      bytes[i * 4 + 1] = 165 + n;
-      bytes[i * 4 + 2] = 139 + n;
-      bytes[i * 4 + 3] = 255;
+  const joints = useRef<THREE.InstancedMesh>(null);
+  const { invalidate } = useThree();
+  useEffect(() => {
+    if (!joints.current) return;
+    const transform = new THREE.Object3D();
+    // All stone joints share geometry and material: one draw call instead of 34.
+    for (let i = 0; i < 34; i++) {
+      const cross = i >= 17;
+      transform.position.set(cross ? -12 + (i - 17) * 1.5 : 0, 0, cross ? -1 : -13 + i * 1.5);
+      transform.scale.set(cross ? 0.008 : 30, 0.002, cross ? 30 : 0.008);
+      transform.updateMatrix();
+      joints.current.setMatrixAt(i, transform.matrix);
     }
-    const t = new THREE.DataTexture(bytes, size, size);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(25, 25);
-    t.needsUpdate = true;
-    return t;
-  }, []);
-  useEffect(() => () => texture.dispose(), [texture]);
+    joints.current.instanceMatrix.needsUpdate = true;
+    joints.current.computeBoundingSphere();
+    invalidate();
+  }, [invalidate]);
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, -1]} receiveShadow>
         <planeGeometry args={[40, 40]} />
-        <meshStandardMaterial map={texture} roughness={0.8} />
+        <ArchitecturalMaterial color="#c8b89e" finish="stone" />
       </mesh>
-      {Array.from({ length: 17 }, (_, i) => (
-        <Block key={i} at={[0, 0, -13 + i * 1.5]} size={[30, 0.002, 0.012]} color="#b6a68e" />
-      ))}
-      {Array.from({ length: 17 }, (_, i) => (
-        <Block key={i} at={[-12 + i * 1.5, 0, -1]} size={[0.012, 0.002, 30]} color="#b6a68e" />
-      ))}
+      <instancedMesh ref={joints} args={[undefined, undefined, 34]} receiveShadow>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color="#b5a58c" roughness={1} />
+      </instancedMesh>
     </group>
   );
 }
@@ -192,6 +226,12 @@ function World({
   const lowerFloors = useRef<THREE.Group>(null);
   const ambient = useRef<THREE.AmbientLight>(null);
   const hemisphere = useRef<THREE.HemisphereLight>(null);
+  const wallLight = useRef<THREE.SpotLight>(null);
+  const wallTarget = useMemo(() => {
+    const target = new THREE.Object3D();
+    target.position.set(0, 2, -8.8);
+    return target;
+  }, []);
   const { camera, invalidate, gl, size } = useThree();
   const lastOpening = useRef(-1);
   useEffect(() => {
@@ -203,8 +243,16 @@ function World({
       const upper =
         ['mirada', 'taller', 'contacto'].includes(state.id) ||
         (state.id === 'objetivo' && opticalState(state.p).nextFloor);
-      if (ambient.current) ambient.current.intensity = upper ? 0.45 : 1.1;
-      if (hemisphere.current) hemisphere.current.intensity = upper ? 0.65 : 1.1;
+      const firstFloor = ['entrada', 'vestibulo', 'trazo', 'murales'].includes(state.id);
+      const galleryBlend = firstFloor
+        ? state.id === 'murales'
+          ? 1 - smooth(0.86, 1, state.p)
+          : 1
+        : 0;
+      if (ambient.current) ambient.current.intensity = upper ? 0.45 : 1.1 - galleryBlend * 0.3;
+      if (hemisphere.current)
+        hemisphere.current.intensity = upper ? 0.65 : 1.1 - galleryBlend * 0.2;
+      if (wallLight.current) wallLight.current.visible = firstFloor;
       if (lowerFloors.current)
         lowerFloors.current.visible =
           !['mirada', 'taller', 'contacto'].includes(state.id) &&
@@ -257,9 +305,23 @@ function World({
           shadow-camera-right={12}
           shadow-camera-top={10}
           shadow-camera-bottom={-10}
+          shadow-camera-near={0.5}
+          shadow-camera-far={45}
           shadow-bias={-0.0004}
+          shadow-normalBias={0.02}
         />
         <pointLight position={[0, 4, -5]} intensity={28} distance={15} color="#ffead0" />
+        <primitive object={wallTarget} />
+        <spotLight
+          ref={wallLight}
+          position={[0, 4.8, -6.3]}
+          target={wallTarget}
+          intensity={55}
+          angle={1.15}
+          penumbra={0.75}
+          distance={9}
+          color="#fff5e7"
+        />
         <Floor />
         <Block at={[-7, 3.5, 0.6]} size={[10.4, 7, 0.5]} />
         <Block at={[7, 3.5, 0.6]} size={[10.4, 7, 0.5]} />
@@ -284,6 +346,7 @@ function World({
         <UpperGallery />
         <Block at={[0, 5.3, -4.5]} size={[13, 0.2, 9]} />
         <Block at={[0, 0.12, -8.8]} size={[13, 0.24, 0.08]} color="#c6b89e" />
+        <Block at={[0, 4.8, -8.79]} size={[13, 0.075, 0.12]} color="#c6b89e" finish="stone" />
         {[-5.6].map((x) => (
           <group key={x}>
             <Block at={[x, 2.65, -3]} size={[0.35, 5.3, 0.35]} color="#cec0a7" />
@@ -301,9 +364,9 @@ function World({
           </mesh>
         </group>
         <group position={[-2.3, 0, -2.2]}>
-          <Block at={[0, 0.52, 0]} size={[1.8, 0.12, 0.55]} color="#513d2b" />
+          <Block at={[0, 0.52, 0]} size={[1.8, 0.12, 0.55]} color="#513d2b" finish="wood" rounded />
           {[-0.7, 0.7].map((x) => (
-            <Block key={x} at={[x, 0.25, 0]} size={[0.1, 0.5, 0.4]} color="#342c23" />
+            <Block key={x} at={[x, 0.25, 0]} size={[0.1, 0.5, 0.4]} color="#342c23" finish="wood" />
           ))}
         </group>
       </group>
@@ -331,7 +394,9 @@ export default function GalleryCanvas({
         fallback={null}
       >
         <Suspense fallback={null}>
-          <World onReady={onReady} onLost={onLost} onPhotosReady={onPhotosReady} />
+          <ArchitecturalMaterials>
+            <World onReady={onReady} onLost={onLost} onPhotosReady={onPhotosReady} />
+          </ArchitecturalMaterials>
         </Suspense>
       </Canvas>
       <div className="optical-curtain" />
