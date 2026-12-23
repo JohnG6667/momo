@@ -35,9 +35,12 @@ function CameraObject() {
     [],
   );
   useEffect(() => {
+    let previousClosure = -1;
     const apply = () => {
       const { id, p } = tourStore.get();
       const closure = id === 'objetivo' ? opticalState(p).closure : id === 'mirada' ? 1 : 0;
+      if (closure === previousClosure) return;
+      previousClosure = closure;
       blades.forEach((geometry, i) => {
         const radius = 0.15 * (1 - closure);
         const positions = geometry.getAttribute('position') as THREE.BufferAttribute;

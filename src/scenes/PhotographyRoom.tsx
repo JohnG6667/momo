@@ -40,10 +40,12 @@ export default function PhotographyRoom({ onReady }: { onReady: () => void }) {
         const visible =
           ['mirada', 'taller', 'contacto'].includes(id) ||
           (id === 'objetivo' && opticalState(p).nextFloor);
-        if (visible !== room.current.visible) gl.shadowMap.needsUpdate = true;
-        room.current.visible = visible;
+        if (visible !== room.current.visible) {
+          gl.shadowMap.needsUpdate = true;
+          room.current.visible = visible;
+          invalidate();
+        }
       }
-      invalidate();
     };
     apply();
     gl.shadowMap.needsUpdate = true;

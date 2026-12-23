@@ -77,6 +77,16 @@ export function ArchitecturalMaterial({
   relief?: boolean;
 }) {
   const maps = useContext(Surfaces);
+  // Matte mineral surfaces need diffuse light and shadows, not a specular BRDF.
+  if (finish !== 'wood')
+    return (
+      <meshLambertMaterial
+        color={color}
+        map={maps?.[finish]}
+        bumpMap={relief ? maps?.[finish] : undefined}
+        bumpScale={0.002}
+      />
+    );
   return (
     <meshStandardMaterial
       color={color}

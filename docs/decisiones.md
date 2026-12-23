@@ -73,3 +73,12 @@ La preparación posterior de I incluye una ruta editorial `/taller` y dos imáge
 - Las 34 juntas del suelo se agrupan en una malla instanciada, con límites recalculados después de asignar sus matrices y render invalidado una sola vez. No se añade ciclo de animación ni mapa de sombras. El ahorro de llamadas de dibujo no implica por sí mismo una mejora garantizada de FPS.
 - Tras medir el coste de bump mapping en superficies grandes, el material compartido permite activarlo explícitamente con `relief`. La primera planta conserva mapas de color y rugosidad uniforme; taller/cierre conservan el relieve previo. Se repitieron capturas de escritorio y móvil después del cambio.
 - Esta pasada no resuelve todavía el match cut tinta/relieve ni el tratamiento final de la escalera, vitrinas y objetivo.
+
+## 2026-12-22 · Perfilado y render bajo demanda
+
+- Se incorpora `scripts/profile-scenes.mjs`, ejecutable contra dev: inspección de las raíces de R3F únicamente desde Playwright. No se exponen globals de diagnóstico ni APIs adicionales en producción. Los informes privados registran resolución efectiva y coste por escena; el modo de aislamiento de luces no modifica la aplicación.
+- Estuco y piedra mate usan iluminación difusa Lambert con sus texturas y sombras. La madera y los objetos conservan materiales físicos. Se comprobó la apariencia en escritorio y móvil. No se reduce DPR ni se cambia el color de las imágenes.
+- Las luces de segunda planta se activan gradualmente entre p=0.66 y 0.86 del mural y se apagan fuera de sus capítulos; la luz de relleno de primera planta deja de participar al llegar a materia. La transición es reversible y no crea nuevos listeners por frame.
+- La cámara solo invalida el canvas si cambian pose, capítulo, puerta o iluminación. El progreso DOM se sigue actualizando siempre. Mural, diafragma, luces de escalera y visibilidad de fotografía también evitan invalidaciones cuando su estado visual no cambia.
+- La prueba `render-demand.spec.ts` comprueba el contador real del renderer: cero frames extra al avanzar dentro de una estación quieta, nuevos frames durante el travelling y regreso correcto al invertir scroll. Así se conserva animación real sin volver a pintar escenas inmóviles durante la lectura.
+- Un intento diagnóstico de DPR 0.75 fue descartado al comprobar que el canvas conservaba 1440×900: React restauraba la configuración del canvas. Esas filas no se usan para justificar cambios de resolución; el perfilador final mide solo la resolución vigente y la registra.

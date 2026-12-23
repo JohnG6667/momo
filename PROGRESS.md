@@ -1,6 +1,6 @@
 # MOMO — PROGRESS
 
-Fecha: 2026-12-22. Prototipo A–J implementado; avance global orientativo del 65 % (estimación de alcance, no aprobación artística).
+Fecha: 2026-12-23. Prototipo A–J implementado; avance global orientativo del 65 % (estimación de alcance, no aprobación artística).
 
 Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 
@@ -42,7 +42,7 @@ La puerta verde aparece desde el inicio: el match cut preciso tinta/relieve sigu
 | npm run typecheck | Correcto |
 | npm run lint | Correcto |
 | npm test | 8 pruebas de cámara/oclusión y paso por puertas aprobadas |
-| npm run test:e2e | 17 aprobadas en suite completa; 3 comprobaciones de recorrido/responsive repetidas correctamente tras ajustar el muro de cierre |
+| npm run test:e2e | 18 aprobadas en suite completa; incluye pausa real del renderer durante lectura y reanudación al viajar |
 | npm run build | Correcto; catálogo y medios validados |
 | npm run build:release | Bloqueo esperado por demo, permisos y prerender pendiente |
 | npm audit --omit=dev | 0 vulnerabilidades en la ejecución registrada |
@@ -130,3 +130,14 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 - La primera medición con relieve en todas las superficies dio 12.5 FPS escritorio / 52.0 móvil en SwiftShader. Se retiró el bump mapping de las superficies grandes de la primera planta, conservando su textura de color y el relieve previo del taller. Typecheck, lint, build y dos casos responsive de todo el recorrido volvieron a pasar; capturas finales revisadas. Registro de esa primera pasada: `qa/metrics-first-floor-with-bump.json`.
 - Medición final: 23 de diciembre 02:37 UTC (22 de diciembre, hora local), Chromium 161.0.8219.4, preview sin throttling, SwiftShader. Cadencia rAF 13.6 FPS escritorio 1440×900 / 54.3 móvil 390×844; p95 166.7 / 33.3 ms. No se alcanza la meta de escritorio; frente al registro anterior de H–J (17.3 / 57.4) esta pasada es inferior. Hace falta perfilar y verificar hardware físico antes de ampliar el coste visual. No se declara mejora global de rendimiento.
 - JS total 388567 bytes gzip; multimedia inicial 957140 bytes. LCP local 96 / 96 ms; CLS inicial 0.0036 / 0.0109 y con scroll programático 0.0038 / 0.1891. Sin errores JS, mismos avisos de THREE.Clock y ReadPixels. `qa/metrics.json` contiene esta ejecución; `qa/metrics-before-first-floor-polish.json` conserva la anterior.
+
+## 2026-12-23 · Optimización del render y perfilado
+- Estuco y piedra mate pasan a iluminación difusa Lambert; madera y objetos conservan materiales físicos. Luces de plantas ajenas desactivadas y entrada gradual de iluminación de escalera. No se reduce resolución ni se modifica ninguna imagen del catálogo.
+- Eliminadas invalidaciones repetidas de cámara, máscara del mural, diafragma y luces cuando su estado visual no cambia. Las pausas de lectura dejan dormir el canvas mientras el progreso y la interfaz siguen respondiendo al scroll. Los cambios de cámara y efectos continúan activando el render en ambos sentidos.
+- Nueva prueba `tests/browser/render-demand.spec.ts`: comprueba el contador real de frames de R3F al avanzar por una estación quieta, viajar y retroceder. No basta con medir rAF, que también incluye frames donde solo cambia el DOM.
+- Typecheck, lint, build y 8 pruebas unitarias correctos. Informe Playwright recuperado y comprobado: 18 esperadas de 18, cero inesperadas, omitidas o inestables. Cubre mural/diafragma reversibles, navegación directa, fallback, teclado y matriz responsive. Capturas finales revisadas: `qa/1920x1080-trazo.png`, `qa/390x844-entrada.png`, `qa/390x844-taller.png`, `qa/390x844-contacto.png`.
+- Perfilador de desarrollo `scripts/profile-scenes.mjs`, documentado en README, sin código de diagnóstico en producción. Evidencia privada: `qa/scene-profile-baseline.json`, `qa/scene-profile-light-isolation.json`, `qa/scene-profile-after.json`. La comparación inicial de DPR reducido se descartó porque el tamaño real del canvas no cambió; no se usa como evidencia.
+- Las mediciones por escena anteriores a la pausa del canvas mostraron coste relevante de iluminación, con pocos miles de triángulos en las salas de lectura. Su variación entre pasadas impide tratarlas como benchmark de hardware. Sigue pendiente optimizar travelling en escritorio y verificar GPU física.
+- Medición del build del 23 de diciembre, 16:00 UTC: rAF durante recorrido A–J 26.3 FPS en 1440×900 y 56.1 en 390×844; p95 83.4 / 16.8 ms. Registro anterior 13.6 / 54.3, conservado en `qa/metrics-before-demand-render.json`. La mejora incluye periodos sin repintado 3D; no representa 26/56 renders GPU por segundo ni garantiza rendimiento de hardware físico. Meta de escritorio todavía pendiente.
+- JS total 388754 bytes gzip; multimedia inicial 957140 bytes. LCP local 308 / 84 ms; CLS inicial 0.0036 / 0.0109 y con scroll 0.0038 / 0.1866. Sin errores JS, avisos conocidos de THREE.Clock y ReadPixels. `qa/metrics.json` contiene esta ejecución. CLS móvil y primeras compilaciones de shaders siguen pendientes.
+- Perfil final `qa/scene-profile-demand-render.json`: mismo canvas 1440×900, geometría conservada. En las muestras de 1.4 s, taller y cierre realizaron 8 renders cada uno frente a una cadencia rAF de ~46 FPS, porque parte de la muestra recorre una pausa. Escalera realizó 33 renders al estar la cámara en movimiento. La prueba automatizada verifica además cero renders adicionales dentro de una estación completamente quieta.

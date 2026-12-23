@@ -28,6 +28,8 @@ npm run preview -- --port 4173 --strictPort
 
 Con preview activo, `node scripts/measure.mjs` registra métricas locales. Capturas, trazas e informes quedan excluidos de Git en `qa/`, `test-results/` y `playwright-report/`.
 
+Con dev activo en 5173, `node scripts/profile-scenes.mjs` perfila nueve escenas representativas y guarda `qa/scene-profile.json`: cadencia rAF, renders, tamaño real del canvas, llamadas de dibujo y triángulos. Usa las raíces exportadas de la versión fijada de R3F solo desde el navegador de prueba; no añade diagnóstico al build. `node scripts/profile-scenes.mjs light-isolation no-local-lights` permite aislar el coste de luces locales en esa sesión de prueba. Ejecutar estas mediciones sin otras pruebas de navegador simultáneas; no equivalen a un benchmark de GPU física.
+
 ## Organización
 
 - `src/engine/`: cámara, scroll e historial.

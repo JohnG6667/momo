@@ -33,6 +33,7 @@ export function Mural() {
     return new THREE.ShapeGeometry(shape);
   }, []);
   useEffect(() => {
+    let previousReveal = -1;
     const apply = () => {
       const state = tourStore.get();
       const revealed =
@@ -41,6 +42,8 @@ export function Mural() {
           : ['ascenso', 'materia', 'objetivo', 'mirada'].includes(state.id)
             ? 1
             : 0;
+      if (revealed === previousReveal) return;
+      previousReveal = revealed;
       if (mask.current) {
         mask.current.position.x = -3.1 + revealed * 6.4;
         mask.current.visible = revealed < 1;
@@ -183,6 +186,31 @@ function StairFlight() {
 }
 
 export function UpperGallery() {
+  const lights = useRef<THREE.Group>(null);
+  const { invalidate } = useThree();
+  useEffect(() => {
+    let previousStrength = -1;
+    const apply = () => {
+      const { id, p } = tourStore.get();
+      const strength =
+        id === 'murales'
+          ? smooth(0.66, 0.86, p)
+          : ['ascenso', 'materia', 'objetivo'].includes(id)
+            ? 1
+            : 0;
+      if (strength === previousStrength) return;
+      previousStrength = strength;
+      if (lights.current) {
+        lights.current.visible = strength > 0;
+        lights.current.children.forEach((light, i) => {
+          (light as THREE.PointLight).intensity = strength * (i === 0 ? 18 : 24);
+        });
+        invalidate();
+      }
+    };
+    apply();
+    return tourStore.subscribe(apply);
+  }, [invalidate]);
   return (
     <group>
       {/* 20 risers of 18 cm, 32 cm tread: 3.6 m rise with an eye-level path. */}
@@ -197,8 +225,10 @@ export function UpperGallery() {
       <Solid at={[18.7, 6.1, -6.6]} size={[10.6, 5, 0.2]} />
       <Solid at={[24, 6.1, -3]} size={[0.2, 5, 7]} />
       <Solid at={[18.7, 6.1, 0.6]} size={[10.6, 5, 0.2]} color="#e7dcc8" />
-      <pointLight position={[18.5, 7.5, -3]} intensity={18} distance={14} color="#fff4df" />
-      <pointLight position={[10.5, 5.4, -1]} intensity={24} distance={10} color="#ffe6c4" />
+      <group ref={lights}>
+        <pointLight position={[18.5, 7.5, -3]} intensity={18} distance={14} color="#fff4df" />
+        <pointLight position={[10.5, 5.4, -1]} intensity={24} distance={10} color="#ffe6c4" />
+      </group>
       {[17, 20, 23].map((x, i) => (
         <group key={x} position={[x, 3.6, -4.7]}>
           <Solid at={[0, 0.6, 0]} size={[1.1, 1.2, 1.1]} color={i === 1 ? '#b28a68' : '#dac8a8'} />

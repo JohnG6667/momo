@@ -227,6 +227,7 @@ function World({
   const ambient = useRef<THREE.AmbientLight>(null);
   const hemisphere = useRef<THREE.HemisphereLight>(null);
   const wallLight = useRef<THREE.SpotLight>(null);
+  const firstFloorFill = useRef<THREE.PointLight>(null);
   const wallTarget = useMemo(() => {
     const target = new THREE.Object3D();
     target.position.set(0, 2, -8.8);
@@ -238,6 +239,7 @@ function World({
     // Lighting is static. Only the moving door leaves invalidate the shadow atlas.
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
+    let lastVisualState = '';
     const apply = () => {
       const state = tourStore.get();
       const upper =
@@ -249,29 +251,43 @@ function World({
           ? 1 - smooth(0.86, 1, state.p)
           : 1
         : 0;
+      const pose = viewPose(state.id, state.p, size.width < 700);
+      const opening = state.id === 'entrada' ? smooth(0.62, 0.84, state.p) : 1;
+      // DOM progress continues during a reading pause; the unchanged 3D view can sleep.
+      gl.domElement.dataset.scene = state.id;
+      gl.domElement.dataset.progress = state.p.toFixed(4);
+      const visualState = [
+        state.id,
+        ...pose.position,
+        ...pose.target,
+        pose.fov,
+        opening,
+        upper,
+        galleryBlend,
+      ].join('|');
+      if (visualState === lastVisualState) return;
+      lastVisualState = visualState;
       if (ambient.current) ambient.current.intensity = upper ? 0.45 : 1.1 - galleryBlend * 0.3;
       if (hemisphere.current)
         hemisphere.current.intensity = upper ? 0.65 : 1.1 - galleryBlend * 0.2;
       if (wallLight.current) wallLight.current.visible = firstFloor;
+      if (firstFloorFill.current)
+        firstFloorFill.current.visible = firstFloor || state.id === 'ascenso';
       if (lowerFloors.current)
         lowerFloors.current.visible =
           !['mirada', 'taller', 'contacto'].includes(state.id) &&
           !(state.id === 'objetivo' && opticalState(state.p).nextFloor);
-      const pose = viewPose(state.id, state.p, size.width < 700);
       camera.position.set(...pose.position);
       camera.lookAt(...pose.target);
       const perspective = camera as THREE.PerspectiveCamera;
       perspective.fov = pose.fov;
       perspective.updateProjectionMatrix();
-      const opening = state.id === 'entrada' ? smooth(0.62, 0.84, state.p) : 1;
       if (opening !== lastOpening.current) {
         gl.shadowMap.needsUpdate = true;
         lastOpening.current = opening;
       }
       if (left.current) left.current.rotation.y = -opening * Math.PI * 0.53;
       if (right.current) right.current.rotation.y = opening * Math.PI * 0.53;
-      gl.domElement.dataset.scene = state.id;
-      gl.domElement.dataset.progress = state.p.toFixed(4);
       invalidate();
     };
     apply();
@@ -310,7 +326,13 @@ function World({
           shadow-bias={-0.0004}
           shadow-normalBias={0.02}
         />
-        <pointLight position={[0, 4, -5]} intensity={28} distance={15} color="#ffead0" />
+        <pointLight
+          ref={firstFloorFill}
+          position={[0, 4, -5]}
+          intensity={28}
+          distance={15}
+          color="#ffead0"
+        />
         <primitive object={wallTarget} />
         <spotLight
           ref={wallLight}
