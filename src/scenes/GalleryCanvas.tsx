@@ -252,6 +252,18 @@ function World({
           : 1
         : 0;
       const pose = viewPose(state.id, state.p, size.width < 700);
+      if (size.width <= 600) {
+        // A fixed drawing buffer is cropped by CSS. Match the former virtual viewport
+        // with projection alone, avoiding resize/layout work on every scroll event.
+        const reveal = state.id === 'entrada' ? smooth(0.45, 0.98, state.p) : 1;
+        const viewHeight = innerHeight * 0.47 * (1 - reveal) + (innerHeight - 350) * reveal;
+        pose.fov = THREE.MathUtils.radToDeg(
+          2 *
+            Math.atan(
+              (Math.tan(THREE.MathUtils.degToRad(pose.fov) / 2) * size.height) / viewHeight,
+            ),
+        );
+      }
       const opening = state.id === 'entrada' ? smooth(0.62, 0.84, state.p) : 1;
       // DOM progress continues during a reading pause; the unchanged 3D view can sleep.
       gl.domElement.dataset.scene = state.id;
@@ -302,7 +314,7 @@ function World({
       unsub();
       gl.domElement.removeEventListener('webglcontextlost', lost);
     };
-  }, [camera, gl, invalidate, size.width, onReady, onLost]);
+  }, [camera, gl, invalidate, size.width, size.height, onReady, onLost]);
 
   return (
     <>
@@ -408,6 +420,7 @@ export default function GalleryCanvas({
   return (
     <div className="gallery-canvas" aria-hidden="true">
       <Canvas
+        resize={{ offsetSize: true }}
         shadows={{ type: THREE.PCFShadowMap }}
         frameloop="demand"
         dpr={[1, 1.5]}

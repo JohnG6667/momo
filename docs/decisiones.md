@@ -82,3 +82,9 @@ La preparación posterior de I incluye una ruta editorial `/taller` y dos imáge
 - La cámara solo invalida el canvas si cambian pose, capítulo, puerta o iluminación. El progreso DOM se sigue actualizando siempre. Mural, diafragma, luces de escalera y visibilidad de fotografía también evitan invalidaciones cuando su estado visual no cambia.
 - La prueba `render-demand.spec.ts` comprueba el contador real del renderer: cero frames extra al avanzar dentro de una estación quieta, nuevos frames durante el travelling y regreso correcto al invertir scroll. Así se conserva animación real sin volver a pintar escenas inmóviles durante la lectura.
 - Un intento diagnóstico de DPR 0.75 fue descartado al comprobar que el canvas conservaba 1440×900: React restauraba la configuración del canvas. Esas filas no se usan para justificar cambios de resolución; el perfilador final mide solo la resolución vigente y la registra.
+
+## 2026-12-23 · Detalle D–G y viewport móvil
+
+- Peldaños, vitrinas y mandos usan instancias para el detalle repetido. Se mantiene la trayectoria de cámara; las huellas añaden 24 mm a la superficie del peldaño, dentro del margen de paso comprobado. La sala superior tiene techo y su luminaria está físicamente suspendida.
+- Un foco con sombras cacheadas de 512² sustituye a la luz principal de segunda planta. La intensidad mantiene la transición gradual; no se redibuja su mapa en cada paso de scroll. Cerámicas proyectan sombra, pero no reciben autosombra para evitar bandas con este presupuesto de resolución.
+- El encuadre móvil ya no cambia top/height durante el recorrido. Un recorte centrado y una traslación reproducen el viewport anterior; el FOV compensa la diferencia de altura para evitar estirar o recortar indebidamente las obras. La medición usa offsetSize en R3F para ignorar ruido numérico de transformaciones. Las pruebas comprueban estabilidad del buffer y CLS durante avance/retroceso.

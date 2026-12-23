@@ -1,16 +1,36 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useTexture } from '@react-three/drei';
+import { RoundedBox, useTexture } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { tourStore } from '../engine/scroll';
 import { smooth } from '../engine/timeline';
+import { ArchitecturalMaterial } from './ArchitecturalMaterials';
+import { DisplayCase } from './DisplayCase';
 
 type V3 = [number, number, number];
-function Solid({ at, size, color = '#d6c0a1' }: { at: V3; size: V3; color?: string }) {
+function Solid({
+  at,
+  size,
+  color = '#d6c0a1',
+  finish = 'plaster',
+  rounded = false,
+}: {
+  at: V3;
+  size: V3;
+  color?: string;
+  finish?: 'plaster' | 'wood' | 'stone';
+  rounded?: boolean;
+}) {
+  if (rounded)
+    return (
+      <RoundedBox position={at} args={size} radius={0.018} smoothness={2} castShadow receiveShadow>
+        <ArchitecturalMaterial color={color} finish={finish} />
+      </RoundedBox>
+    );
   return (
     <mesh position={at} receiveShadow castShadow>
       <boxGeometry args={size} />
-      <meshStandardMaterial color={color} roughness={0.85} />
+      <ArchitecturalMaterial color={color} finish={finish} />
     </mesh>
   );
 }
@@ -55,13 +75,13 @@ export function Mural() {
   }, [invalidate]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   return (
-    <group position={[6.31, 2.4, -4.8]} rotation={[0, -Math.PI / 2, 0]}>
+    <group position={[6.345, 2.4, -4.8]} rotation={[0, -Math.PI / 2, 0]}>
       <mesh>
         <planeGeometry args={[5.8, 2.9]} />
         <meshBasicMaterial map={texture} toneMapped={false} />
       </mesh>
       <mesh ref={mask} geometry={geometry} position={[-3.1, 0, 0.008]}>
-        <meshStandardMaterial color="#e7dcc8" roughness={0.86} />
+        <ArchitecturalMaterial color="#e7dcc8" finish="plaster" />
       </mesh>
     </group>
   );
@@ -131,7 +151,7 @@ export function Ceramic({ kind }: { kind: number }) {
       </group>
     );
   return (
-    <mesh castShadow receiveShadow>
+    <mesh castShadow>
       <latheGeometry
         args={[
           new THREE.SplineCurve(profile)
@@ -151,6 +171,7 @@ export function Ceramic({ kind }: { kind: number }) {
 
 function StairFlight() {
   const steps = useRef<THREE.InstancedMesh>(null);
+  const treads = useRef<THREE.InstancedMesh>(null);
   const supports = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const transform = new THREE.Object3D();
@@ -159,6 +180,10 @@ function StairFlight() {
       transform.scale.set(0.32, (i + 1) * 0.18, 2);
       transform.updateMatrix();
       steps.current!.setMatrixAt(i, transform.matrix);
+      transform.position.set(7 + (i + 0.5) * 0.32, (i + 1) * 0.18 + 0.012, -1);
+      transform.scale.set(0.34, 0.024, 2.04);
+      transform.updateMatrix();
+      treads.current!.setMatrixAt(i, transform.matrix);
       [-2.05, 0.05].forEach((z, side) => {
         transform.position.set(7 + (i + 0.5) * 0.32, (i + 1) * 0.18 + 0.5, z);
         transform.scale.set(0.025, 1, 0.025);
@@ -166,7 +191,7 @@ function StairFlight() {
         supports.current!.setMatrixAt(i * 2 + side, transform.matrix);
       });
     }
-    for (const mesh of [steps.current!, supports.current!]) {
+    for (const mesh of [steps.current!, supports.current!, treads.current!]) {
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
     }
@@ -175,11 +200,15 @@ function StairFlight() {
     <>
       <instancedMesh ref={steps} args={[undefined, undefined, 20]} castShadow receiveShadow>
         <boxGeometry />
-        <meshStandardMaterial color="#d6c0a1" roughness={0.85} />
+        <ArchitecturalMaterial color="#d6c0a1" finish="stone" />
+      </instancedMesh>
+      <instancedMesh ref={treads} args={[undefined, undefined, 20]} castShadow receiveShadow>
+        <boxGeometry />
+        <ArchitecturalMaterial color="#92724e" finish="wood" />
       </instancedMesh>
       <instancedMesh ref={supports} args={[undefined, undefined, 40]} castShadow receiveShadow>
         <boxGeometry />
-        <meshStandardMaterial color="#6b5a3c" roughness={0.85} />
+        <meshStandardMaterial color="#75664c" metalness={0.35} roughness={0.6} />
       </instancedMesh>
     </>
   );
@@ -187,7 +216,12 @@ function StairFlight() {
 
 export function UpperGallery() {
   const lights = useRef<THREE.Group>(null);
-  const { invalidate } = useThree();
+  const { invalidate, gl } = useThree();
+  const lightTarget = useMemo(() => {
+    const target = new THREE.Object3D();
+    target.position.set(20, 4.8, -4.7);
+    return target;
+  }, []);
   useEffect(() => {
     let previousStrength = -1;
     const apply = () => {
@@ -201,52 +235,80 @@ export function UpperGallery() {
       if (strength === previousStrength) return;
       previousStrength = strength;
       if (lights.current) {
+        if (lights.current.visible !== strength > 0) gl.shadowMap.needsUpdate = true;
         lights.current.visible = strength > 0;
         lights.current.children.forEach((light, i) => {
-          (light as THREE.PointLight).intensity = strength * (i === 0 ? 18 : 24);
+          (light as THREE.Light).intensity = strength * (i === 0 ? 95 : 24);
         });
         invalidate();
       }
     };
     apply();
     return tourStore.subscribe(apply);
-  }, [invalidate]);
+  }, [invalidate, gl]);
   return (
     <group>
       {/* 20 risers of 18 cm, 32 cm tread: 3.6 m rise with an eye-level path. */}
       <StairFlight />
       {[-2.05, 0.05].map((z) => (
-        <mesh key={z} position={[10.2, 2.85, z]} rotation={[0, 0, Math.atan2(3.6, 6.4)]} castShadow>
-          <boxGeometry args={[7.35, 0.055, 0.055]} />
-          <meshStandardMaterial color="#897044" metalness={0.6} roughness={0.45} />
+        <mesh
+          key={z}
+          position={[10.2, 2.85, z]}
+          rotation={[0, 0, Math.atan2(3.6, 6.4) - Math.PI / 2]}
+          castShadow
+        >
+          <cylinderGeometry args={[0.036, 0.036, 7.35, 12]} />
+          <ArchitecturalMaterial color="#604a32" finish="wood" />
         </mesh>
       ))}
-      <Solid at={[18.7, 3.45, -3]} size={[10.6, 0.3, 7]} color="#b79972" />
+      <Solid at={[18.7, 3.45, -3]} size={[10.6, 0.3, 7]} color="#b79972" finish="wood" />
       <Solid at={[18.7, 6.1, -6.6]} size={[10.6, 5, 0.2]} />
       <Solid at={[24, 6.1, -3]} size={[0.2, 5, 7]} />
       <Solid at={[18.7, 6.1, 0.6]} size={[10.6, 5, 0.2]} color="#e7dcc8" />
+      <Solid at={[18.7, 8.6, -3]} size={[10.6, 0.12, 7]} color="#e6d7bd" />
+      <Solid at={[18.7, 3.72, -6.46]} size={[10.6, 0.24, 0.08]} color="#b5a184" finish="stone" />
+      <Solid at={[20, 7.8, -2.9]} size={[6.5, 0.045, 0.07]} color="#645740" />
+      {[17.5, 22.5].map((x) => (
+        <Solid key={x} at={[x, 8.17, -2.9]} size={[0.012, 0.7, 0.012]} color="#645740" />
+      ))}
+      <mesh position={[20, 7.72, -2.9]}>
+        <cylinderGeometry args={[0.09, 0.12, 0.12, 20]} />
+        <meshStandardMaterial color="#645740" roughness={0.6} />
+      </mesh>
+      <primitive object={lightTarget} />
       <group ref={lights}>
-        <pointLight position={[18.5, 7.5, -3]} intensity={18} distance={14} color="#fff4df" />
+        <spotLight
+          position={[20, 7.7, -2.9]}
+          target={lightTarget}
+          intensity={95}
+          angle={1.05}
+          penumbra={0.65}
+          distance={12}
+          color="#fff4df"
+          castShadow
+          shadow-mapSize={[512, 512]}
+          shadow-camera-near={0.5}
+          shadow-camera-far={12}
+          shadow-bias={-0.0002}
+          shadow-normalBias={0.008}
+        />
         <pointLight position={[10.5, 5.4, -1]} intensity={24} distance={10} color="#ffe6c4" />
       </group>
       {[17, 20, 23].map((x, i) => (
         <group key={x} position={[x, 3.6, -4.7]}>
-          <Solid at={[0, 0.6, 0]} size={[1.1, 1.2, 1.1]} color={i === 1 ? '#b28a68' : '#dac8a8'} />
+          <Solid at={[0, 0.07, 0]} size={[1.04, 0.14, 1.04]} color="#4e4335" finish="wood" />
+          <Solid
+            at={[0, 0.66, 0]}
+            size={[1.1, 1.08, 1.1]}
+            color={i === 1 ? '#ad8867' : '#dac8a8'}
+            finish={i === 1 ? 'wood' : 'stone'}
+            rounded
+          />
+          <Solid at={[0, 1.17, 0]} size={[1.3, 0.06, 1.3]} color="#8f7353" finish="wood" rounded />
           <group position={[0, 1.2, 0]}>
             <Ceramic kind={i} />
           </group>
-          {i !== 1 && (
-            <mesh position={[0, 1.8, 0]}>
-              <boxGeometry args={[1.25, 1.2, 1.25]} />
-              <meshStandardMaterial
-                color="#d5e0d7"
-                transparent
-                opacity={0.07}
-                depthWrite={false}
-                roughness={0.2}
-              />
-            </mesh>
-          )}
+          {i !== 1 && <DisplayCase />}
         </group>
       ))}
     </group>

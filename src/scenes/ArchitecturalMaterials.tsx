@@ -35,7 +35,7 @@ function heightField(finish: Finish) {
       const cloud = noise((x / size) * 8, (y / size) * 8, 8) - 0.5;
       const value =
         finish === 'wood'
-          ? 220 + grain * 8 + pore * 5
+          ? 232 + grain * 2 + pore * 3 + cloud * 7
           : finish === 'stone'
             ? 244 + cloud * 8 + pore * 5
             : 248 + cloud * 4 + pore * 4;

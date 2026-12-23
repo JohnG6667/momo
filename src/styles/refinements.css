@@ -20,10 +20,14 @@
     background: #ede3d0;
   }
   .gallery-canvas {
-    top: calc(43dvh * (1 - var(--mobile-reveal, 0)) + 90px * var(--mobile-reveal, 0));
-    height: calc(
+    --view-height: calc(
       47dvh * (1 - var(--mobile-reveal, 0)) + (100dvh - 350px) * var(--mobile-reveal, 0)
     );
+    --view-crop: calc((max(47dvh, 100dvh - 350px) - var(--view-height)) / 2);
+    top: 90px;
+    height: max(47dvh, calc(100dvh - 350px));
+    transform: translateY(calc((43dvh - 90px) * (1 - var(--mobile-reveal, 0)) - var(--view-crop)));
+    clip-path: inset(var(--view-crop) 0);
   }
   .hero-copy {
     top: 15%;
