@@ -7,6 +7,7 @@ import { tourStore } from '../engine/scroll';
 import { catalog } from '../data/catalog';
 import { Mural, UpperGallery } from './Expansion';
 import { PhotographicWing } from './PhotographicWing';
+import { DoorOrnament } from './DoorOrnament';
 import { ArchitecturalMaterials, ArchitecturalMaterial } from './ArchitecturalMaterials';
 
 type V3 = [number, number, number];
@@ -24,6 +25,7 @@ function Block({
   color?: string;
   finish?: 'plaster' | 'wood' | 'stone';
   rounded?: boolean;
+  name?: string;
   rotation?: V3;
 }) {
   if (rounded)
@@ -89,13 +91,55 @@ function DoorLeaf({
   side: -1 | 1;
   groupRef: React.RefObject<THREE.Group | null>;
 }) {
+  const { invalidate } = useThree();
+  useEffect(() => {
+    const surfaces: {
+      material: THREE.MeshStandardMaterial;
+      target: THREE.Color;
+      start: THREE.Color;
+    }[] = [];
+    const finishes: Record<string, string> = {
+      'door-base': '#182d27',
+      'door-edge': '#2b4438',
+      'door-handle': '#b69555',
+    };
+    groupRef.current?.traverse((object) => {
+      if (object instanceof THREE.Mesh && finishes[object.name])
+        surfaces.push({
+          material: object.material as THREE.MeshStandardMaterial,
+          target: new THREE.Color(finishes[object.name]),
+          start: new THREE.Color(object.name === 'door-handle' ? '#211f1d' : '#e7dcc8'),
+        });
+    });
+    let previous = -1;
+    const apply = () => {
+      const { id, p } = tourStore.get();
+      const amount = id === 'entrada' ? smooth(0.36, 0.6, p) : 1;
+      if (amount === previous) return;
+      previous = amount;
+      surfaces.forEach(({ material, start, target }) =>
+        material.color.copy(start).lerp(target, amount),
+      );
+      invalidate();
+    };
+    apply();
+    return tourStore.subscribe(apply);
+  }, [groupRef, invalidate]);
   return (
     <group ref={groupRef} position={[side * 1.8, 0, 0.85]}>
       <group position={[-side * 0.9, 0, 0]}>
-        <Block at={[0, 1.45, 0]} size={[1.79, 2.9, 0.13]} color="#182d27" finish="wood" rounded />
+        <Block
+          name="door-base"
+          at={[0, 1.45, 0]}
+          size={[1.79, 2.9, 0.13]}
+          color="#182d27"
+          finish="wood"
+          rounded
+        />
         {[0.5, 1.6, 2.55].map((y, i) => (
           <group key={y}>
             <Block
+              name="door-edge"
               at={[0, y, 0.08]}
               size={[1.48, i === 1 ? 1.5 : 0.45, 0.06]}
               color="#2b4438"
@@ -103,6 +147,7 @@ function DoorLeaf({
               rounded
             />
             <Block
+              name="door-base"
               at={[0, y, 0.115]}
               size={[1.36, i === 1 ? 1.38 : 0.33, 0.018]}
               color="#182d27"
@@ -110,43 +155,12 @@ function DoorLeaf({
             />
           </group>
         ))}
-        <mesh position={[side * 0.59, 1.35, 0.18]}>
+        <mesh name="door-handle" position={[side * 0.59, 1.35, 0.18]}>
           <cylinderGeometry args={[0.023, 0.023, 0.35, 12]} />
           <meshStandardMaterial color="#b69555" metalness={0.75} roughness={0.3} />
         </mesh>
-        <BotanicalRelief />
+        <DoorOrnament />
       </group>
-    </group>
-  );
-}
-
-function BotanicalRelief() {
-  const stem = useMemo(
-    () =>
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.12, 0.9, 0.14),
-        new THREE.Vector3(0.1, 1.45, 0.14),
-        new THREE.Vector3(-0.07, 2.18, 0.14),
-      ]),
-    [],
-  );
-  return (
-    <group>
-      <mesh>
-        <tubeGeometry args={[stem, 24, 0.006, 6, false]} />
-        <meshStandardMaterial color="#b69555" metalness={0.6} roughness={0.45} />
-      </mesh>
-      {Array.from({ length: 7 }, (_, i) => (
-        <mesh
-          key={i}
-          position={[i % 2 ? 0.11 : -0.12, 1 + i * 0.16, 0.14]}
-          rotation={[0, 0, i % 2 ? -0.65 : 0.65]}
-          scale={[0.055, 0.155, 0.009]}
-        >
-          <sphereGeometry args={[1, 12, 8]} />
-          <meshStandardMaterial color="#a88c54" metalness={0.5} roughness={0.5} />
-        </mesh>
-      ))}
     </group>
   );
 }
@@ -228,6 +242,17 @@ function World({
   const hemisphere = useRef<THREE.HemisphereLight>(null);
   const wallLight = useRef<THREE.SpotLight>(null);
   const firstFloorFill = useRef<THREE.PointLight>(null);
+  const archPaint = useRef<THREE.MeshStandardMaterial>(null);
+  const archTrim = useRef<THREE.MeshStandardMaterial>(null);
+  const doorPalette = useMemo(
+    () => ({
+      paper: new THREE.Color('#e7dcc8'),
+      forest: new THREE.Color('#182d27'),
+      ink: new THREE.Color('#211f1d'),
+      brass: new THREE.Color('#b69555'),
+    }),
+    [],
+  );
   const wallTarget = useMemo(() => {
     const target = new THREE.Object3D();
     target.position.set(0, 2, -8.8);
@@ -265,6 +290,7 @@ function World({
         );
       }
       const opening = state.id === 'entrada' ? smooth(0.62, 0.84, state.p) : 1;
+      const doorBlend = state.id === 'entrada' ? smooth(0.36, 0.6, state.p) : 1;
       // DOM progress continues during a reading pause; the unchanged 3D view can sleep.
       gl.domElement.dataset.scene = state.id;
       gl.domElement.dataset.progress = state.p.toFixed(4);
@@ -274,11 +300,14 @@ function World({
         ...pose.target,
         pose.fov,
         opening,
+        doorBlend,
         upper,
         galleryBlend,
       ].join('|');
       if (visualState === lastVisualState) return;
       lastVisualState = visualState;
+      archPaint.current?.color.copy(doorPalette.paper).lerp(doorPalette.forest, doorBlend);
+      archTrim.current?.color.copy(doorPalette.ink).lerp(doorPalette.brass, doorBlend);
       if (ambient.current) ambient.current.intensity = upper ? 0.45 : 1.1 - galleryBlend * 0.3;
       if (hemisphere.current)
         hemisphere.current.intensity = upper ? 0.65 : 1.1 - galleryBlend * 0.2;
@@ -314,7 +343,7 @@ function World({
       unsub();
       gl.domElement.removeEventListener('webglcontextlost', lost);
     };
-  }, [camera, gl, invalidate, size.width, size.height, onReady, onLost]);
+  }, [camera, gl, invalidate, size.width, size.height, onReady, onLost, doorPalette]);
 
   return (
     <>
@@ -363,11 +392,11 @@ function World({
         <Arch z={0.85} />
         <mesh position={[0, 2.9, 0.79]}>
           <circleGeometry args={[1.8, 48, 0, Math.PI]} />
-          <meshStandardMaterial color="#182d27" roughness={0.75} />
+          <meshStandardMaterial ref={archPaint} color="#182d27" roughness={0.75} />
         </mesh>
         <mesh position={[0, 2.9, 0.86]}>
           <torusGeometry args={[1.45, 0.012, 8, 48, Math.PI]} />
-          <meshStandardMaterial color="#b69555" metalness={0.5} roughness={0.5} />
+          <meshStandardMaterial ref={archTrim} color="#b69555" metalness={0.5} roughness={0.5} />
         </mesh>
         <DoorLeaf side={-1} groupRef={left} />
         <DoorLeaf side={1} groupRef={right} />

@@ -88,3 +88,10 @@ La preparación posterior de I incluye una ruta editorial `/taller` y dos imáge
 - Peldaños, vitrinas y mandos usan instancias para el detalle repetido. Se mantiene la trayectoria de cámara; las huellas añaden 24 mm a la superficie del peldaño, dentro del margen de paso comprobado. La sala superior tiene techo y su luminaria está físicamente suspendida.
 - Un foco con sombras cacheadas de 512² sustituye a la luz principal de segunda planta. La intensidad mantiene la transición gradual; no se redibuja su mapa en cada paso de scroll. Cerámicas proyectan sombra, pero no reciben autosombra para evitar bandas con este presupuesto de resolución.
 - El encuadre móvil ya no cambia top/height durante el recorrido. Un recorte centrado y una traslación reproducen el viewport anterior; el FOV compensa la diferencia de altura para evitar estirar o recortar indebidamente las obras. La medición usa offsetSize en R3F para ignorar ruido numérico de transformaciones. Las pruebas comprueban estabilidad del buffer y CLS durante avance/retroceso.
+
+## 2026-12-23 · Motivo compartido y transformación de entrada
+
+- `src/data/ornament.ts` define tallo Bézier y hojas elípticas originales. El SVG editorial y el relieve de puerta consumen la misma fuente. Líneas y volumen se registran sobre el mismo plano para transformar el motivo sin cambiar su silueta.
+- El progreso nativo gobierna drawRange, opacidad, profundidad y color; los materiales se actualizan únicamente al cambiar el estado visual. Las suscripciones y recursos propios se liberan al desmontar. Los colores objetivo son constantes para evitar derivarlos de un material ya interpolado en StrictMode.
+- La puerta conserva paneles y arquitectura desde el inicio; se trata de una transformación material sobre geometría estable, no de una ilustración plana completa de toda la fachada. Esta interpretación permite continuidad reversible y mantiene accesible el HTML editorial.
+- La regresión visual recorre papel, relieve, apertura y vuelta a papel; exige igualdad exacta del canvas al retornar. No constituye aprobación artística final.

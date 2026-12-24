@@ -28,7 +28,7 @@
   border: 18px solid #cfc1a6;
   border-bottom: 0;
   border-radius: 50% 50% 0 0;
-  background: #182d27;
+  background: #e7dcc8;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -38,7 +38,7 @@
 .poster-arch svg {
   width: 45%;
   height: 70%;
-  color: #b69555;
+  color: #211f1d;
 }
 .tour-chapter {
   height: var(--chapter-height);
@@ -129,7 +129,7 @@
   opacity: 0.5;
   transform: rotate(-20deg);
 }
-.hero-botanical path {
+.hero-botanical :is(path, ellipse) {
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--line-progress, 0));
 }

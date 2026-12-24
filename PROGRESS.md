@@ -8,7 +8,7 @@ Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 - [x] 0 Preparación: stack, dependencias exactas, lockfile y repositorio.
 - [x] 1 Vertical slice A–C funcional y revisado; pulido artístico final pendiente.
 - [x] 2 Mundo completo A–J: recorrido de prototipo implementado y revisado; pulido artístico pendiente.
-- [ ] 3 Pulido artístico y recursos: primera pasada A–C y H–J; faltan transición de entrada y detalle D–G.
+- [ ] 3 Pulido artístico y recursos: primera pasada A–J y transición tinta/relieve implementadas; recursos mínimos y aprobación artística final pendientes.
 - [ ] 4 Catálogo y funcionalidad.
 - [ ] 5 Auditoría.
 - [ ] 6 Contenido real aprobado.
@@ -34,7 +34,7 @@ Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 Ver `docs/decisiones.md`, `docs/asset-prompts.json`, `src/data/assets.json` y `src/data/content.json`.
 Másteres privados en `incoming/generated/`; derivados en `public/assets/artwork/`. Fuentes locales con OFL en `public/assets/fonts/`.
 FFmpeg se incorporó como dependencia local de desarrollo para revisar videos offline; no se subieron referencias a servicios.
-La puerta verde aparece desde el inicio: el match cut preciso tinta/relieve sigue pendiente. No se simula retrato ni taller real.
+La entrada dibuja el motivo sobre una puerta clara y lo transforma en relieve al adquirir el acabado verde. SVG y geometría comparten coordenadas; la transición es reversible. No se simula retrato ni taller real.
 
 ## Pruebas y evidencias
 | Comando | Resultado registrado |
@@ -42,7 +42,7 @@ La puerta verde aparece desde el inicio: el match cut preciso tinta/relieve sigu
 | npm run typecheck | Correcto |
 | npm run lint | Correcto |
 | npm test | 8 pruebas de cámara/oclusión y paso por puertas aprobadas |
-| npm run test:e2e | 18 aprobadas en suite completa; incluye pausa real del renderer durante lectura y reanudación al viajar |
+| npm run test:e2e | 20 aprobadas en suite completa; incluye pausa del renderer, estabilidad móvil y reversibilidad tinta/relieve |
 | npm run build | Correcto; catálogo y medios validados |
 | npm run build:release | Bloqueo esperado por demo, permisos y prerender pendiente |
 | npm audit --omit=dev | 0 vulnerabilidades en la ejecución registrada |
@@ -58,7 +58,7 @@ Medición histórica A–H del build en Chromium 161.0.8219.4, Windows, sin thro
 - Las métricas anteriores corresponden a A–H y no son comparables directamente con el recorrido A–J medido al final de este documento. Pendientes completar cantidades de murales/objetos, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
 
 ## Próximo paso ejecutable
-Pulir mural, escalera, vitrinas y objetivo; resolver transición tinta/relieve, rendimiento y prerender. A–C y H–J cuentan con una primera pasada artística revisada, todavía sin aprobación final. Faltan al menos un segundo mural y una cuarta pieza para alcanzar los mínimos iniciales de recursos; las dos imágenes contextuales ya están integradas.
+Continuar optimización del travelling de escritorio, verificar dispositivos físicos y preparar prerender. A–J cuentan con una primera pasada artística revisada, todavía sin aprobación final. Faltan al menos un segundo mural y una cuarta pieza para alcanzar los mínimos iniciales de recursos; las dos imágenes contextuales ya están integradas.
 
 ## Ampliación de esta sesión: D–F
 - Mural `Jardín del viento`, original generado con image_gen, imagen completa 2:1 en muro lateral. Revelación mediante máscara geométrica irregular reversible; no representa un video del proceso de MOMO.
@@ -148,3 +148,11 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 - Cámara genérica con cantos suaves, visor y mandos estriados instanciados; anillo frontal más fino. Mural acercado al muro y máscara con el mismo material de estuco. Todos son detalles originales paramétricos.
 - Canvas móvil de tamaño constante: desplazamiento y recorte CSS, con FOV compensado para conservar proporciones. La medida usa offsetSize para evitar que transformaciones fraccionarias cambien el buffer un píxel. Nueva prueba verifica tamaño constante y CLS de la entrada inferior a 0.03, en ambos sentidos.
 - Typecheck, lint, build, 8 pruebas unitarias y 19 pruebas Chromium aprobadas. Revisión de `qa/1920x1080-ascenso.png`, `qa/390x844-materia.png`, `qa/1920x1080-objetivo.png`, matriz responsive y transiciones. Pendiente medir el recorrido completo después de integrar la transición de entrada.
+
+## 2026-12-23 · Entrada de tinta a relieve y verificación final
+- Motivo botánico original centralizado en `src/data/ornament.ts`, compartido por SVG y geometría 3D. El trazo se revela entre p=0.02–0.40; entre 0.36–0.60 adquiere volumen y latón mientras la puerta pasa de papel claro a madera verde. La apertura mantiene su intervalo 0.62–0.84. No hay sustitución de cámara ni ciclo de animación adicional.
+- Nueva prueba compara la captura inicial con la obtenida al volver desde la puerta abierta: igualdad exacta del canvas. Capturas observadas: `qa/entrance-paper.png`, `qa/entrance-relief.png` y `qa/390x844-entrada.png`; matriz responsive y recorrido inverso cubiertos por la suite.
+- Typecheck, lint, build y 8 unitarias correctos. Informe completo de Playwright: 20 esperadas, cero fallidas, inestables u omitidas. Incluye navegación directa, fallback, teclado, accesibilidad y encuadre móvil estable.
+- Medición del 24 de diciembre 01:17 UTC (23 de diciembre, hora local): Chromium 161, preview, sin throttling, SwiftShader. CLS móvil con scroll baja de 0.1866 a 0.0125; escritorio 0.0038. CLS inicial 0.0036 / 0.0120. El cambio resuelve el desplazamiento del canvas en este recorrido de laboratorio; queda verificar barras dinámicas y GPU de dispositivos físicos.
+- Cadencia rAF 22.5 FPS escritorio / 53.1 móvil, p95 100 / 33.3 ms, frente a 26.3 / 56.1 de la pasada anterior. No se declara mejora global de rendimiento: la meta de escritorio sigue pendiente y rAF no equivale a renders GPU. JS total 390025 bytes gzip, multimedia inicial 957140 bytes; LCP local 196 / 80 ms. Sin errores JS; avisos conocidos de THREE.Clock y ReadPixels.
+- Evidencias: `qa/metrics.json` y anterior `qa/metrics-before-mobile-polish.json`. El primer intento no pudo conectar al preview; se reiniciaron ambos servidores en segundo plano y se repitió la medición completa. Sin nuevas dependencias, música ni recursos externos. Continúa pendiente aprobación artística final, contenido real, recursos mínimos y prerender.
