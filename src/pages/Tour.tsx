@@ -14,6 +14,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scenes, featuredIndex, photoSeriesIndex, opticalState, smooth } from '../engine/timeline';
 import { tourStore } from '../engine/scroll';
+import { createWheelProgress } from '../engine/wheelProgress';
 import { catalog, categoryLabel } from '../data/catalog';
 import { Botanical } from '../components/Botanical';
 import { Artwork } from '../components/Artwork';
@@ -86,9 +87,12 @@ export function Tour({ simple }: { simple: boolean }) {
       top: element.offsetTop,
       height: element.offsetHeight,
     }));
-    const update = () => {
+    let scrollRange = container.scrollHeight - innerHeight;
+    let lastId = '',
+      lastFeatured = -1,
+      lastSeries = -1;
+    const progress = createWheelProgress((y) => {
       if (!container.isConnected) return;
-      const y = window.scrollY;
       const index = Math.max(
         0,
         bounds.findLastIndex((element) => y >= element.top - 1),
@@ -96,11 +100,22 @@ export function Tour({ simple }: { simple: boolean }) {
       const element = bounds[index];
       const p = Math.max(0, Math.min(1, (y - element.top) / element.height));
       const id = scenes[index].id;
-      const total = Math.min(1, y / (container.scrollHeight - innerHeight));
+      const total = Math.min(1, y / scrollRange);
       tourStore.set({ id, p, total });
-      setActive(id);
-      setFeatured(featuredIndex(p));
-      setSeriesIndex(photoSeriesIndex(p));
+      const featured = featuredIndex(p),
+        series = photoSeriesIndex(p);
+      if (id !== lastId) {
+        setActive(id);
+        lastId = id;
+      }
+      if (featured !== lastFeatured) {
+        setFeatured(featured);
+        lastFeatured = featured;
+      }
+      if (series !== lastSeries) {
+        setSeriesIndex(series);
+        lastSeries = series;
+      }
       container.style.setProperty(
         '--optical-cover',
         String(id === 'objetivo' ? opticalState(p).cover : 0),
@@ -115,27 +130,29 @@ export function Tour({ simple }: { simple: boolean }) {
         String(id === 'entrada' ? smooth(0.45, 0.98, p) : 1),
       );
       container.style.setProperty('--tour-progress', `${total * 100}%`);
-    };
+    });
     const trigger = ScrollTrigger.create({
       trigger: container,
       start: 'top top',
       end: 'bottom bottom',
-      onUpdate: update,
+      onUpdate: progress.update,
       onRefresh: () => {
         bounds = elements.map((element) => ({
           top: element.offsetTop,
           height: element.offsetHeight,
         }));
-        update();
+        scrollRange = container.scrollHeight - innerHeight;
+        progress.refresh();
       },
     });
-    update();
+    progress.refresh();
     const onFontReady = () => {
       if (document.contains(container)) ScrollTrigger.refresh();
     };
     document.fonts.ready.then(onFontReady);
     return () => {
       trigger.kill();
+      progress.dispose();
     };
   }, [fallback]);
 

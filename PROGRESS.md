@@ -42,7 +42,7 @@ La entrada dibuja el motivo sobre una puerta clara y lo transforma en relieve al
 | npm run typecheck | Correcto |
 | npm run lint | Correcto |
 | npm test | 8 pruebas de cámara/oclusión y paso por puertas aprobadas |
-| npm run test:e2e | 21 aprobadas en suite completa; incluye presupuesto adaptativo, pausa del renderer, estabilidad móvil y reversibilidad tinta/relieve |
+| npm run test:e2e | 22 aprobadas en suite completa; incluye rueda interpolada, presupuesto adaptativo, pausa del renderer y estabilidad móvil |
 | npm run build | Correcto; catálogo y medios validados |
 | npm run build:release | Bloqueo esperado por demo, permisos y prerender pendiente |
 | npm audit --omit=dev | 0 vulnerabilidades en la ejecución registrada |
@@ -166,3 +166,11 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 - Perfil de escenas calentadas: entrada 12.4→20.0, escalera 15.0→27.1 y objetivo 23.7→42.1 FPS de cadencia rAF; otras salas entre 50 y 59 en la pasada final. Incluye pausas sin render; no son FPS GPU. Buffer final 864×540 en segunda/tercera planta. Capturas revisadas `qa/entrance-relief.png`, `qa/1920x1080-trazo.png`, `qa/1920x1080-ascenso.png`, `qa/390x844-materia.png`.
 - Evidencias: `qa/metrics-before-render-budget.json`, `qa/metrics.json`, `qa/scene-profile-before-fluidity.json` y `qa/scene-profile-final-fluidity.json`. La pasada intermedia basada solo en envío dio 27.3 FPS sin adaptación adicional; la variación entre muestras impide prometer mejoras uniformes. El perfil `scene-profile-after-fluidity` corresponde al detector inicial descartado, no a la implementación final.
 - Pendiente comprobar navegación con GPU física y primeras compilaciones de shaders. Entrada y escalera siguen siendo los tramos más costosos en software. No se ha desplegado ni añadido dependencias.
+
+## 2026-12-23 · Corrección de saltos con rueda
+- Síntoma precisado por John: rueda del ratón, avance a saltos con cada giro. Reproducción antes del cambio: paso nativo de 120 px, progreso de escalera 0.5000→0.6905 en un único estado visual. El benchmark de scroll continuo no detectaba este problema de interacción.
+- Interpolación visual breve sobre el ticker existente de GSAP, compartida por cámara, efectos y UI. Scroll nativo intacto, sin preventDefault, sin escritura de scrollY ni librerías nuevas. Navegación directa y touch mantienen posicionamiento directo; callback de animación retirado al asentarse. Se limita el estado React a cambios reales y se cachea la altura total fuera del bucle.
+- Ascenso y objetivo reciben el doble de distancia efectiva: 140vh en lugar de 70vh. Se mantiene su trayectoria y estaciones, con 1.4 pantallas adicionales en el conjunto. La rueda de 120 px mueve ahora ~9.5 % de esos tramos a 900 px de alto.
+- Prueba final contra preview compilado, 24 diciembre 01:40 UTC: 14 valores visuales observados durante el mismo paso nativo, frente a uno antes; destino final 0.5952 y scroll íntegro de 120 px. No se interpreta como aumento de FPS. Evidencias `qa/wheel-before-interpolation.json`, `qa/wheel-after-interpolation.json` (antes del ajuste de distancias) y `qa/wheel-final-preview.json`.
+- Typecheck, lint, build, 8 unitarias y suite completa de 22 pruebas aprobados. Tras corregir el tiempo del primer tick al despertar GSAP, se repitieron typecheck, lint, build y tres regresiones: rueda adelante/atrás, reposo del renderer y tinta/relieve; todas correctas. El primer tick ya no consume el tiempo que estuvo inactivo el ticker.
+- Captura observada `qa/wheel-ascenso.png`; suite responsive de cinco tamaños y muestras de todos los capítulos, incluidos retroceso, diafragma y accesos directos. No se declara validación subjetiva de fluidez en GPU física: queda comprobarla en el navegador de John. Las métricas FPS anteriores siguen siendo históricas y no se han repetido para el recorrido más largo.
