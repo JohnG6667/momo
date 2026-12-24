@@ -50,3 +50,5 @@ El taller editorial está disponible en `/taller`, con dos imágenes contextuale
 React Router usa History API: servir archivos existentes y resolver otras rutas a `index.html`. Se incluye `public/_redirects` para hosts compatibles. En Nginx, la regla equivalente es `try_files $uri $uri/ /index.html;`. No se ha desplegado el sitio. Antes de publicar, completar prerender y metadatos aprobados.
 
 Ver decisiones y licencias en `docs/decisiones.md`; integración del contenido real en `docs/06_CONTENT_HANDOFF.md`. Pulido artístico final, optimización, prerender y pruebas en dispositivos físicos siguen pendientes.
+
+El tour utiliza resolución 3D adaptativa: presupuesto inicial de 900000 píxeles, DPR máximo 1.25 y reducción escalonada si el envío del render tarda demasiado. La interfaz y el visor HTML mantienen resolución nativa. La resolución 3D se conserva durante las pausas para evitar oscilaciones y se recalcula al cambiar el tamaño de ventana. `measure.mjs` registra los tamaños inicial y final del buffer para hacer explícito ese compromiso entre nitidez y fluidez.

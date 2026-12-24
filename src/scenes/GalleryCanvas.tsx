@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { RoundedBox, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
@@ -8,6 +8,7 @@ import { catalog } from '../data/catalog';
 import { Mural, UpperGallery } from './Expansion';
 import { PhotographicWing } from './PhotographicWing';
 import { DoorOrnament } from './DoorOrnament';
+import { initialPixelRatio, RenderBudget } from './RenderBudget';
 import { ArchitecturalMaterials, ArchitecturalMaterial } from './ArchitecturalMaterials';
 
 type V3 = [number, number, number];
@@ -357,7 +358,7 @@ function World({
           intensity={2.5}
           color="#fff1d6"
           castShadow
-          shadow-mapSize={[2048, 2048]}
+          shadow-mapSize={[1024, 1024]}
           shadow-camera-left={-12}
           shadow-camera-right={12}
           shadow-camera-top={10}
@@ -446,17 +447,28 @@ export default function GalleryCanvas({
   onLost: () => void;
   onPhotosReady: () => void;
 }) {
+  const [pixelRatio, setPixelRatio] = useState(initialPixelRatio);
+  const reduceResolution = useCallback(() => {
+    // Keep the chosen budget through reading pauses to avoid resolution oscillation.
+    setPixelRatio((current) => Math.min(current, Math.max(0.6, current * 0.8)));
+  }, []);
+  useEffect(() => {
+    const resize = () => setPixelRatio(initialPixelRatio());
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
   return (
     <div className="gallery-canvas" aria-hidden="true">
       <Canvas
         resize={{ offsetSize: true }}
         shadows={{ type: THREE.PCFShadowMap }}
         frameloop="demand"
-        dpr={[1, 1.5]}
+        dpr={pixelRatio}
         camera={{ position: [0, 2, 9], fov: 44, near: 0.03 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         fallback={null}
       >
+        <RenderBudget onSlow={reduceResolution} />
         <Suspense fallback={null}>
           <ArchitecturalMaterials>
             <World onReady={onReady} onLost={onLost} onPhotosReady={onPhotosReady} />

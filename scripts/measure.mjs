@@ -44,6 +44,7 @@ for (const [width, height] of [
     const info = gl.getExtension('WEBGL_debug_renderer_info');
     const gpu = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'unavailable';
     const initialPaint = { ...window.momoMetrics };
+    const initialBuffer = { width: canvas.width, height: canvas.height };
     const frameTimes = [];
     let last = performance.now();
     const start = last;
@@ -65,6 +66,8 @@ for (const [width, height] of [
     const sorted = frameTimes.slice(1).sort((a, b) => a - b);
     return {
       initialPaint,
+      initialBuffer,
+      finalBuffer: { width: canvas.width, height: canvas.height },
       includingProgrammaticScroll: { ...window.momoMetrics },
       multimediaBytes,
       gpu,

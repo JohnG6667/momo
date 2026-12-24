@@ -16,7 +16,7 @@ try {
         if (object.isPointLight || object.isSpotLight) object.layers.disableAll();
       });
     const results = [];
-    for (const dpr of [1]) {
+    {
       for (const id of [
         'entrada',
         'vestibulo',
@@ -52,7 +52,7 @@ try {
         const intervals = frames.slice(1).sort((a, b) => a - b);
         results.push({
           id,
-          dpr,
+          dpr: gl.getPixelRatio(),
           bufferWidth: canvas.width,
           bufferHeight: canvas.height,
           fps: (intervals.length * 1000) / intervals.reduce((a, b) => a + b, 0),

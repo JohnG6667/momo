@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('mobile entrance keeps its drawing buffer stable without scroll layout shifts', async ({
+test('mobile entrance keeps its CSS viewport stable without scroll layout shifts', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -17,13 +17,14 @@ test('mobile entrance keeps its drawing buffer stable without scroll layout shif
     });
     observer.observe({ type: 'layout-shift' });
     const canvas = document.querySelector('canvas')!;
-    const initial = [canvas.width, canvas.height];
+    const initial = [canvas.clientWidth, canvas.clientHeight];
     const sizes = [];
     const section = document.getElementById('entrada')!;
     for (const p of [0.1, 0.35, 0.5, 0.65, 0.8, 0.99, 0.8, 0.65, 0.5, 0.35, 0.1]) {
       scrollTo(0, section.offsetTop + section.offsetHeight * p);
       await new Promise((resolve) => setTimeout(resolve, 120));
-      sizes.push([canvas.width, canvas.height]);
+      // The drawing resolution may adapt to load; its CSS viewport must never jump.
+      sizes.push([canvas.clientWidth, canvas.clientHeight]);
     }
     observer.disconnect();
     return { initial, sizes, shifts };
