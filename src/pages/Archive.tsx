@@ -2,14 +2,27 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { catalog, categories, categoryLabel } from '../data/catalog';
 import { Artwork } from '../components/Artwork';
 
+// Normalized comparison: lowercased and trimmed for accent-insensitive search.
+// Uses NFD decomposition to separate base characters from combining diacritics,
+// then removes all combining marks with a regex to achieve accent-insensitive matching.
+function normalize(s: string): string {
+  return s
+    .normalize('NFD')
+    .toLowerCase()
+    .trim()
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 export function Archive() {
   const [params, setParams] = useSearchParams();
   const category = params.get('categoria') ?? 'todas';
   const query = params.get('q') ?? '';
+  const normalizedQuery = normalize(query);
+
   const results = catalog.works.filter(
     (w) =>
       (category === 'todas' || w.category === category) &&
-      w.title.toLocaleLowerCase('es').includes(query.toLocaleLowerCase('es')),
+      normalize(w.title).includes(normalizedQuery),
   );
   function update(key: string, value: string) {
     const next = new URLSearchParams(params);
