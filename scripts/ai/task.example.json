@@ -1,0 +1,6 @@
+{
+  "goal": "Read src/pages/Archive.tsx and summarize the accent-insensitive matching. Run typecheck and test through the approved tool. Do not change any files.",
+  "files": [],
+  "checks": ["typecheck", "test"],
+  "attempt": 1
+}

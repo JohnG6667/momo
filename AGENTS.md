@@ -33,3 +33,8 @@ Construir un portafolio y catálogo editorial profesional con un recorrido tridi
 - Antes de marcar una fase hecha: ejecuta typecheck, lint, build y pruebas pertinentes; observa screenshots o browser real de la escena, incluye móvil vertical, scroll hacia atrás y navegación directa. Soluciona errores de consola, solapamientos y pantallas vacías.
 - Actualiza PROGRESS.md: estado de cada fase, decisiones, assets y fuentes, comandos ejecutados, resultados reales, limitaciones, siguientes acciones y rutas de capturas.
 - No ocultes trabajo incompleto con botones sin función, imágenes que no cargan o declaraciones de aprobación no verificadas.
+
+## Desarrollo híbrido local
+- Consulta `docs/ai/LOCAL_AI_SETUP.md` y `docs/ai/HANDOFF.md`. Predeterminado HYBRID: intenta tareas acotadas localmente y solicita autorización antes de una nueva consulta remota. LOCAL nunca escala; CODEX utiliza una sesión separada autorizada.
+- Usa worktrees y archivos permitidos por tarea; revisa el diff local antes de integrarlo. Máximo dos intentos de corrección por tarea. Los logs privados viven en `qa/ai/`.
+- No hagas push, deploy ni publicación automática. No arranques Ollama con Windows. Detén los procesos propios al terminar de usar IA local.
