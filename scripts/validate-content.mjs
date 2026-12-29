@@ -9,7 +9,7 @@ const workSchema = z.object({
   title: z.string().min(1),
   category: z.enum(['ilustracion', 'pintura', 'mural', 'ceramica', 'objetos', 'fotografia']),
   alt: z.string().min(12),
-  origin: z.enum(['ai', 'model', 'approved']),
+  origin: z.enum(['ai', 'model', 'procedural', 'approved']),
   seriesId: z.string().nullable(),
   year: z.number().int().nullable(),
   technique: z.string().nullable(),

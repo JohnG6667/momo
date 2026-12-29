@@ -1,6 +1,6 @@
 # MOMO — PROGRESS
 
-Fecha: 2026-12-28. Prototipo A–J implementado; avance global orientativo del 65 % (estimación de alcance, no aprobación artística). Entorno local de IA incorporado; pruebas manuales pendientes documentadas.
+Fecha: 2026-12-29. Base funcional A–J preparada para integrar material definitivo. IA local con verificación e integración acotada, prerender y mínimos de recursos de demo implementados. La aprobación artística, el contenido real y la revisión en dispositivos físicos siguen abiertos; no se declara producción terminada.
 
 Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 
@@ -8,9 +8,9 @@ Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 - [x] 0 Preparación: stack, dependencias exactas, lockfile y repositorio.
 - [x] 1 Vertical slice A–C funcional y revisado; pulido artístico final pendiente.
 - [x] 2 Mundo completo A–J: recorrido de prototipo implementado y revisado; pulido artístico pendiente.
-- [ ] 3 Pulido artístico y recursos: primera pasada A–J y transición tinta/relieve implementadas; recursos mínimos y aprobación artística final pendientes.
-- [ ] 4 Catálogo y funcionalidad.
-- [ ] 5 Auditoría.
+- [ ] 3 Pulido artístico y recursos: primera pasada A–J, transición tinta/relieve y mínimos de recursos completos; aprobación artística final pendiente.
+- [x] 4 Catálogo y funcionalidad del prototipo: archivo, filtros, fichas, series, contacto de demo y rutas estáticas.
+- [ ] 5 Auditoría: automatización y primer perfil RTX completados; móviles físicos y revisión del host pendientes.
 - [ ] 6 Contenido real aprobado.
 - [ ] 7 Entrega y revisión previa a publicación.
 
@@ -26,7 +26,7 @@ Entorno: Windows, Node 24.14.1, npm 11.11.0, Git 2.49.0.
 - Archivo con filtros y búsqueda, ficha por URL, visor ampliable, directorio por teclado, restauración de scroll y foco.
 - Rutas de artista, eventos y contacto sin información inventada; contacto solo copia referencias.
 - Modo sencillo persistente, reduced motion, fallback sin WebGL y por pérdida de contexto. Ventanas de hasta 500 px de alto usan lectura editorial.
-- Once imágenes originales generadas con IA y tres renders de modelos propios: cuarenta y dos derivados WebP locales. No son obras de MOMO.
+- Once imágenes de catálogo generadas con IA, un mural vectorial original y cuatro renders de modelos propios; dos imágenes contextuales adicionales. Total: 54 derivados WebP locales. No son obras de MOMO.
 - Cámara con diafragma reversible, sala fotográfica y dos series navegables desde tour, archivo y fichas.
 - Sombras cacheadas salvo movimiento de puertas; transición gradual del encuadre móvil.
 
@@ -42,9 +42,9 @@ La entrada dibuja el motivo sobre una puerta clara y lo transforma en relieve al
 | npm run typecheck | Correcto |
 | npm run lint | Correcto |
 | npm test | 8 pruebas de cámara/oclusión y paso por puertas aprobadas |
-| npm run test:e2e | 22 aprobadas en suite completa; incluye rueda interpolada, presupuesto adaptativo, pausa del renderer y estabilidad móvil |
+| npm run test:e2e | 26 aprobadas; incluye los recursos adicionales, rueda, presupuesto adaptativo, pausa del renderer y estabilidad móvil |
 | npm run build | Correcto; catálogo y medios validados |
-| npm run build:release | Bloqueo esperado por demo, permisos y prerender pendiente |
+| npm run build:release | Bloqueo esperado por demo, permisos, dominio y metadatos pendientes |
 | npm audit --omit=dev | 0 vulnerabilidades en la ejecución registrada |
 
 Capturas privadas revisadas en `qa/`: `desktop-entrada.png`, `desktop-vestibulo.png`, `desktop-trazo.png`, `transition-*.png`, y variantes 390x844, 360x800, 1920x1080, 3440x1440 y 844x390. Se corrigieron cartelas superpuestas, encuadres, restauración de anclas y una lectura DOM durante desmontaje. No constituye aprobación artística definitiva.
@@ -55,10 +55,10 @@ Medición histórica A–H del build en Chromium 161.0.8219.4, Windows, sin thro
 - CLS inicial: 0.0032 escritorio / 0.0109 móvil. Incluyendo scroll programático móvil: 0.1832; pendiente reducir cambios de composición. LCP local observado: 112 / 76 ms, sin throttling; no representa una conexión real.
 - Cadencia rAF durante scroll: ~20.3 FPS a 1440x900 y ~58.8 FPS a 390x844; p95 de intervalo entre frames: 83.3 / 16.8 ms. Antes de desactivar las plantas/luces fuera de vista se observaron 16.8 / 57.1 FPS en una pasada del mismo recorrido. Son muestras de laboratorio, no benchmark de GPU física; la meta de escritorio no está cumplida en SwiftShader.
 - Sin errores JS en la medición. Avisos: THREE.Clock obsoleto dentro de R3F y stalls ReadPixels del renderizador de software.
-- Las métricas anteriores corresponden a A–H y no son comparables directamente con el recorrido A–J medido al final de este documento. Pendientes completar cantidades de murales/objetos, materialidad final, prerender SEO y dispositivos físicos. El HTML sin JS ofrece aviso útil, pero no un catálogo completo.
+- Las métricas anteriores son históricas. La medición RTX A–J del 29 de diciembre figura al final: 51.5/59.8 de cadencia rAF, no FPS GPU. El catálogo sin JavaScript y los mínimos de recursos ya están implementados. No se ha probado un teléfono físico ni el hosting definitivo.
 
 ## Próximo paso ejecutable
-Continuar optimización del travelling de escritorio, verificar dispositivos físicos y preparar prerender. A–J cuentan con una primera pasada artística revisada, todavía sin aprobación final. Faltan al menos un segundo mural y una cuarta pieza para alcanzar los mínimos iniciales de recursos; las dos imágenes contextuales ya están integradas.
+Incorporar el material definitivo según `docs/06_CONTENT_HANDOFF.md`, conservando originales y permisos. Revisar encuadres, cartelas y metadatos con ese contenido antes de retirar los avisos demo; validar en móvil físico y host elegido antes de publicación. No hacen falta nuevos recursos de demo para cumplir las cantidades mínimas.
 
 ## Ampliación de esta sesión: D–F
 - Mural `Jardín del viento`, original generado con image_gen, imagen completa 2:1 en muro lateral. Revelación mediante máscara geométrica irregular reversible; no representa un video del proceso de MOMO.
@@ -203,3 +203,13 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 - Buffer escritorio 1200×750→960×600: conserva adaptación, por lo que no se afirma igual nitidez ni 60 FPS sostenidos. Móvil usa la misma GPU de escritorio, no un teléfono real. Evidencia `qa/metrics-hardware.json`.
 - Rueda real de Playwright sobre RTX: 120 px nativos, 21 posiciones visuales, destino 0.5952. `qa/wheel-hardware.json`. No sustituye la valoración de sensación con el ratón habitual de John.
 - Nuevo build probado en worktree dentro de MXC: inicialmente falló porque LOCALAPPDATA apuntaba al perfil aislado sin Chromium. Los lanzadores pasan ahora la ruta explícita del navegador instalado; build, 23 prerenders y su verificación pasaron dentro del sandbox. No se relajaron permisos ni se hicieron consultas remotas.
+
+## 2026-12-29 · Recursos mínimos y preparación para contenido definitivo
+- Catálogo: 16 estudios (4 ilustración/pintura, 2 murales, 4 piezas, 6 imágenes en dos series) más 2 imágenes contextuales. 54 derivados WebP. Segundo mural `Jardín mineral`: composición vectorial original reproducible en `scripts/create-mural-study.mjs`, no una obra ni un mural realizado por MOMO. Cuarta pieza `Umbral de arcilla`: geometría original en `ClayArch.tsx`, capturada desde ObjectStudio. Ambos llevan placeholder, aprobación pendiente y procedencia explícita.
+- El segundo mural y la cuarta pieza están en archivo, ficha y modo de lectura. El recorrido conserva tres estaciones físicas y enlaza el resto del catálogo. Se evita crear un cuarto botón con un destino de scroll inexistente. No se modificó el motor ni las imágenes previas.
+- Se intentó delegar ClayArch a Qwen local: primera tarea agotó su presupuesto con objetos Three usados incorrectamente como hijos React; segunda no produjo cambios. Ambos intentos se rechazaron y quedaron aislados (`qa/ai/2026-12-29T22-19-03-253Z-4328`, `2026-12-29T22-20-41-894Z-16380`, checkpoint 249ade0). El componente definitivo se escribió y revisó en esta sesión Codex ya activa, sin abrir otra consulta ni integrar ese checkpoint. Ollama detenido.
+- Revisión del render detectó uniones demasiado visibles y apoyos que atravesaban la base; se igualaron segmentos de las superficies, elevó el arco y ajustó el encuadre de captura. Recurso provisional; no se presenta como cerámica fotografiada.
+- Build con 25 HTML, typecheck, lint, 8 unitarias y suite completa de 26 tests correctos. Nuevas pruebas comprueban ambas fichas, atribución, imágenes cargadas y navegación a las cuatro piezas. La búsqueda `jardin` encuentra ahora los dos murales: regresión actualizada para el contenido real de la demo.
+- Capturas observadas: másteres privados nuevos, `qa/mural-02-detail.png`, `qa/object-04-detail.png`, `qa/390x844-murales.png`, `qa/390x844-materia.png`. Se detectaron enlaces pegados en cartelas móviles y se corrigió texto/separación; se repiten los casos afectados antes del commit.
+- La base está preparada para importar material definitivo. Siguen pendientes la aprobación artística con esas obras, textos y canales reales, dominio aprobado, prueba en teléfono físico y verificación del host; no se declara producción aprobada ni se publica.
+- Cierre de la verificación: las cinco regresiones de fichas/enlaces y layouts 360/390/1920 pasaron tras separar las cartelas. Captura móvil final observada. Build final y lectura de los 25 HTML sin JavaScript correctos. Estado IA: sin listener, modelo cargado, agentes ni RAM propia; aplicación web independiente disponible localmente.

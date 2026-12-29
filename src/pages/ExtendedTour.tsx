@@ -14,11 +14,13 @@ export function ExtendedTour({
   simple?: boolean;
 }) {
   const objects = catalog.works.filter((w) => w.category === 'ceramica');
-  const mural = catalog.works.find((w) => w.category === 'mural')!;
+  const displayedObjects = objects.filter((w) => w.featured);
+  const murals = catalog.works.filter((w) => w.category === 'mural');
+  const mural = murals[0];
   return (
     <>
       {scenes.slice(3, 6).map((scene) => {
-        const work = scene.id === 'murales' ? mural : objects[featured];
+        const work = scene.id === 'murales' ? mural : displayedObjects[featured];
         return (
           <section
             key={scene.id}
@@ -78,7 +80,13 @@ export function ExtendedTour({
                           : 'Modelo original de demostración. No reproduce una pieza real de MOMO.'}
                       </p>
                       <Link className="text-link" to={`/obra/${work.slug}`}>
-                        Ver {scene.id === 'murales' ? 'mural' : 'pieza'} completa ↗
+                        Ver {scene.id === 'murales' ? 'mural completo' : 'pieza completa'} ↗
+                      </Link>
+                      <Link
+                        className="text-link"
+                        to={`/archivo?categoria=${scene.id === 'murales' ? 'mural' : 'ceramica'}`}
+                      >
+                        {scene.id === 'murales' ? 'Todos los murales' : 'Todas las piezas'} ↗
                       </Link>
                     </div>
                   )
@@ -90,9 +98,15 @@ export function ExtendedTour({
                 )}
               </div>
               {simple && scene.id === 'murales' && (
-                <figure className="simple-mural">
-                  <Artwork work={mural} />
-                </figure>
+                <div className="works-grid">
+                  {murals.map((item) => (
+                    <Link className="work-card" to={`/obra/${item.slug}`} key={item.id}>
+                      <Artwork work={item} />
+                      <h3>{item.title} ↗</h3>
+                      <span className="eyebrow">Estudio de mural · Demo</span>
+                    </Link>
+                  ))}
+                </div>
               )}
               {simple && scene.id === 'materia' && (
                 <div className="works-grid">
@@ -107,7 +121,7 @@ export function ExtendedTour({
               )}
               {!simple && scene.id === 'materia' && (
                 <nav className="work-stations" aria-label="Piezas de la sala">
-                  {objects.map((item, i) => (
+                  {displayedObjects.map((item, i) => (
                     <button
                       key={item.id}
                       aria-label={`Ver ${item.title}`}

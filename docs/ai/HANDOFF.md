@@ -34,3 +34,9 @@ Próximo paso:
 ```
 
 LOCAL no escala; HÍBRIDO prepara la transferencia y espera autorización; CODEX requiere selección/autorización explícita. No copiar credenciales o material privado al paquete. No inferir ahorro de cuota a partir del número de tareas: registrar únicamente ejecuciones observadas.
+
+## Estado al 29 de diciembre
+- Inventario de rutas local integrado y verificado: 8523c84. Prerender completo: 886ccd7. Compatibilidad del navegador con sandbox y medición RTX: d65f23e. Consultar PROGRESS para cambios posteriores.
+- Worktree `momo-local-routes` contiene checkpoint rechazado 249ade0 de una escultura; NO fusionarlo con main. Preservado como evidencia. Una nueva tarea necesita worktree limpio basado en el HEAD actual.
+- Base web lista para importar material final según docs/06_CONTENT_HANDOFF.md. No inventar obras, biografía, exposiciones, precios ni contacto. Mantener demo hasta revisar encuadres/cartelas, permisos y metadatos reales.
+- LOCAL/HYBRID no abren consultas remotas. El verificador automático integra solo contratos de utilidades puras; las escenas siguen requiriendo revisión visual. La tarea ClayArch falló dos veces localmente y fue completada en la sesión Codex que John ya tenía activa, sin crear otro agente remoto.

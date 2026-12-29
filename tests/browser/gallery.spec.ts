@@ -72,7 +72,7 @@ test('reduced motion and missing WebGL keep the same catalog available', async (
   await expect(page.locator('.simple-tour')).toBeVisible();
   await expect(page.locator('canvas')).toHaveCount(0);
   await expect(page.locator('.work-card')).toHaveCount(
-    catalog.works.filter((w) => w.category !== 'mural').length,
+    catalog.works.length,
   );
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => {

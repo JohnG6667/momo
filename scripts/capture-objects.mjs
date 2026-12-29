@@ -9,7 +9,10 @@ try {
     viewport: { width: 1280, height: 1280 },
     deviceScaleFactor: 1,
   });
-  for (let kind = 0; kind < 3; kind++) {
+  const selected = process.argv[2] === undefined ? [0, 1, 2, 3] : [Number(process.argv[2])];
+  if (selected.some((kind) => !Number.isInteger(kind) || kind < 0 || kind > 3))
+    throw Error('Object kind must be 0–3.');
+  for (const kind of selected) {
     await page.goto(`http://127.0.0.1:5173/__qa/object/${kind}`);
     await page.locator('canvas[data-studio="ready"]').waitFor();
     await page.waitForTimeout(400);
@@ -19,5 +22,5 @@ try {
   await browser.close();
 }
 console.log(
-  'Captured three original models. Run node scripts/prepare-assets.mjs to refresh derivatives.',
+  'Captured original model(s). Run node scripts/prepare-assets.mjs to refresh derivatives.',
 );

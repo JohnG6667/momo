@@ -49,7 +49,7 @@ export function Archive() {
         </p>
       </div>
       <p className="demo-copy">
-        Estudios de IA y renders de modelos originales para este prototipo. No son obras de MOMO.
+        Estudios de IA, gráficos originales y renders para este prototipo. No son obras de MOMO.
       </p>
       <div className="archive-tools">
         <div className="filters" role="group" aria-label="Filtrar por disciplina">

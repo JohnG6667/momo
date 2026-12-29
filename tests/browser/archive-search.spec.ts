@@ -8,12 +8,15 @@ for (const width of [1440, 390]) {
     for (const query of ['jardin', 'JARDÍN', '  jardin  ']) {
       await search.fill(query);
       await expect(search).toHaveValue(query);
-      await expect(page.locator('.work-card')).toHaveCount(1);
-      await expect(page.locator('.work-card')).toContainText('Jardín del viento');
+      await expect(page.locator('.work-card')).toHaveCount(2);
+      await expect(
+        page.locator('.work-card').filter({ hasText: 'Jardín del viento' }),
+      ).toBeVisible();
+      await expect(page.locator('.work-card').filter({ hasText: 'Jardín mineral' })).toBeVisible();
       expect(new URL(page.url()).searchParams.get('q')).toBe(query);
     }
     await page.reload();
-    await expect(page.locator('.work-card')).toHaveCount(1);
+    await expect(page.locator('.work-card')).toHaveCount(2);
     await page.screenshot({ path: `qa/ai/archive-search-${width}.png`, fullPage: true });
     await page.getByRole('button', { name: 'Pintura', exact: true }).click();
     await expect(page.locator('.work-card')).toHaveCount(0);

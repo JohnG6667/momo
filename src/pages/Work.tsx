@@ -50,7 +50,13 @@ export function WorkPage() {
             <div>
               <dt>Recurso</dt>
               <dd>
-                {work.origin === 'model' ? 'Render de modelo original' : 'Imagen generada con IA'}
+                {work.origin === 'model'
+                  ? 'Render de modelo original'
+                  : work.origin === 'procedural'
+                    ? 'Gráfico original de demostración'
+                    : work.origin === 'approved'
+                      ? 'Obra autorizada'
+                      : 'Imagen generada con IA'}
               </dd>
             </div>
             <div>

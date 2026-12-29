@@ -14,7 +14,7 @@ Auditoría: 2026-12-27. Base inspeccionada: `main`, `57cd451`; árbol limpio al 
 
 Vite, React, TypeScript, R3F/Drei/Three.js y GSAP/ScrollTrigger. Un canvas principal diferido, render bajo demanda y progreso compartido. `wheelProgress.ts` interpola la entrada por rueda sin cancelar el scroll nativo; `RenderBudget.tsx` adapta resolución. La app pública no necesita servicios de IA.
 
-Tour A–J, archivo filtrable, fichas y series por URL, taller editorial, directorio, historial y foco están implementados. Modo sencillo, reduced-motion y fallback WebGL comparten el catálogo HTML. Contacto de demo solo copia referencias. Hay 14 estudios y dos imágenes contextuales; no son obras ni documentación real de MOMO.
+Tour A–J, archivo filtrable, fichas y series por URL, taller editorial, directorio, historial y foco están implementados. Modo sencillo, reduced-motion y fallback WebGL comparten el catálogo HTML. Contacto de demo solo copia referencias. Hay 16 estudios y dos imágenes contextuales; no son obras ni documentación real de MOMO.
 
 Última validación registrada antes de esta auditoría: typecheck, lint, build, 8 unitarias y 22 pruebas de navegador; tres regresiones repetidas tras el último ajuste de rueda. **No se volvieron a ejecutar durante esta auditoría documental.** Capturas/informes locales en `qa/`; no publicar esa carpeta.
 
@@ -23,8 +23,8 @@ Actualización posterior del 28 de diciembre: infraestructura local probada seg�
 ## Pendientes priorizados
 
 1. Primera medición en RTX 5070/D3D11 realizada: cadencia rAF 51.5 escritorio / 59.8 viewport móvil, p95 16.8 ms; 21 posiciones visuales con un paso de rueda. No son FPS GPU ni una prueba en móvil físico. Quedan primeras compilaciones, sensación en la sesión habitual de John y dispositivos móviles reales.
-2. Prerender implementado: 23 HTML comprobados sin JS, rutas estáticas con directorios, metadatos por ficha/serie y noindex en demo. Antes de publicar: completar dominio/metadatos aprobados y verificar reglas del host. `build:release` sigue rechazando contenido provisional.
-3. Completar recursos mínimos pendientes (segundo mural y cuarta pieza) y revisión artística final. No generar contenido real supuesto.
+2. Prerender implementado: inventario dinámico (25 HTML con el catálogo actual), rutas estáticas con directorios, metadatos por ficha/serie y noindex en demo. Antes de publicar: completar dominio/metadatos aprobados y verificar reglas del host. `build:release` sigue rechazando contenido provisional.
+3. Mínimos de recursos completados (segundo mural y cuarta pieza incluidos). La revisión artística final debe realizarse con el material definitivo; no se necesita generar más contenido provisional para completar cantidades.
 4. Incorporar obras, biografía, statement, contactos y permisos aprobados cuando John los proporcione.
 5. Mejoras pequeñas de catálogo accesible pueden delegarse localmente con criterios cerrados; véase [HANDOFF.md](HANDOFF.md).
 

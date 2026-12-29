@@ -180,6 +180,9 @@
   padding-top: 22px;
   margin-top: 30px;
 }
+.artwork-label .text-link + .text-link {
+  margin-left: 1rem;
+}
 .artwork-label > .eyebrow {
   font-size: 9px;
   letter-spacing: 0.1em;
