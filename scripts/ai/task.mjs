@@ -211,6 +211,16 @@ async function main() {
       try {
         const result = await exec(command, commandArgs, {
           cwd: workspace,
+          env: {
+            ...process.env,
+            ...(process.platform === 'win32'
+              ? {
+                  PLAYWRIGHT_BROWSERS_PATH:
+                    process.env.PLAYWRIGHT_BROWSERS_PATH ||
+                    join(process.env.LOCALAPPDATA, 'ms-playwright'),
+                }
+              : {}),
+          },
           timeout: 120_000,
           maxBuffer: 1_000_000,
           windowsHide: true,

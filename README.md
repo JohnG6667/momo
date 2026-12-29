@@ -31,6 +31,8 @@ npm run preview -- --port 4173 --strictPort
 
 Con preview activo, `node scripts/measure.mjs` registra métricas locales. Capturas, trazas e informes quedan excluidos de Git en `qa/`, `test-results/` y `playwright-report/`.
 
+En Windows, `node scripts/measure.mjs --hardware` solicita Direct3D 11 y guarda `qa/metrics-hardware.json`, separado de las mediciones anteriores. Comprobar siempre el campo GPU real del informe. `node scripts/profile-wheel.mjs http://127.0.0.1:4173 wheel-hardware --hardware` prueba un paso de rueda con esa configuración. Las cifras miden cadencia rAF y progreso visual; no son tiempos GPU ni equivalen a una prueba en un teléfono físico.
+
 Con dev activo en 5173, `node scripts/profile-scenes.mjs` perfila nueve escenas representativas y guarda `qa/scene-profile.json`: cadencia rAF, renders, tamaño real del canvas, llamadas de dibujo y triángulos. Usa las raíces exportadas de la versión fijada de R3F solo desde el navegador de prueba; no añade diagnóstico al build. `node scripts/profile-scenes.mjs light-isolation no-local-lights` permite aislar el coste de luces locales en esa sesión de prueba. Ejecutar estas mediciones sin otras pruebas de navegador simultáneas; no equivalen a un benchmark de GPU física.
 
 ## Organización

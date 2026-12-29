@@ -22,7 +22,7 @@ Actualización posterior del 28 de diciembre: infraestructura local probada seg�
 
 ## Pendientes priorizados
 
-1. Validar la sensación de rueda y el rendimiento con GPU física. Los informes existentes usan SwiftShader y cadencia rAF, no FPS GPU; no prueban 60 FPS. Mantener continuidad y nitidez al optimizar.
+1. Primera medición en RTX 5070/D3D11 realizada: cadencia rAF 51.5 escritorio / 59.8 viewport móvil, p95 16.8 ms; 21 posiciones visuales con un paso de rueda. No son FPS GPU ni una prueba en móvil físico. Quedan primeras compilaciones, sensación en la sesión habitual de John y dispositivos móviles reales.
 2. Prerender implementado: 23 HTML comprobados sin JS, rutas estáticas con directorios, metadatos por ficha/serie y noindex en demo. Antes de publicar: completar dominio/metadatos aprobados y verificar reglas del host. `build:release` sigue rechazando contenido provisional.
 3. Completar recursos mínimos pendientes (segundo mural y cuarta pieza) y revisión artística final. No generar contenido real supuesto.
 4. Incorporar obras, biografía, statement, contactos y permisos aprobados cuando John los proporcione.

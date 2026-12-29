@@ -3,10 +3,14 @@ import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 
 await mkdir('qa', { recursive: true });
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const hardware = process.argv.includes('--hardware');
+const browser = await chromium.launch({
+  args: hardware ? ['--use-angle=d3d11', '--enable-gpu'] : ['--enable-unsafe-swiftshader'],
+});
 const report = {
   date: new Date().toISOString(),
   browser: browser.version(),
+  requestedRenderer: hardware ? 'D3D11 hardware (verify reported GPU)' : 'SwiftShader allowed',
   environment:
     'Windows, local Vite preview, headless Chromium, no CPU/network throttling; laboratory only',
   views: [],
@@ -88,6 +92,9 @@ for (const file of await readdir('dist/assets')) {
   }
 }
 report.totalJsGzipBytes = report.javascript.reduce((n, file) => n + file.gzipBytes, 0);
-await writeFile('qa/metrics.json', JSON.stringify(report, null, 2));
+await writeFile(
+  hardware ? 'qa/metrics-hardware.json' : 'qa/metrics.json',
+  JSON.stringify(report, null, 2),
+);
 console.log(JSON.stringify(report, null, 2));
 await browser.close();

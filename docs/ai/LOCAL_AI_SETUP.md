@@ -106,6 +106,8 @@ Solo se admiten utilidades puras en archivos explícitos: diff limitado, sin bor
 
 Los cambios de escenas requieren revisión visual además de las pruebas. Máximo dos intentos locales por tarea; un rechazo no permite ampliar el contrato automáticamente. El operador mantiene ese límite y prepara el contexto mínimo si queda trabajo pendiente.
 
+El build incluye Chromium para prerender. MXC redirige LOCALAPPDATA; los verificadores pasan `PLAYWRIGHT_BROWSERS_PATH` con la instalación local existente para que el sandbox pueda encontrarla, sin descargar otro navegador ni desactivar el aislamiento. Build completo, prerender y verificación estática comprobados dentro de MXC el 29 de diciembre.
+
 - Start, segundo Start sin duplicado, Status, Stop y detención de un proceso registrado de prueba: verificados. Un error inicial de serialización PowerShell del registro se corrigió y la prueba se repitió satisfactoriamente.
 - Después de Stop: ningún listener 11434, servidor/runner/agente propio ni modelo activo; VRAM total volvió a ~1.8 GB de otras aplicaciones. Estado en `qa/ai/status-after-stop.json`.
 - Rechazo real de modelo cloud: `ollama cloud is disabled`. Validaciones de ruta fuera del workspace, checkout principal y nombre de modelo no permitido: correctas.

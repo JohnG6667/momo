@@ -32,8 +32,8 @@ if (
   (await git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']))
 )
   throw Error('Foreign repository.');
-if ((await git(workspace, ['branch', '--show-current'])) === 'main')
-  throw Error('Task branch required.');
+const branch = await git(workspace, ['branch', '--show-current']);
+if (!branch || ['main', 'master'].includes(branch)) throw Error('Task branch required.');
 const logDir = join(root, 'qa/ai/integrations', Date.now().toString());
 await mkdir(logDir, { recursive: true });
 const lockPath = join(root, '.git', 'momo-integration.lock');
@@ -104,7 +104,18 @@ try {
           '--',
           ...command,
         ],
-        { cwd: workspace, timeout: 180000, maxBuffer: 2000000, windowsHide: true },
+        {
+          cwd: workspace,
+          timeout: 180000,
+          maxBuffer: 2000000,
+          windowsHide: true,
+          env: {
+            ...process.env,
+            PLAYWRIGHT_BROWSERS_PATH:
+              process.env.PLAYWRIGHT_BROWSERS_PATH ||
+              join(process.env.LOCALAPPDATA, 'ms-playwright'),
+          },
+        },
       );
       report.checks.push({
         command,
