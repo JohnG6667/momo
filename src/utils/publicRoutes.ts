@@ -15,7 +15,7 @@ export function publicRoutes(works: readonly { slug: string }[], series: readonl
   // Helper to validate slug
   const isValidSlug = (slug: string): boolean => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
 
-  // Add work routes with validation
+  // Add work routes with validation, preserving original array order
   for (const { slug } of works) {
     if (!isValidSlug(slug)) {
       throw new Error(`Invalid work slug: ${slug}`);
@@ -23,7 +23,7 @@ export function publicRoutes(works: readonly { slug: string }[], series: readonl
     routeSet.add(`/obra/${slug}`);
   }
 
-  // Add series routes with validation
+  // Add series routes with validation, preserving original array order
   for (const { slug } of series) {
     if (!isValidSlug(slug)) {
       throw new Error(`Invalid series slug: ${slug}`);
@@ -31,17 +31,7 @@ export function publicRoutes(works: readonly { slug: string }[], series: readonl
     routeSet.add(`/serie/${slug}`);
   }
 
-  // Convert to array and sort by fixed routes first, then alphabetically for consistency
-  const routes = Array.from(routeSet);
-  
-  // Create a map of fixed routes for quick lookup
-  const fixedRouteSet = new Set(fixedRoutes);
-  
-  // Separate fixed and dynamic routes
-  const dynamicRoutes = routes.filter(route => !fixedRouteSet.has(route));
-  
-  // Sort dynamic routes alphabetically for deterministic output
-  dynamicRoutes.sort();
-  
-  return [...fixedRoutes, ...dynamicRoutes];
+  // Convert to array - Set preserves insertion order, so fixed routes come first,
+  // followed by works in their original order, then series in their original order.
+  return Array.from(routeSet);
 }
