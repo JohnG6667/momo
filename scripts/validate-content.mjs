@@ -34,6 +34,28 @@ const workSchema = z.object({
 const content = JSON.parse(await readFile('src/data/content.json', 'utf8'));
 const assets = JSON.parse(await readFile('src/data/assets.json', 'utf8'));
 const errors = [];
+const site = JSON.parse(await readFile('src/data/site.json', 'utf8'));
+const siteResult = z
+  .object({
+    origin: z.string().url().nullable(),
+    approved: z.boolean(),
+    description: z.string().min(40),
+  })
+  .safeParse(site);
+if (!siteResult.success) errors.push('Invalid site metadata.');
+if (site.origin) {
+  const url = URL.canParse(site.origin) ? new URL(site.origin) : null;
+  if (
+    !url ||
+    url.protocol !== 'https:' ||
+    url.origin !== site.origin ||
+    url.username ||
+    url.password
+  )
+    errors.push(
+      'Site origin must be a bare HTTPS origin without credentials, path, query or trailing slash.',
+    );
+}
 const ids = new Set();
 const slugs = new Set();
 const seriesIds = new Set();
@@ -61,6 +83,8 @@ for (const series of content.series) {
     errors.push(`Series needs at least two works: ${series.id}`);
 }
 for (const item of content.works) {
+  if (['draft', 'private'].includes(item.visibility))
+    errors.push(`Private/draft work must stay outside the bundled catalog: ${item.id}`);
   const result = workSchema.safeParse(item);
   if (!result.success) errors.push(`Invalid work ${item.id}: ${result.error.message}`);
   if (ids.has(item.id) || slugs.has(item.slug)) errors.push(`Duplicate ID or slug: ${item.id}`);
@@ -132,10 +156,8 @@ if (process.argv.includes('--release')) {
     errors.push('Release blocked: provisional or unapproved works remain.');
   if (assets.some((asset) => asset.placeholder || asset.approval !== 'approved'))
     errors.push('Release blocked: provisional assets remain.');
-  // Release also requires the separate route-prerender/SEO gate; deleting flags alone cannot bypass it.
-  errors.push(
-    'Release pipeline is intentionally unavailable until approved content and route prerendering are implemented.',
-  );
+  if (!site.approved || !site.origin)
+    errors.push('Release blocked: public domain and editorial metadata need owner approval.');
 }
 if (errors.length) {
   console.error(errors.join('\n'));

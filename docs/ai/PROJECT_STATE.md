@@ -23,7 +23,7 @@ Actualización posterior del 28 de diciembre: infraestructura local probada seg�
 ## Pendientes priorizados
 
 1. Validar la sensación de rueda y el rendimiento con GPU física. Los informes existentes usan SwiftShader y cadencia rAF, no FPS GPU; no prueban 60 FPS. Mantener continuidad y nitidez al optimizar.
-2. Completar prerender/SEO antes de publicación. `build:release` permanece bloqueado explícitamente; no quitar el bloqueo para obtener un resultado verde.
+2. Prerender implementado: 23 HTML comprobados sin JS, rutas estáticas con directorios, metadatos por ficha/serie y noindex en demo. Antes de publicar: completar dominio/metadatos aprobados y verificar reglas del host. `build:release` sigue rechazando contenido provisional.
 3. Completar recursos mínimos pendientes (segundo mural y cuarta pieza) y revisión artística final. No generar contenido real supuesto.
 4. Incorporar obras, biografía, statement, contactos y permisos aprobados cuando John los proporcione.
 5. Mejoras pequeñas de catálogo accesible pueden delegarse localmente con criterios cerrados; véase [HANDOFF.md](HANDOFF.md).

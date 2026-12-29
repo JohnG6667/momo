@@ -8,14 +8,16 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "npm run validate:content && tsc -b && vite build",
+    "build": "npm run validate:content && tsc -b && vite build && npm run prerender",
+    "prerender": "node --experimental-strip-types scripts/prerender.mjs && node --experimental-strip-types scripts/verify-prerender.mjs",
+    "test:static": "node --experimental-strip-types scripts/verify-prerender.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -b --pretty false",
     "lint": "eslint .",
     "test": "vitest run tests/timeline.test.ts",
     "test:e2e": "playwright test",
     "validate:content": "node scripts/validate-content.mjs",
-    "build:release": "node scripts/validate-content.mjs --release && npm run build"
+    "build:release": "node scripts/validate-content.mjs --release && npm run build && node --experimental-strip-types scripts/verify-prerender.mjs --release"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "5.3.1",

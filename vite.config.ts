@@ -1,8 +1,29 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import content from './src/data/content.json' with { type: 'json' };
+import { publicRoutes } from './src/utils/publicRoutes.ts';
+
+const routePaths = new Set(publicRoutes(content.works, content.series));
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'static-directory-preview',
+      configurePreviewServer(server) {
+        server.middlewares.use((request, response, next) => {
+          const url = new URL(request.url || '/', 'http://localhost');
+          if (url.pathname !== '/' && routePaths.has(url.pathname)) {
+            response.statusCode = 308;
+            response.setHeader('Location', `${url.pathname}/${url.search}`);
+            response.end();
+            return;
+          }
+          next();
+        });
+      },
+    },
+  ],
   server: {
     fs: { deny: ['**/referencias/**', '**/incoming/**', '**/.git/**', '**/.env*'] },
     watch: {

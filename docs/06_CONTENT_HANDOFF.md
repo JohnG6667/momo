@@ -9,6 +9,7 @@ John puede colocar una carpeta local privada `incoming/momo-originales/` fuera d
 - Fotografía: series, orden editorial, archivos con créditos y permisos de sujetos cuando corresponda, datos de proyecto y técnica relevantes. Metadatos EXIF sensibles no salen al público.
 - Eventos: nombre, fecha, lugar, rol, imágenes autorizadas, estado (próximo/pasado). No inferir participación desde un cartel sin aprobación.
 - Redes/servicios: confirmar enlace público, correo/WhatsApp, mensajes de consulta y si se desea mostrar precios. No copiar capturas para extraer datos personales sin revisión.
+- Publicación: dominio HTTPS definitivo y descripción editorial aprobada para `src/data/site.json`. El prerender ya está preparado; los datos reales requieren revisar cartelas, atribuciones y textos de demo antes de aprobar el sitio. No basta con cambiar indicadores booleanos.
 
 ## Procedimiento de importación
 1. Crear inventario de contenido con id/slug estable y mapping a placeholders existentes; marcar elementos no autorizados como privados/no publicados.

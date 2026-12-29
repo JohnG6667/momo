@@ -924,3 +924,10 @@ body:has(dialog[open]) {
     animation: none !important;
   }
 }
+/* Build-time reading view: replaced by React when JavaScript is available. */
+.static-directory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 2rem 6vw 5rem;
+}

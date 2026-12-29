@@ -13,6 +13,7 @@ import { StudioPage } from '../pages/Studio';
 import { Contact, Editorial, NotFound } from '../pages/Editorial';
 import { scenes } from '../engine/timeline';
 import { catalog } from '../data/catalog';
+import site from '../data/site.json';
 import { navigationPositions as positions } from '../engine/navigation';
 
 function RouteEffects() {
@@ -61,8 +62,9 @@ function RouteEffects() {
           main?.focus({ preventScroll: true });
         }
       });
-    const work = catalog.works.find((w) => location.pathname === `/obra/${w.slug}`);
-    const series = catalog.series.find((s) => location.pathname === `/serie/${s.slug}`);
+    const pathname = location.pathname.replace(/\/+$/, '') || '/';
+    const work = catalog.works.find((w) => pathname === `/obra/${w.slug}`);
+    const series = catalog.series.find((s) => pathname === `/serie/${s.slug}`);
     const titles: Record<string, string> = {
       '/': 'Una galería viva',
       '/archivo': 'El archivo',
@@ -71,7 +73,34 @@ function RouteEffects() {
       '/contacto': 'Contacto',
       '/taller': 'El origen',
     };
-    document.title = `${work?.title ?? series?.title ?? titles[location.pathname] ?? 'Sala no encontrada'} — MOMO`;
+    document.title = `${work?.title ?? series?.title ?? titles[pathname] ?? 'Sala no encontrada'} — MOMO`;
+    const description = work?.description ?? series?.description ?? site.description;
+    const publicPage = catalog.mode === 'public' && site.approved && Boolean(site.origin);
+    const knownPage = Boolean(work || series || titles[pathname]);
+    const meta = (attribute: 'name' | 'property', key: string, value: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attribute, key);
+        document.head.append(element);
+      }
+      element.content = value;
+    };
+    meta('name', 'description', description);
+    meta('name', 'robots', publicPage && knownPage ? 'index,follow' : 'noindex,nofollow');
+    meta('property', 'og:title', document.title);
+    meta('property', 'og:description', description);
+    meta('property', 'og:type', 'website');
+    meta('property', 'og:locale', 'es_EC');
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+    if (publicPage && knownPage) {
+      const canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = `${site.origin}${pathname === '/' ? '/' : pathname + '/'}`;
+      document.head.append(canonical);
+      meta('property', 'og:url', canonical.href);
+    }
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', rememberScroll);
