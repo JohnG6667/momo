@@ -25,6 +25,8 @@ try {
   $records=@()
   if (Test-Path -LiteralPath $registry) { $records=@((Get-Content $registry -Raw | ConvertFrom-Json).agents | Where-Object { $_.pid }) }
   $child=Start-Process -FilePath (Get-Command node).Source -ArgumentList $arguments -WindowStyle Hidden -PassThru -WorkingDirectory $project -RedirectStandardOutput (Join-Path $logRoot 'stdout.log') -RedirectStandardError (Join-Path $logRoot 'stderr.log')
+  # Retain the native handle so Windows PowerShell can read ExitCode after termination.
+  $null=$child.Handle
   $records+=[pscustomobject]@{pid=$child.Id;startTimeUtc=$child.StartTime.ToUniversalTime().ToString('o');executable=(Get-Command node).Source}
   @{agents=@($records)} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $registry -Encoding UTF8
   $runtimePath='D:\AI\state\runtime.json'
@@ -39,8 +41,10 @@ try {
 }
 Write-Output "Mode $Mode; model $Model; registered PID $($child.Id); logs $logRoot"
 $child.WaitForExit()
+$child.Refresh()
 Get-Content (Join-Path $logRoot 'stdout.log')
 Get-Content (Join-Path $logRoot 'stderr.log')
+if ($null -eq $child.ExitCode) { throw 'Agent exit code unavailable; integration denied.' }
 if ($child.ExitCode -eq 0 -and $AutoIntegrate) {
   if ($Mode -eq 'CODEX') { throw 'Automatic integration requires a local task.' }
   & node (Join-Path $PSScriptRoot 'integrate.mjs') $AutoIntegrate $workspacePath

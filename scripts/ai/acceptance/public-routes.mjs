@@ -15,6 +15,11 @@ assert.deepEqual(publicRoutes(works, series), [
   '/serie/botanica',
 ]);
 assert.equal(JSON.stringify({ works, series }), before, 'Inputs must not be mutated');
+assert.deepEqual(
+  publicRoutes([{ slug: 'z' }, { slug: 'a' }], [{ slug: 'y' }, { slug: 'b' }]),
+  [...fixed, '/obra/z', '/obra/a', '/serie/y', '/serie/b'],
+  'Editorial input order must be preserved, not sorted',
+);
 for (const slug of [
   '',
   '../private',
