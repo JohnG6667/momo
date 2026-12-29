@@ -5,7 +5,8 @@ param(
   [Parameter(Mandatory=$true)][string]$Workspace,
   [ValidateSet('LOCAL','HYBRID','CODEX')][string]$Mode='HYBRID',
   [ValidateSet('qwen2.5-coder:7b','qwen3.5:9b')][string]$Model='qwen3.5:9b',
-  [switch]$AllowChecks
+  [switch]$AllowChecks,
+  [ValidatePattern('^[a-z0-9-]+$')][string]$AutoIntegrate
 )
 $ErrorActionPreference='Stop'
 $project=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
@@ -40,4 +41,9 @@ Write-Output "Mode $Mode; model $Model; registered PID $($child.Id); logs $logRo
 $child.WaitForExit()
 Get-Content (Join-Path $logRoot 'stdout.log')
 Get-Content (Join-Path $logRoot 'stderr.log')
+if ($child.ExitCode -eq 0 -and $AutoIntegrate) {
+  if ($Mode -eq 'CODEX') { throw 'Automatic integration requires a local task.' }
+  & node (Join-Path $PSScriptRoot 'integrate.mjs') $AutoIntegrate $workspacePath
+  exit $LASTEXITCODE
+}
 exit $child.ExitCode

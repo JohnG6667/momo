@@ -1,0 +1,6 @@
+{
+  "goal": "Create ONLY src/utils/publicRoutes.ts. Export pure function publicRoutes(works: readonly {slug:string}[], series: readonly {slug:string}[]): string[]. Return fixed routes /, /archivo, /artista, /eventos, /contacto, /taller in that order, then /obra/<slug> for works, then /serie/<slug> for series. Deduplicate resulting paths preserving first occurrence. Validate every slug against ^[a-z0-9]+(?:-[a-z0-9]+)*$ and throw Error for invalid slug (do not silently omit or normalize). Do not mutate inputs. No imports, I/O, globals, dependencies or configuration edits. Add a brief explanatory comment. Run typecheck and lint. This utility prepares route prerendering; no UI changes.",
+  "files": ["src/utils/publicRoutes.ts"],
+  "checks": ["typecheck", "lint"],
+  "attempt": 1
+}

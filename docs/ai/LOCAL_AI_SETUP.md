@@ -98,6 +98,14 @@ Para desinstalar: Stop, revisar que no quedan procesos propios, retirar los tres
 
 ## Evidencias y límites
 
+### Integración automática acotada
+
+`agent.ps1 -Task scripts/ai/tasks/public-routes.json -Workspace <worktree> -Mode LOCAL -AllowChecks -AutoIntegrate public-routes` ejecuta una tarea local y después el verificador independiente. El worktree debe partir del HEAD actual y tener sus propias dependencias; el checkout principal debe estar limpio. Los contratos aprobados viven en `scripts/ai/contracts/` y las pruebas independientes en `scripts/ai/acceptance/`, fuera del alcance de escritura del modelo.
+
+Solo se admiten utilidades puras en archivos explícitos: diff limitado, sin borrados/renombres, comprobación de capacidades, typecheck, lint, unitarias, build y aceptación específica dentro de MXC. Se comprueba que los archivos no cambiaron durante los tests; después se crea un commit local y se integra por fast-forward. Cualquier fallo conserva el trabajo aislado y su informe en `qa/ai/integrations/`. No hay push, deploy ni consultas remotas. Esta barrera es deliberadamente limitada y no autoriza cambios automáticos de arquitectura, diseño, dependencias o scripts. El filtro de texto no demuestra por sí solo que un programa sea seguro ni correcto: depende del alcance estrecho y de pruebas independientes.
+
+Los cambios de escenas requieren revisión visual además de las pruebas. Máximo dos intentos locales por tarea; un rechazo no permite ampliar el contrato automáticamente. El operador mantiene ese límite y prepara el contexto mínimo si queda trabajo pendiente.
+
 - Start, segundo Start sin duplicado, Status, Stop y detención de un proceso registrado de prueba: verificados. Un error inicial de serialización PowerShell del registro se corrigió y la prueba se repitió satisfactoriamente.
 - Después de Stop: ningún listener 11434, servidor/runner/agente propio ni modelo activo; VRAM total volvió a ~1.8 GB de otras aplicaciones. Estado en `qa/ai/status-after-stop.json`.
 - Rechazo real de modelo cloud: `ollama cloud is disabled`. Validaciones de ruta fuera del workspace, checkout principal y nombre de modelo no permitido: correctas.

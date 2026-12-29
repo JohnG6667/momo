@@ -1,0 +1,5 @@
+{
+  "risk": "pure-utility",
+  "title": "define validated public route inventory for prerendering",
+  "files": ["src/utils/publicRoutes.ts"]
+}
