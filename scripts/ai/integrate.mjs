@@ -114,7 +114,7 @@ try {
       });
     } catch (error) {
       report.checks.push({ command, code: error.code, output: error.stdout + error.stderr });
-      throw Error('Verification failed; isolated changes preserved.');
+      throw Error('Verification failed; isolated changes preserved.', { cause: error });
     }
   }
   for (const [file, hash] of snapshots)
