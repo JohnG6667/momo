@@ -35,6 +35,9 @@ Construir un portafolio y catálogo editorial profesional con un recorrido tridi
 - No ocultes trabajo incompleto con botones sin función, imágenes que no cargan o declaraciones de aprobación no verificadas.
 
 ## Desarrollo híbrido local
+- Prioridad explícita de John: minimizar consumo remoto. Delegar primero implementación, correcciones, pruebas, documentación y preparación de mensajes de commit a la IA local. Codex asigna tareas pequeñas y recibe un resumen de cambios, checks y bloqueos; no vuelve a leer logs completos ni todos los archivos si no hay un fallo concreto.
+- Agrupar tareas compatibles y verificaciones. Ejecutar operaciones Git mediante scripts/comandos locales: no requieren inferencia. Integrar automáticamente solo dentro de contratos ya verificados; revisar los cambios fuera de esos contratos. No presentar la integración automática actual como autorización general para cualquier diff.
+- Si una tarea local falla dos veces, conservar el trabajo y comunicar el bloqueo brevemente; no asumir automáticamente toda la implementación remota. Mantener capturas y logs locales, mostrando solo evidencias necesarias. No prometer un porcentaje de ahorro sin medición.
 - Consulta `docs/ai/LOCAL_AI_SETUP.md` y `docs/ai/HANDOFF.md`. Predeterminado HYBRID: intenta tareas acotadas localmente y solicita autorización antes de una nueva consulta remota. LOCAL nunca escala; CODEX utiliza una sesión separada autorizada.
 - Usa worktrees y archivos permitidos por tarea; revisa el diff local antes de integrarlo. Máximo dos intentos de corrección por tarea. Los logs privados viven en `qa/ai/`.
 - No hagas push, deploy ni publicación automática. No arranques Ollama con Windows. Detén los procesos propios al terminar de usar IA local.
