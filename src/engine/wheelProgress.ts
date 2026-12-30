@@ -21,7 +21,7 @@ export function createWheelProgress(publish: (y: number) => void) {
     const now = performance.now();
     const elapsed = now - lastTick;
     lastTick = now;
-    const alpha = 1 - Math.exp(-Math.min(elapsed, 64) / 50);
+    const alpha = 1 - Math.exp(-Math.min(elapsed, 64) / 85);
     current += (target - current) * alpha;
     if (Math.abs(target - current) < 0.25 || document.hidden) {
       current = target;

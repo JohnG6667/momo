@@ -28,6 +28,15 @@ test('tour loads, stations reverse, and detail navigation restores the scroll po
   await page.goto('/#trazo');
   await expect(page.locator('.tour')).toHaveClass(/is-ready/);
   await page.getByRole('button', { name: 'Ver Lo que permanece' }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const el = document.getElementById('trazo')!;
+        return Math.abs(scrollY - (el.offsetTop + el.offsetHeight * 0.54));
+      }),
+    )
+    .toBeLessThanOrEqual(1);
+  await expect(page.locator('#trazo .scene-copy h2')).toHaveText('Lo que permanece');
   const before = await page.evaluate(() => scrollY);
   await page.getByRole('link', { name: /Ver obra completa/ }).click();
   await expect(page).toHaveURL(/\/obra\//);
@@ -71,9 +80,7 @@ test('reduced motion and missing WebGL keep the same catalog available', async (
   await page.goto('/');
   await expect(page.locator('.simple-tour')).toBeVisible();
   await expect(page.locator('canvas')).toHaveCount(0);
-  await expect(page.locator('.work-card')).toHaveCount(
-    catalog.works.length,
-  );
+  await expect(page.locator('.work-card')).toHaveCount(catalog.works.length);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
@@ -189,6 +196,7 @@ test('mural mask reverses exactly and every object opens its own record', async 
   for (const title of ['Vasija de tierra', 'Semilla errante', 'Cuenco de calma']) {
     await page.goto('/#materia');
     await page.getByRole('button', { name: `Ver ${title}` }).click();
+    await expect(page.locator('#materia .scene-copy h2')).toHaveText(title);
     await page.getByRole('link', { name: /Ver pieza completa/ }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('dd').first()).toContainText('Render de modelo original');
@@ -267,6 +275,18 @@ test('photographic series link tour, archive and detail with reversible optical 
     ['La luz habita', 'la-luz-habita'],
   ]) {
     await page.getByRole('button', { name: `Ver serie ${name}` }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (p) => {
+            const el = document.getElementById('mirada')!;
+            return Math.abs(scrollY - (el.offsetTop + el.offsetHeight * p));
+          },
+          name === 'Respirar el bosque' ? 0.28 : 0.7,
+        ),
+      )
+      .toBeLessThanOrEqual(1);
+    await expect(page.locator('#mirada .scene-copy h2')).toHaveText(name);
     const before = await page.evaluate(() => scrollY);
     await page.getByRole('link', { name: 'Explorar serie completa' }).click();
     await expect(page).toHaveURL(new RegExp(`/serie/${slug}`));

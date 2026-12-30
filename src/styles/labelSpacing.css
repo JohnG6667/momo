@@ -1,0 +1,6 @@
+/* labelSpacing.css — Desktop caption horizontal padding for MOMO tour */
+@media (min-width: 601px) {
+  .tour .scene-copy {
+    padding-inline: clamp(24px, 2.1vw, 32px);
+  }
+}

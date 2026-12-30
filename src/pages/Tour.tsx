@@ -22,6 +22,8 @@ import { ExtendedTour } from './ExtendedTour';
 import { ClosingTour } from './ClosingTour';
 import { PhotographyTour } from './PhotographyTour';
 import { navigationPositions } from '../engine/navigation';
+import { navigateToStation } from '../engine/stationNavigation';
+import { TourCaption } from '../components/TourCaption';
 
 gsap.registerPlugin(ScrollTrigger);
 const GalleryCanvas = lazy(() => import('../scenes/GalleryCanvas'));
@@ -335,39 +337,21 @@ export function Tour({ simple }: { simple: boolean }) {
           inert={active !== 'trazo'}
           data-visible={active === 'trazo'}
         >
-          <div className="scene-copy">
-            <p className="eyebrow">Primera sala · {String(featured + 1).padStart(2, '0')} / 03</p>
-            <h2 tabIndex={-1}>
-              Trazo
-              <br />
-              <em>y pigmento.</em>
-            </h2>
-            <div className="artwork-label">
-              <span className="eyebrow">{categoryLabel(work.category)} · Estudio de demo</span>
-              <h3>{work.title}</h3>
-              <p>
-                Arte provisional generado con IA.
-                <br />
-                No es una obra de MOMO.
-              </p>
-              <Link className="text-link" to={`/obra/${work.slug}`}>
-                Ver obra completa <span>↗</span>
-              </Link>
-            </div>
-          </div>
+          <TourCaption
+            title={work.title}
+            description={work.alt}
+            room={`Trazo y pigmento · Primera sala · ${String(featured + 1).padStart(2, '0')} / 03`}
+            href={`/obra/${work.slug}`}
+            action="Ver obra completa"
+            notice={`${categoryLabel(work.category)} · Demo generada con IA. No es una obra de MOMO.`}
+          />
           <nav className="work-stations" aria-label="Obras de la sala">
             {catalog.works.slice(0, 3).map((item, i) => (
               <button
                 key={item.id}
                 aria-label={`Ver ${item.title}`}
                 aria-current={featured === i ? 'true' : undefined}
-                onClick={() => {
-                  const el = document.getElementById('trazo')!;
-                  window.scrollTo({
-                    top: el.offsetTop + [0.28, 0.54, 0.81][i] * el.offsetHeight,
-                    behavior: 'instant',
-                  });
-                }}
+                onClick={() => navigateToStation('trazo', [0.28, 0.54, 0.81][i])}
               >
                 {String(i + 1).padStart(2, '0')}
               </button>

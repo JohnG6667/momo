@@ -51,11 +51,26 @@ describe('deterministic camera journey', () => {
   });
   it('holds the camera still while reading each painting', () => {
     for (const [a, b] of [
-      [0.2, 0.36],
-      [0.46, 0.63],
-      [0.74, 0.9],
+      [0.2, 0.31],
+      [0.5, 0.57],
+      [0.78, 0.9],
     ])
       expect(cameraPose('trazo', a)).toEqual(cameraPose('trazo', b));
+  });
+  it('spreads each three-meter exhibit transfer over several wheel steps', () => {
+    for (const id of ['trazo', 'materia'] as const) {
+      // A native 120px wheel step must not traverse most of the gap in one sample.
+      const height = (scenes.find((scene) => scene.id === id)!.height - 100) * 9;
+      const step = 120 / height;
+      let maximum = 0;
+      for (let p = 0.32; p < 0.77; p += 0.001) {
+        maximum = Math.max(
+          maximum,
+          Math.abs(cameraPose(id, p + step).position[0] - cameraPose(id, p).position[0]),
+        );
+      }
+      expect(maximum).toBeLessThan(1.45);
+    }
   });
   it('crosses the doorway only after its leaves have opened', () => {
     for (let p = 0; p <= 0.84; p += 0.01)

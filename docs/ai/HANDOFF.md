@@ -40,3 +40,8 @@ LOCAL no escala; HÍBRIDO prepara la transferencia y espera autorización; CODEX
 - Worktree `momo-local-routes` contiene checkpoint rechazado 249ade0 de una escultura; NO fusionarlo con main. Preservado como evidencia. Una nueva tarea necesita worktree limpio basado en el HEAD actual.
 - Base web lista para importar material final según docs/06_CONTENT_HANDOFF.md. No inventar obras, biografía, exposiciones, precios ni contacto. Mantener demo hasta revisar encuadres/cartelas, permisos y metadatos reales.
 - LOCAL/HYBRID no abren consultas remotas. El verificador automático integra solo contratos de utilidades puras; las escenas siguen requiriendo revisión visual. La tarea ClayArch falló dos veces localmente y fue completada en la sesión Codex que John ya tenía activa, sin crear otro agente remoto.
+
+## Cartelas y navegación · 29 de diciembre
+- Tarea local de padding completada en segundo intento: `src/styles/labelSpacing.css`, revisada e integrada desde `momo-local-labels`; lint y typecheck locales correctos. Primera tentativa sin cambios, no integrada. Evidencia: `qa/ai/2026-12-30T03-50-07-341Z-6400`.
+- Codex integró la jerarquía compartida de obra/serie, la navegación suave nativa y los tramos de transición ampliados. El título de obra domina la cartela; sala al pie. Pruebas y capturas en la última entrada de PROGRESS.
+- Modelo y servidor local detenidos al terminar la tarea; sin agentes remotos adicionales ni push.

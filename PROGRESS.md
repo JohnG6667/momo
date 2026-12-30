@@ -41,8 +41,8 @@ La entrada dibuja el motivo sobre una puerta clara y lo transforma en relieve al
 |---|---|
 | npm run typecheck | Correcto |
 | npm run lint | Correcto |
-| npm test | 8 pruebas de cámara/oclusión y paso por puertas aprobadas |
-| npm run test:e2e | 26 aprobadas; incluye los recursos adicionales, rueda, presupuesto adaptativo, pausa del renderer y estabilidad móvil |
+| npm test | 9 pruebas de cámara, oclusión, puertas y desplazamiento por paso de rueda aprobadas |
+| npm run test:e2e | 32 casos verificados: 31 pasaron en la suite; el restante pasó tras adaptar su espera al viaje suave. Incluye cartelas y navegación interpolada |
 | npm run build | Correcto; catálogo y medios validados |
 | npm run build:release | Bloqueo esperado por demo, permisos, dominio y metadatos pendientes |
 | npm audit --omit=dev | 0 vulnerabilidades en la ejecución registrada |
@@ -213,3 +213,14 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 - Capturas observadas: másteres privados nuevos, `qa/mural-02-detail.png`, `qa/object-04-detail.png`, `qa/390x844-murales.png`, `qa/390x844-materia.png`. Se detectaron enlaces pegados en cartelas móviles y se corrigió texto/separación; se repiten los casos afectados antes del commit.
 - La base está preparada para importar material definitivo. Siguen pendientes la aprobación artística con esas obras, textos y canales reales, dominio aprobado, prueba en teléfono físico y verificación del host; no se declara producción aprobada ni se publica.
 - Cierre de la verificación: las cinco regresiones de fichas/enlaces y layouts 360/390/1920 pasaron tras separar las cartelas. Captura móvil final observada. Build final y lectura de los 25 HTML sin JavaScript correctos. Estado IA: sin listener, modelo cargado, agentes ni RAM propia; aplicación web independiente disponible localmente.
+
+## 2026-12-29 · Cartelas centradas en la obra y transiciones más suaves
+- Petición de John a partir de dos capturas: corregir texto pegado al borde, priorizar título/descripción de obra sobre nombre de sala y suavizar el paso entre cuadros/piezas.
+- Causa comprobada del espaciado: reglas de escritorio con padding izquierdo cero en `tour.css` y `refinements.css`. Qwen local produjo `labelSpacing.css` en la segunda tentativa; se revisó el archivo exacto y se integró. La primera no escribió cambios, no se cuenta como éxito. Worktree `momo-local-labels`, evidencia `qa/ai/2026-12-30T03-50-07-341Z-6400`; lint/typecheck locales correctos. Runtime detenido tras la tarea.
+- Componente `TourCaption` compartido por cuadros, mural, piezas y series: h2 con título de la obra/serie, descripción del catálogo, acciones y nombre de sala al pie en pequeño. Se preserva la atribución demo. Descripción visual de obras tomada del alt existente, sin inventar datos de autoría; las series usan su descripción editorial. Padding horizontal de 24–32 px en escritorio y al menos 18 px en móvil. Títulos contenidos y cambio de texto con entrada de 240 ms; reduced-motion sin esa animación.
+- Navegación de estaciones mediante scroll smooth nativo, con posicionamiento directo en reduced-motion. Sin GSAP adicional, captura del scroll ni actualización de React por frame. Saltos de directorio e historial conservan comportamiento directo. Los desplazamientos de cámara entre cuadros/piezas se amplían del 8 % al 17–19 % del tramo; se mantienen las posiciones de las tres estaciones y pausas de lectura. Respuesta visual de rueda 50→85 ms en el ticker compartido.
+- Nuevas pruebas: padding y límites reales del texto en 1440/768/601/390/360, jerarquía título/descripción/sala y posiciones intermedias adelante/atrás con botones en tres salas. Las seis pasaron. Unitarias ampliadas a nueve: límite del desplazamiento de cámara ante un paso de rueda de 120 px. Capturas observadas `qa/captions-1440-trazo.png`, `captions-1440-vestibulo.png`, `captions-390-trazo.png`, `captions-390-mirada.png`.
+- La suite completa y build se registran al cerrar esta entrada. Las pruebas de abrir ficha tras elegir una estación ahora esperan el final del viaje; antes asumían un salto instantáneo, comportamiento que esta petición elimina.
+- Cierre: typecheck, lint y 9 unitarias correctos. Suite de 32 casos: 31 pasaron; la prueba antigua de abrir `Lo que permanece` falló al abrir la ficha antes de acabar el nuevo viaje. Se añadió espera al destino y título; la regresión completa de directorio, visor y vuelta al punto pasó al repetirla. Los otros 31 casos no requirieron cambios adicionales.
+- Build final correcto y 25 páginas verificadas sin JavaScript. Prueba adicional sobre preview compilado con RTX 5070/D3D11: del primer al tercer cuadro se observaron 36 posiciones intermedias en 1440 y 34 en 390, padding 30.24/18 px, cero desbordamiento y cero errores JS. Evidencia `qa/captions-preview.json`; capturas `qa/captions-preview-1440.png` y `captions-preview-390.png`, observadas. Son muestras de transición, no cifras de FPS.
+- El h2 conserva su nodo al cambiar de obra para preservar el foco; solo se anima su texto. No se añadieron dependencias, nuevos ciclos de cámara ni push. Preview actualizado en 4173 y dev en 5173. IA local apagada.

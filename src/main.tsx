@@ -10,6 +10,8 @@ import App from './app/App';
 import './styles/global.css';
 import './styles/refinements.css';
 import './styles/photography.css';
+import './styles/captions.css';
+import './styles/labelSpacing.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

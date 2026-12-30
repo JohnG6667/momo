@@ -31,3 +31,5 @@ Actualización posterior del 28 de diciembre: infraestructura local probada seg�
 ## Precauciones de trabajo
 
 No cambiar arte ni arquitectura para simplificar el trabajo de un modelo local. Nunca enviar `incoming/`, `referencias/privadas/`, `.env` ni credenciales a terceros. Las plantillas son ejemplos. Utilizar un worktree/rama por tarea, revisión del diff y pruebas antes de integrar. No ejecutar dos Playwright a la vez: comparten salida y distorsionan mediciones. Las instalaciones/configuración de IA deben permanecer separadas del runtime de la web.
+
+Actualización de cartelas: título/descripcion de obra o serie como contenido principal y sala como pie; espaciado interior corregido en escritorio. Selectores de estaciones usan scroll suave nativo y los viajes de cámara entre cuadros/piezas ocupan 17–19 % del tramo. Ver últimas evidencias y detalle de la regresión repetida en PROGRESS.
