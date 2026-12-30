@@ -161,6 +161,8 @@ async function main() {
     );
     if (!tags.models?.some((item) => item.name === model))
       throw new Error(`Install the local model first: ${model}`);
+    // Send the authoritative root guidance and nested scoped instructions only.
+    // Broad project-state/roadmap documents are available through read_file when needed.
     const roots = new Set(['AGENTS.md']);
     for (const file of writable) {
       const pieces = file.split('/').slice(0, -1);
@@ -172,7 +174,8 @@ async function main() {
     const guidance = [];
     for (const path of roots) {
       try {
-        guidance.push(`${path}\n${await readFile(await safePath(workspace, path), 'utf8')}`);
+        const guidanceText = await readFile(await safePath(workspace, path), 'utf8');
+        guidance.push(`${path}\n${guidanceText.slice(0, 12_000)}`);
       } catch (error) {
         if (error.code !== 'ENOENT') throw error;
       }
