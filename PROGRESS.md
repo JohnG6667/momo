@@ -209,3 +209,8 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 
 ## Retirada de la integración de IA local
 - Se retiraron los scripts, documentos operativos, instalación y worktrees auxiliares. Se conserva el código integrado de MOMO. Siguen pendientes las transiciones del último cuadro al mural, del cuenco a la cámara, de fotografía al taller, entre las imágenes del taller y del taller al cierre.
+
+## 2026-12-30 · Ritmo de las transiciones entre salas
+- Se amplió el recorrido del último cuadro al mural, del cuenco a la cámara, de fotografía al taller y del taller al cierre. El viaje lateral entre las dos imágenes de El origen ocupa el 23 % de la sala, antes el 10 %. Se conservan las poses de destino, los pasos por las puertas y el cambio de planta bajo el diafragma.
+- La iluminación del taller y la ventana cambia gradualmente con el mismo progreso del scroll. La duración total del recorrido crece 3.3 alturas de pantalla.
+- Build con 25 HTML, lint, typecheck, nueve unitarias y tres regresiones Playwright aprobados. Se revisaron muestras de los cinco tramos a 1440×900 y 390×844, con acceso directo y avance y retroceso, sin errores JavaScript. Capturas en qa/transitions/review.png. Preview actualizado en 4173.

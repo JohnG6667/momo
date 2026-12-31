@@ -4,6 +4,10 @@ import { RoundedBox, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { ArchitecturalMaterial } from './ArchitecturalMaterials';
 import { tourStore } from '../engine/scroll';
+import { smooth } from '../engine/timeline';
+
+const taskIntensity = [28, 75];
+const windowIntensity = [65, 450];
 
 function Box({
   at,
@@ -65,18 +69,33 @@ export function Workshop() {
   useEffect(() => {
     const apply = () => {
       const { id, p } = tourStore.get();
-      const taskVisible =
-        id === 'taller' || (id === 'mirada' && p > 0.7) || (id === 'contacto' && p < 0.3);
-      const windowVisible = id === 'contacto' || (id === 'taller' && p > 0.7);
-      for (const [group, visible] of [
-        [taskLights.current, taskVisible],
-        [windowLights.current, windowVisible],
+      const taskBlend =
+        id === 'mirada'
+          ? smooth(0.74, 1, p)
+          : id === 'taller'
+            ? 1
+            : id === 'contacto'
+              ? 1 - smooth(0.03, 0.4, p)
+              : 0;
+      const windowBlend = id === 'contacto' ? 1 : id === 'taller' ? smooth(0.72, 1, p) : 0;
+      for (const [group, blend, intensities] of [
+        [taskLights.current, taskBlend, taskIntensity],
+        [windowLights.current, windowBlend, windowIntensity],
       ] as const) {
-        if (group && group.visible !== visible) {
+        if (!group) continue;
+        const visible = blend > 0;
+        if (group.visible !== visible) {
           group.visible = visible;
           gl.shadowMap.needsUpdate = true;
           invalidate();
         }
+        group.children.forEach((child, index) => {
+          const light = child as THREE.Light;
+          const intensity = intensities[index] * blend;
+          if (light.intensity === intensity) return;
+          light.intensity = intensity;
+          invalidate();
+        });
       }
     };
     apply();
@@ -169,11 +188,16 @@ export function Workshop() {
         </mesh>
         <primitive object={tableTarget} />
         <group ref={taskLights}>
-          <pointLight position={[17, 11, -32]} intensity={28} distance={10} color="#fff1d6" />
+          <pointLight
+            position={[17, 11, -32]}
+            intensity={taskIntensity[0]}
+            distance={10}
+            color="#fff1d6"
+          />
           <spotLight
             position={[17.2, 10.42, -32.5]}
             target={tableTarget}
-            intensity={75}
+            intensity={taskIntensity[1]}
             angle={0.95}
             penumbra={0.65}
             distance={8}
@@ -219,11 +243,16 @@ export function Workshop() {
         <primitive object={sunlightTarget} />
         {/* Cached window shadow: mullions project real geometry onto the floor. */}
         <group ref={windowLights}>
-          <pointLight position={[29, 10.5, -34.5]} intensity={65} distance={12} color="#fff5da" />
+          <pointLight
+            position={[29, 10.5, -34.5]}
+            intensity={windowIntensity[0]}
+            distance={12}
+            color="#fff5da"
+          />
           <spotLight
             position={[31, 12, -40]}
             target={sunlightTarget}
-            intensity={450}
+            intensity={windowIntensity[1]}
             angle={0.65}
             penumbra={0.15}
             decay={2}

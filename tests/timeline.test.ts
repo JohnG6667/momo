@@ -15,7 +15,7 @@ describe('deterministic camera journey', () => {
             }
         }
     }
-    expect(cameraPose('contacto', 0.35)).toEqual(cameraPose('contacto', 1));
+    expect(cameraPose('contacto', 0.45)).toEqual(cameraPose('contacto', 1));
   });
   it('keeps mobile chapter transitions continuous', () => {
     for (let i = 0; i < scenes.length - 1; i++) {

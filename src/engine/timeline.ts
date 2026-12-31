@@ -2,13 +2,13 @@ export const scenes = [
   { id: 'entrada', label: 'El umbral', height: 240, station: 0.08 },
   { id: 'vestibulo', label: 'El universo de MOMO', height: 190, station: 0.5 },
   { id: 'trazo', label: 'Trazo y pigmento', height: 360, station: 0.28 },
-  { id: 'murales', label: 'Muros vivos', height: 240, station: 0.77 },
+  { id: 'murales', label: 'Muros vivos', height: 310, station: 0.77 },
   { id: 'ascenso', label: 'De la imagen a la materia', height: 240, station: 0.5 },
-  { id: 'materia', label: 'Materia y criaturas', height: 340, station: 0.28 },
+  { id: 'materia', label: 'Materia y criaturas', height: 380, station: 0.28 },
   { id: 'objetivo', label: 'De la materia a la mirada', height: 240, station: 0.3 },
-  { id: 'mirada', label: 'Luz y mirada', height: 320, station: 0.28 },
-  { id: 'taller', label: 'El origen', height: 240, station: 0.43 },
-  { id: 'contacto', label: 'Una conversación', height: 140, station: 0.7 },
+  { id: 'mirada', label: 'Luz y mirada', height: 370, station: 0.28 },
+  { id: 'taller', label: 'El origen', height: 340, station: 0.43 },
+  { id: 'contacto', label: 'Una conversación', height: 210, station: 0.7 },
 ] as const;
 
 export type SceneId = (typeof scenes)[number]['id'];
@@ -18,6 +18,11 @@ export type Pose = {
   fov: number;
 };
 type Key = Pose & { p: number };
+// Keep mobile framing ramps aligned with the corresponding camera moves.
+const muralArrival = 0.35;
+const bowlDeparture = 0.84;
+const workshopDeparture = 0.81;
+const windowArrival = 0.4;
 export const clamp = (n: number) => Math.max(0, Math.min(1, n));
 export const smooth = (a: number, b: number, n: number) => {
   const t = clamp((n - a) / (b - a));
@@ -48,7 +53,7 @@ const keys: Record<SceneId, Key[]> = {
   ],
   murales: [
     { p: 0, position: [2.3, 1.7, -4.7], target: [1.7, 1.9, -8.8], fov: 48 },
-    { p: 0.25, position: [-0.8, 2, -4.8], target: [6.3, 2.3, -6], fov: 50 },
+    { p: muralArrival, position: [-0.8, 2, -4.8], target: [6.3, 2.3, -6], fov: 50 },
     { p: 0.86, position: [-0.8, 2, -4.8], target: [6.3, 2.3, -6], fov: 50 },
     { p: 1, position: [4.8, 1.7, -1], target: [9, 2.4, -1], fov: 50 },
   ],
@@ -65,7 +70,7 @@ const keys: Record<SceneId, Key[]> = {
     { p: 0.49, position: [19.3, 5.3, -1.2], target: [18.9, 5.1, -4.7], fov: 48 },
     { p: 0.58, position: [19.3, 5.3, -1.2], target: [18.9, 5.1, -4.7], fov: 48 },
     { p: 0.77, position: [22.3, 5.3, -1.2], target: [21.9, 5.1, -4.7], fov: 48 },
-    { p: 0.9, position: [22.3, 5.3, -1.2], target: [21.9, 5.1, -4.7], fov: 48 },
+    { p: bowlDeparture, position: [22.3, 5.3, -1.2], target: [21.9, 5.1, -4.7], fov: 48 },
     { p: 1, position: [20.8, 5.3, -2.6], target: [21.5, 5.3, 0], fov: 48 },
   ],
   objetivo: [
@@ -90,14 +95,14 @@ const keys: Record<SceneId, Key[]> = {
     { p: 0, position: [8.8, 8.9, -28.2], target: [14, 9, -28.2], fov: 48 },
     { p: 0.2, position: [13, 8.9, -28.2], target: [16.3, 9, -34.7], fov: 48 },
     { p: 0.3, position: [14.8, 8.9, -29.8], target: [14.6, 9, -34.7], fov: 48 },
-    { p: 0.6, position: [14.8, 8.9, -29.8], target: [14.6, 9, -34.7], fov: 48 },
-    { p: 0.7, position: [19.2, 8.9, -29.8], target: [19, 9, -34.7], fov: 48 },
-    { p: 0.85, position: [19.2, 8.9, -29.8], target: [19, 9, -34.7], fov: 48 },
+    { p: 0.51, position: [14.8, 8.9, -29.8], target: [14.6, 9, -34.7], fov: 48 },
+    { p: 0.74, position: [19.2, 8.9, -29.8], target: [19, 9, -34.7], fov: 48 },
+    { p: workshopDeparture, position: [19.2, 8.9, -29.8], target: [19, 9, -34.7], fov: 48 },
     { p: 1, position: [21.4, 8.9, -28.2], target: [26, 9, -28.2], fov: 48 },
   ],
   contacto: [
     { p: 0, position: [21.4, 8.9, -28.2], target: [26, 9, -28.2], fov: 48 },
-    { p: 0.3, position: [25.5, 8.9, -28.2], target: [26.4, 9.5, -35.8], fov: 48 },
+    { p: windowArrival, position: [25.5, 8.9, -28.2], target: [26.4, 9.5, -35.8], fov: 48 },
     { p: 1, position: [25.5, 8.9, -28.2], target: [26.4, 9.5, -35.8], fov: 48 },
   ],
 };
@@ -134,7 +139,8 @@ export function viewPose(id: SceneId, p: number, mobile: boolean): Pose {
   if (!mobile) return pose;
   pose.fov = 48;
   if (['ascenso', 'materia', 'objetivo', 'mirada', 'taller', 'contacto'].includes(id)) {
-    if (id === 'materia') pose.target[0] += 1.1 * smooth(0, 0.18, p) * (1 - smooth(0.9, 1, p));
+    if (id === 'materia')
+      pose.target[0] += 1.1 * smooth(0, 0.18, p) * (1 - smooth(bowlDeparture, 1, p));
     if (id === 'objetivo') pose.target[0] -= 0.8 * smooth(0, 0.25, p) * (1 - smooth(0.3, 0.65, p));
     if (id === 'mirada') {
       const t = smooth(0, 0.18, p) * (1 - smooth(0.82, 1, p));
@@ -142,12 +148,12 @@ export function viewPose(id: SceneId, p: number, mobile: boolean): Pose {
       pose.target[0] += 1.5 * t;
     }
     if (id === 'taller') {
-      const t = smooth(0.2, 0.3, p) * (1 - smooth(0.85, 1, p));
+      const t = smooth(0.2, 0.3, p) * (1 - smooth(workshopDeparture, 1, p));
       pose.position[0] += 0.8 * t;
       pose.target[0] += 1.7 * t;
     }
     if (id === 'contacto') {
-      const t = smooth(0, 0.3, p);
+      const t = smooth(0, windowArrival, p);
       pose.position[0] += 1.5 * t;
       pose.target[0] += 2.4 * t;
     }
@@ -164,7 +170,7 @@ export function viewPose(id: SceneId, p: number, mobile: boolean): Pose {
     pose.target[2] * entry,
   ];
   if (id === 'murales') {
-    const t = smooth(0, 0.25, p) * (1 - exit);
+    const t = smooth(0, muralArrival, p) * (1 - exit);
     pose.position = pose.position.map(
       (v, i) => v + ([-2.8, 2.4, -4.8][i] - v) * t,
     ) as Pose['position'];
