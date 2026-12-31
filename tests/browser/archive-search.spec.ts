@@ -17,7 +17,7 @@ for (const width of [1440, 390]) {
     }
     await page.reload();
     await expect(page.locator('.work-card')).toHaveCount(2);
-    await page.screenshot({ path: `qa/ai/archive-search-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `qa/archive-search-${width}.png`, fullPage: true });
     await page.getByRole('button', { name: 'Pintura', exact: true }).click();
     await expect(page.locator('.work-card')).toHaveCount(0);
     await expect(

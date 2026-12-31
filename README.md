@@ -4,8 +4,6 @@ Prototipo de exposición digital narrada por scroll. Diez capítulos: umbral, ve
 
 ## Ejecutar localmente
 
-El entorno de desarrollo con IA local se documenta en [docs/ai/LOCAL_AI_SETUP.md](docs/ai/LOCAL_AI_SETUP.md). Inicio y apagado exclusivamente manuales; la aplicación web sigue funcionando sin Ollama.
-
 Node 22.12 o superior; verificado con Node 24.14.1 y npm 11.11.0.
 
 ```powershell

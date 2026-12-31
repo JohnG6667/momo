@@ -117,7 +117,6 @@ La preparación posterior de I incluye una ruta editorial `/taller` y dos imáge
 - Prerender de la vista semántica existente con Chromium durante build; React monta la aplicación interactiva al cargar JS. Se evita una segunda implementación del catálogo. Directorios estáticos con enlaces terminados en slash, 404 y metadatos por ruta. Sin servicios añadidos al runtime.
 - Mural vectorial y cuarta pieza completan los mínimos iniciales. El mural usa composición propia programática, registrada como origen `procedural`; la pieza es un render de geometría declarativa original. No se afirma que sean obras, fotografías ni procesos reales de MOMO.
 - Los nuevos recursos complementan el archivo y la alternativa HTML. No se añaden una estación de cámara ni draw calls al recorrido principal para satisfacer una cantidad de catálogo.
-- La IA local no pasó la tarea 3D en dos intentos. Su resultado no se integró. La implementación final y la revisión visual pertenecen a la sesión Codex activa; la integración automática queda limitada a utilidades con contrato y aceptación independiente.
 
 ## 2026-12-29 · Obra protagonista y ritmo entre estaciones
 - La jerarquía anterior de sala grande/obra pequeña se sustituye por una cartela compartida con obra o serie como h2, descripción legible y sala como dato secundario al pie. Vestíbulo y transiciones sin obra conservan su encabezado editorial, con espacio interior simétrico y límites de texto.

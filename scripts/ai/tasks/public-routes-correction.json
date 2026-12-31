@@ -1,6 +1,0 @@
-{
-  "goal": "Attempt 2, correct ONLY src/utils/publicRoutes.ts. Current implementation incorrectly sorts dynamicRoutes alphabetically. Requirement is preserve editorial INPUT order: fixed routes /, /archivo, /artista, /eventos, /contacto, /taller, then works in original array order, then series in original order. Deduplicate preserving first occurrence. Keep slug validation and readonly inputs unchanged. Remove sorting and unnecessary separation; return Array.from(routeSet) directly because Set already preserves insertion order. Keep comments accurate. Run typecheck and lint. No imports, configuration, dependencies or other file changes.",
-  "files": ["src/utils/publicRoutes.ts"],
-  "checks": ["typecheck", "lint"],
-  "attempt": 2
-}
