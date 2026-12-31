@@ -36,7 +36,7 @@ function Solid({
 }
 
 export function Mural() {
-  const texture = useTexture('/assets/artwork/mural-01/texture.webp');
+  const texture = useTexture(`${import.meta.env.BASE_URL}assets/artwork/mural-01/texture.webp`);
   texture.colorSpace = THREE.SRGBColorSpace;
   const mask = useRef<THREE.Mesh>(null);
   const { invalidate } = useThree();

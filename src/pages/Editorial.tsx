@@ -42,7 +42,7 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const reference = work
-    ? `${work.title} · ${work.id}\n${window.location.origin}/obra/${work.slug}`
+    ? `${work.title} · ${work.id}\n${window.location.origin}${import.meta.env.BASE_URL}obra/${work.slug}/`
     : 'MOMO · Consulta sobre arte, encargos o fotografía.';
   const copy = async () => {
     try {

@@ -97,7 +97,7 @@ function RouteEffects() {
     if (publicPage && knownPage) {
       const canonical = document.createElement('link');
       canonical.rel = 'canonical';
-      canonical.href = `${site.origin}${pathname === '/' ? '/' : pathname + '/'}`;
+      canonical.href = `${site.origin}${import.meta.env.BASE_URL}${pathname === '/' ? '' : pathname.slice(1) + '/'}`;
       document.head.append(canonical);
       meta('property', 'og:url', canonical.href);
     }

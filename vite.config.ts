@@ -6,6 +6,7 @@ import { publicRoutes } from './src/utils/publicRoutes.ts';
 const routePaths = new Set(publicRoutes(content.works, content.series));
 
 export default defineConfig({
+  base: (process.env.MOMO_BASE_PATH || '/').replace(/\/*$/, '/'),
   plugins: [
     react(),
     {
@@ -13,7 +14,9 @@ export default defineConfig({
       configurePreviewServer(server) {
         server.middlewares.use((request, response, next) => {
           const url = new URL(request.url || '/', 'http://localhost');
-          if (url.pathname !== '/' && routePaths.has(url.pathname)) {
+          const base = server.config.base;
+          const route = '/' + url.pathname.slice(base.length);
+          if (url.pathname.startsWith(base) && route !== '/' && routePaths.has(route)) {
             response.statusCode = 308;
             response.setHeader('Location', `${url.pathname}/${url.search}`);
             response.end();

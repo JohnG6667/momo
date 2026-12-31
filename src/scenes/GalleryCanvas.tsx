@@ -167,7 +167,7 @@ function DoorLeaf({
 }
 
 function Painting({ assetId, x }: { assetId: string; x: number }) {
-  const map = useTexture(`/assets/artwork/${assetId}/texture.webp`);
+  const map = useTexture(`${import.meta.env.BASE_URL}assets/artwork/${assetId}/texture.webp`);
   map.colorSpace = THREE.SRGBColorSpace;
   const source = map.image as HTMLImageElement;
   const ratio = source.width / source.height;

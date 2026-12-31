@@ -16,10 +16,14 @@ if (process.argv.includes('--release'))
     content.mode === 'public' && site.approved && site.origin,
     'Release metadata must be approved',
   );
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } });
+const server = await preview({
+  base: manifest.base,
+  preview: { host: '127.0.0.1', port: 0, open: false },
+});
 let browser;
 try {
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+  const mount = origin + server.config.base;
   browser = await chromium.launch();
   const page = await browser.newPage({ javaScriptEnabled: false });
   for (const record of manifest.routes) {
@@ -29,7 +33,7 @@ try {
       !/https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?/.test(html),
       'Build must not retain the temporary server address',
     );
-    const response = await page.goto(`${origin}/${record.file}`);
+    const response = await page.goto(mount + record.file);
     assert.equal(response.status(), 200);
     assert.equal(await page.title(), record.title);
     assert.equal(await page.locator('main h1').count(), 1, record.route);
@@ -54,7 +58,7 @@ try {
   await mkdir('qa/prerender', { recursive: true });
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
-    await page.goto(`${origin}/archivo`);
+    await page.goto(mount + 'archivo');
     await page.locator('main .work-card').first().click();
     assert.equal(await page.locator('h1').innerText(), content.works[0].title);
     const imageLink = page.locator('.image-button');
@@ -72,19 +76,19 @@ try {
   const interactive = await browser.newPage({ reducedMotion: 'reduce' });
   const errors = [];
   interactive.on('pageerror', (error) => errors.push(error.message));
-  await interactive.goto(`${origin}/obra/${content.works[0].slug}/`);
+  await interactive.goto(`${mount}obra/${content.works[0].slug}/`);
   await interactive.locator('button.image-button').waitFor();
   assert.equal(await interactive.title(), `${content.works[0].title} — MOMO`);
   await interactive.locator('button.image-button').click();
   assert.equal(await interactive.locator('dialog[open]').count(), 1);
   await interactive.keyboard.press('Escape');
-  await interactive.goto(`${origin}/serie/${content.series[0].slug}`);
+  await interactive.goto(`${mount}serie/${content.series[0].slug}`);
   await interactive.locator('.menu-button').waitFor();
   assert.equal(
     await interactive.locator('meta[name="description"]').getAttribute('content'),
     content.series[0].description,
   );
-  await interactive.goto(`${origin}/`);
+  await interactive.goto(mount);
   await interactive.locator('.menu-button').waitFor();
   assert.equal(
     await interactive.locator('meta[name="description"]').getAttribute('content'),

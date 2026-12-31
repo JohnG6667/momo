@@ -30,7 +30,9 @@ export default function PhotographyRoom({ onReady }: { onReady: () => void }) {
     catalog.works.find((w) => w.id === series.coverId)!,
   );
   const textures = useTexture(
-    featured.map((work) => `/assets/artwork/${work.assetId}/texture.webp`),
+    featured.map(
+      (work) => `${import.meta.env.BASE_URL}assets/artwork/${work.assetId}/texture.webp`,
+    ),
   );
   const { gl, invalidate } = useThree();
   useEffect(() => {

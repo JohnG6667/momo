@@ -56,6 +56,12 @@ Servir primero archivos y directorios existentes, con `index.html` como índice.
 
 Ver decisiones y licencias en `docs/decisiones.md`; integración del contenido real en `docs/06_CONTENT_HANDOFF.md`. Los mínimos de demo y el prerender están completos. Quedan aprobación artística con el contenido final, revisión del hosting y pruebas en dispositivos físicos.
 
+### GitHub Pages
+
+En **Settings → Pages → Build and deployment → Source**, elige **GitHub Actions**. Luego ejecuta **Actions → Publish MOMO demo → Run workflow** desde `main`. El flujo toma el prefijo de Pages, instala Chromium para el prerender, verifica el HTML y publica `dist/`. Se inicia manualmente y publica la demo con `noindex`.
+
+Para otro hosting estático, ejecuta `npm run build` y sirve `dist/` como raíz del dominio. El navegador recibe archivos estáticos, así que Node y Chromium solo se necesitan para el build. Si el alojamiento usa una subcarpeta, configura `MOMO_BASE_PATH` con esa ruta antes de compilar. Usa `404.html` como página de error donde el hosting permita configurarla.
+
 El tour utiliza resolución 3D adaptativa: presupuesto inicial de 900000 píxeles, DPR máximo 1.25 y reducción escalonada si el envío del render tarda demasiado. La interfaz y el visor HTML mantienen resolución nativa. La resolución 3D se conserva durante las pausas para evitar oscilaciones y se recalcula al cambiar el tamaño de ventana. `measure.mjs` registra los tamaños inicial y final del buffer para hacer explícito ese compromiso entre nitidez y fluidez.
 
 Para comprobar los saltos de rueda: `node scripts/profile-wheel.mjs http://127.0.0.1:4173 wheel-profile`. Registra un paso nativo de 120 px y las posiciones intermedias del recorrido en `qa/wheel-profile.json`; no mide FPS. El tour interpola el progreso visual de la rueda con el ticker de GSAP y mantiene el scroll del navegador sin cancelarlo. La posición final coincide exactamente con el scroll nativo; navegación directa y touch conservan posicionamiento directo.

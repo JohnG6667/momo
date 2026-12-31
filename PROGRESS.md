@@ -214,3 +214,8 @@ QA: `npx playwright install chromium` y `npm run test:e2e`.
 - Se amplió el recorrido del último cuadro al mural, del cuenco a la cámara, de fotografía al taller y del taller al cierre. El viaje lateral entre las dos imágenes de El origen ocupa el 23 % de la sala, antes el 10 %. Se conservan las poses de destino, los pasos por las puertas y el cambio de planta bajo el diafragma.
 - La iluminación del taller y la ventana cambia gradualmente con el mismo progreso del scroll. La duración total del recorrido crece 3.3 alturas de pantalla.
 - Build con 25 HTML, lint, typecheck, nueve unitarias y tres regresiones Playwright aprobados. Se revisaron muestras de los cinco tramos a 1440×900 y 390×844, con acceso directo y avance y retroceso, sin errores JavaScript. Capturas en qa/transitions/review.png. Preview actualizado en 4173.
+
+## 2026-12-30 · Preparación para GitHub Pages y otros hostings
+- El build usa una ruta base configurable para React Router, imágenes, texturas, prerender y URLs de metadatos. El valor por defecto sirve dist/ en la raíz de cualquier hosting estático. GitHub Pages obtiene su prefijo de la configuración del sitio.
+- El flujo Publish MOMO demo se ejecuta manualmente desde main. Genera y verifica los archivos estáticos con Chromium y entrega dist/ a Pages. La demo conserva noindex y el build definitivo conserva los controles de aprobación.
+- Pasaron lint, nueve unitarias y el build con TypeScript y verificación de las 25 páginas tanto en /momo/ como en /. En /momo/ también se probó WebGL con acceso directo y retroceso a 1440 y 390 px, sin respuestas fallidas ni errores JavaScript. Capturas en qa/prerender/pages-tour-1440.png y qa/prerender/pages-tour-390.png.

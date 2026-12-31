@@ -48,7 +48,7 @@ export function Passage({ x }: { x: number }) {
   );
 }
 function ContextPrint({ id, x }: { id: string; x: number }) {
-  const texture = useTexture(`/assets/context/${id}/texture.webp`);
+  const texture = useTexture(`${import.meta.env.BASE_URL}assets/context/${id}/texture.webp`);
   texture.colorSpace = THREE.SRGBColorSpace;
   const source = texture.image as HTMLImageElement;
   const h = (3 * source.height) / source.width;

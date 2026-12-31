@@ -23,11 +23,14 @@ export function StudioPage() {
           const preview = assets.find(
             (a) => a.assetId === item.assetId && a.variant === 'preview',
           )!;
+          const base = import.meta.env.BASE_URL;
+          const detailUrl = base + detail.path.slice(1);
+          const previewUrl = base + preview.path.slice(1);
           return (
             <figure key={item.id}>
               <img
-                src={detail.path}
-                srcSet={`${preview.path} ${preview.width}w, ${detail.path} ${detail.width}w`}
+                src={detailUrl}
+                srcSet={`${previewUrl} ${preview.width}w, ${detailUrl} ${detail.width}w`}
                 sizes="(max-width: 600px) 90vw, 80vw"
                 width={detail.width}
                 height={detail.height}
